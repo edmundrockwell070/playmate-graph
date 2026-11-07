@@ -1,0 +1,29 @@
+# Local Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Credentials and machine-specific settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+.codex/
+.idea/
+.vscode/
+
+# Generated builds, runtime logs, and delivery archives
+node_modules/
+*.log
+*.zip
+hadoop/java/build/
+hadoop/java/target/
+hadoop/java/lib/
+.DS_Store
+Thumbs.db

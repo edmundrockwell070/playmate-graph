@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>玩伴图谱 · 基于知识图谱的 Steam 游戏推荐与玩家组队</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#121b2e; --panel2:#18243c;
+    --line:#243252; --txt:#e8eefc; --dim:#8ba0c4;
+    --acc:#4f8cff; --acc2:#22d3a6; --warn:#ffb347; --bad:#ff6b6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1200px 600px at 15% -10%,#16233d 0%,var(--bg) 55%);
+    color:var(--txt);min-height:100vh;
+  }
+  a{color:var(--acc);text-decoration:none}
+  header{
+    padding:18px 28px;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    background:rgba(11,18,32,.85);backdrop-filter:blur(8px);
+    position:sticky;top:0;z-index:50;
+  }
+  .logo{font-size:19px;font-weight:700;letter-spacing:.5px}
+  .logo span{color:var(--acc)}
+  .tagline{color:var(--dim);font-size:12.5px}
+  .stats{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+  .stat{text-align:right}
+  .stat b{display:block;font-size:17px;color:var(--acc2);font-variant-numeric:tabular-nums}
+  .stat i{font-style:normal;font-size:11px;color:var(--dim)}
+
+  nav{display:flex;gap:6px;padding:14px 28px 0;flex-wrap:wrap}
+  nav button{
+    background:transparent;border:1px solid var(--line);color:var(--dim);
+    padding:8px 16px;border-radius:9px 9px 0 0;cursor:pointer;font-size:13px;
+    transition:.15s;
+  }
+  nav button:hover{color:var(--txt);border-color:var(--acc)}
+  nav button.on{background:var(--panel);color:var(--acc);border-color:var(--line);
+    border-bottom-color:var(--panel);font-weight:600}
+
+  main{padding:0 28px 60px}
+  .view{display:none;animation:fade .25s ease}
+  .view.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:20px;margin-top:18px;
+  }
+  .card h2{font-size:15px;margin-bottom:14px;color:var(--txt);
+    display:flex;align-items:center;gap:8px}
+  .card h2::before{content:"";width:3px;height:15px;background:var(--acc);
+    border-radius:2px}
+  .muted{color:var(--dim);font-size:12.5px;line-height:1.7}
+
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  input,select,button.btn{
+    background:var(--panel2);border:1px solid var(--line);color:var(--txt);
+    padding:10px 14px;border-radius:9px;font-size:13.5px;outline:none;
+    font-family:inherit;
+  }
+  input:focus,select:focus{border-color:var(--acc)}
+  input{min-width:260px}
+  button.btn{cursor:pointer;background:var(--acc);border-color:var(--acc);
+    color:#fff;font-weight:600;transition:.15s}
+  button.btn:hover{filter:brightness(1.12)}
+  button.btn.ghost{background:transparent;color:var(--dim);border-color:var(--line)}
+  button.btn.ghost:hover{color:var(--txt);border-color:var(--acc)}
+
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+  .chip{
+    background:var(--panel2);border:1px solid var(--line);color:var(--dim);
+    padding:5px 11px;border-radius:20px;font-size:12px;cursor:pointer;
+    transition:.15s;user-select:none;
+  }
+  .chip:hover{border-color:var(--acc2);color:var(--txt)}
+  .chip.on{background:rgba(79,140,255,.18);border-color:var(--acc);
+    color:var(--acc);font-weight:600}
+
+  .list{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .item{
+    background:var(--panel2);border:1px solid var(--line);border-radius:11px;
+    padding:13px 16px;display:flex;gap:14px;align-items:center;
+    transition:.18s;
+  }
+  .item:hover{border-color:var(--acc);transform:translateX(2px)}
+  .rank{
+    width:26px;height:26px;flex:0 0 26px;border-radius:7px;
+    background:var(--bg);border:1px solid var(--line);
+    display:grid;place-items:center;font-size:12px;color:var(--dim);
+    font-variant-numeric:tabular-nums;font-weight:600;
+  }
+  /* 前三名用金 / 银 / 铜，符合用户直觉 */
+  .item:nth-child(1) .rank{background:rgba(255,199,71,.18);color:#ffc747;border-color:#ffc747;font-weight:700}
+  .item:nth-child(2) .rank{background:rgba(198,210,224,.16);color:#c6d2e0;border-color:#c6d2e0}
+  .item:nth-child(3) .rank{background:rgba(214,140,88,.16);color:#d68c58;border-color:#d68c58}
+  .meta{flex:1;min-width:0}
+  .name{font-size:14px;font-weight:600;margin-bottom:5px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sub{font-size:12px;color:var(--dim);line-height:1.6}
+  .sub b{color:var(--acc2);font-weight:600}
+  .legend{font-size:12px;margin:0 0 12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .legend .tag{font-size:10px}
+  .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .tag{font-size:11px;background:rgba(79,140,255,.12);color:#9db8e8;
+    padding:2px 8px;border-radius:5px}
+  .tag.share{background:rgba(34,211,166,.15);color:var(--acc2);font-weight:600}
+  .score{
+    text-align:right;flex:0 0 78px;font-variant-numeric:tabular-nums;
+  }
+  .score b{font-size:17px;color:var(--acc2);display:block}
+  .score i{font-style:normal;font-size:10.5px;color:var(--dim)}
+
+  #graph{width:100%;height:520px;background:#0a111e;border-radius:12px;
+    border:1px solid var(--line);margin-top:14px;position:relative;overflow:hidden}
+  #graph svg{display:block;width:100%;height:100%;cursor:grab}
+  #graph svg:active{cursor:grabbing}
+
+  .badge{font-size:10.5px;padding:2px 7px;border-radius:5px;
+    background:var(--panel2);color:var(--dim);border:1px solid var(--line)}
+  .badge.coop{background:rgba(34,211,166,.14);color:var(--acc2);
+    border-color:rgba(34,211,166,.35)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:900px){.grid2{grid-template-columns:1fr}input{min-width:0;width:100%}}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:12.5px}
+  .kv dt{color:var(--dim)}
+  .kv dd{color:var(--txt);font-variant-numeric:tabular-nums}
+
+  .empty{color:var(--dim);font-size:13px;padding:26px 0;text-align:center}
+  .player-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px;margin-top:16px;max-height:430px;overflow:auto;padding:3px}
+  .player-card{display:block;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px;color:var(--txt);font:inherit;cursor:pointer}
+  .player-card[aria-pressed="true"]{border-color:var(--acc2);background:rgba(34,211,166,.08)}
+  .player-card strong{display:block;font-size:14px;margin-bottom:6px}
+  .player-card:focus-visible,.chip:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .team-members{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}
+  .team-members progress{display:block;width:100%;height:8px;margin:7px 0;accent-color:var(--acc2)}
+  #team-picked{min-height:38px}
+  #team-out .name{white-space:normal}
+  @media(max-width:600px){#v-team .row>*{max-width:100%}.player-grid{grid-template-columns:1fr}#team-out .item{flex-wrap:wrap}}
+  .loading{color:var(--acc);font-size:13px;padding:16px 0}
+  .err{color:var(--bad);font-size:13px;padding:12px 0}
+  footer{padding:26px 28px;border-top:1px solid var(--line);color:var(--dim);
+    font-size:11.5px;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">玩伴<span>图谱</span> PlayMate Graph</div>
+    <div class="tagline">基于知识图谱的 Steam 游戏推荐与玩家组队系统</div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<nav>
+  <button class="on" data-view="rec">游戏推荐</button>
+  <button data-view="catalog">按类型和价格找游戏</button>
+  <button data-view="cold">标签冷启动</button>
+  <button data-view="mate">组队匹配</button>
+  <button data-view="team">一起玩什么</button>
+  <button data-view="kg">图谱浏览</button>
+  <button data-view="about">技术架构</button>
+</nav>
+
+<main>
+
+  <!-- ============ 游戏推荐 ============ -->
+  <section class="view on" id="v-rec">
+    <div class="card">
+      <h2>以一款游戏为种子，推荐相似游戏</h2>
+      <p class="muted">
+        三路信号融合：<b>α 内容相似</b>（IDF 加权 Jaccard）+
+        <b>β 图谱相似</b>（MapReduce 预计算 Top-15 邻居）+
+        <b>γ 质量先验</b>（好评率 + 评价置信度）。
+        每条推荐都附带共享标签与图谱路径，可解释。
+      </p>
+      <div class="row" style="margin-top:14px">
+        <input id="seed-input" placeholder="输入游戏名，如 Counter-Strike / Rust / Stardew" value="Rust">
+        <button class="btn" onclick="doSearch()">搜索</button>
+        <button class="btn ghost" onclick="loadRec(730)">试试 CS2</button>
+        <button class="btn ghost" onclick="loadRec(252490)">试试 Rust</button>
+      </div>
+      <div id="seed-results"></div>
+      <button type="button" class="btn ghost" style="margin-top:12px" onclick="document.querySelector('[data-view=catalog]').click()">按游戏类型和预算筛选 →</button>
+    </div>
+    <div id="rec-out"></div>
+  </section>
+
+  <section class="view" id="v-catalog">
+    <div class="card">
+      <h2>按类型和预算，找到想玩的游戏</h2>
+      <p class="muted">价格为采集时的美元价格（USD），不代表当前售价或人民币价格。未知价格单独标记。</p>
+      <form id="catalog-form" style="margin-top:16px">
+        <div class="row">
+          <label class="muted">游戏名称 <input name="q" placeholder="可留空，如 Rust" maxlength="200"></label>
+          <label class="muted">游戏类型 <select name="genre" id="catalog-genre"><option value="">全部类型</option></select></label>
+          <label class="muted">价格类型 <select name="price_mode" id="catalog-mode"><option value="all">不限</option><option value="free">免费</option><option value="paid">付费</option><option value="unknown">价格未知</option></select></label>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <label class="muted">最低价 USD <input type="number" min="0" step="0.01" name="min_price" id="catalog-min" placeholder="不限" style="min-width:0;width:125px"></label>
+          <label class="muted">最高价 USD <input type="number" min="0" step="0.01" name="max_price" id="catalog-max" placeholder="不限" style="min-width:0;width:125px"></label>
+          <label class="muted">排序 <select name="sort"><option value="popular">评价数量优先</option><option value="price_asc">价格从低到高</option><option value="price_desc">价格从高到低</option><option value="rating">好评率优先</option></select></label>
+          <label class="muted"><input type="checkbox" name="only_coop" value="true" style="min-width:0;width:16px"> 只看可联机游戏</label>
+          <button class="btn" type="submit">搜索游戏</button>
+          <button class="btn ghost" type="reset">重置筛选</button>
+        </div>
+      </form>
+      <p class="muted" id="catalog-hint" role="status" style="margin-top:12px"></p>
+    </div>
+    <div id="catalog-out" aria-live="polite"></div>
+    <div class="card"><details><summary style="cursor:pointer">这些搜索与统计如何结合大数据？</summary>
+      <p class="muted" style="margin-top:10px">游戏来自 MapReduce 清洗去重后的宽表。服务加载时建立“类型 → 游戏”的倒排索引和价格有序索引，先筛选候选，再排序分页。下方统计覆盖全部匹配结果，而非仅当前页。</p>
+      <p class="muted">同一份数据可离线汇总为“类型 × 价格段”统计表；项目提供本地导出脚本和 Hive 分组聚合 SQL。当前页面从本地清洗结果计算，没有实时连接 Hive。</p>
+    </details></div>
+  </section>
+
+  <!-- ============ 标签冷启动 ============ -->
+  <section class="view" id="v-cold">
+    <div class="card">
+      <h2>新用户冷启动：选标签直接推荐</h2>
+      <p class="muted">
+        这条路径<b>完全不依赖用户历史交互</b>，只用内容特征。
+        对应真实场景里"刚注册、没玩过游戏"的新用户。
+      </p>
+      <div class="chips" id="tag-chips"></div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" onclick="doTagRec()">生成推荐</button>
+        <label class="muted" style="display:flex;align-items:center;gap:7px;cursor:pointer">
+          <input type="checkbox" id="only-coop" style="min-width:auto;width:16px;height:16px">
+          只推荐可联机游戏
+        </label>
+      </div>
+    </div>
+    <div id="cold-out"></div>
+  </section>
+
+  <!-- ============ 组队匹配 ============ -->
+  <section class="view" id="v-mate">
+    <div class="card">
+      <h2>玩家组队匹配</h2>
+      <p class="muted">
+        组队分 = <b>w1 口味相似</b> + <b>w2 共同可联机游戏</b> + <b>w3 活跃度接近</b>。
+        硬约束：交集游戏必须支持 Co-op / Multiplayer，否则"有共同游戏但玩不到一起"。
+      </p>
+      <div class="row" style="margin-top:14px">
+        <input id="uid-input" placeholder="用户 ID" value="synthetic-u00007">
+        <button class="btn" onclick="doMatch()">找搭子</button>
+        <select id="uid-select" onchange="document.getElementById('uid-input').value=this.value">
+          <option value="">— 选择示例用户 —</option>
+        </select>
+      </div>
+      <p class="muted" style="margin-top:10px">
+        ⚠ 用户-游戏交互为<b>按真实标签分布合成</b>（当前 Steam API 仅打通 1 个真实账号），
+        已在数据中标记 <code>source=synthetic</code>。
+      </p>
+    </div>
+    <div id="mate-out"></div>
+  </section>
+
+  <!-- ============ 多人游戏推荐 ============ -->
+  <section class="view" id="v-team">
+    <div class="card">
+      <h2>今晚，我们一起玩什么？</h2>
+      <p class="muted">选择 2–4 名虚拟玩家，从大家的模拟游戏库中找出共同的联机游戏，再按团队偏好排序。</p>
+      <p class="muted">玩家及游戏库为合成演示数据；游戏信息来自 Steam 采集。偏好分表示标签相似程度，不是喜欢概率。</p>
+      <div class="row" style="margin-top:14px">
+        <label for="team-search" class="muted">寻找玩家</label>
+        <input id="team-search" type="search" placeholder="玩家编号、ID 或偏好标签">
+        <button class="btn ghost" id="team-reload" type="button">刷新玩家</button>
+      </div>
+      <div class="chips" id="team-examples" aria-label="示例队伍"></div>
+      <p class="muted" id="team-player-count" style="margin-top:12px" role="status"></p>
+      <div class="player-grid" id="team-players" aria-label="虚拟玩家列表"></div>
+      <button class="btn ghost" id="team-more" type="button" style="margin-top:10px" hidden>显示更多玩家</button>
+    </div>
+    <div class="card">
+      <h2>我的队伍 <span class="badge" id="team-count">0 / 4 人</span></h2>
+      <div class="chips" id="team-picked" aria-label="已选玩家"></div>
+      <div class="row" style="margin-top:14px">
+        <label for="team-strategy" class="muted">排序方式</label>
+        <select id="team-strategy">
+          <option value="average">平均偏好优先</option>
+          <option value="least_misery">照顾最低偏好</option>
+        </select>
+        <button class="btn" id="team-submit" type="button" disabled>推荐一起玩的游戏</button>
+        <button class="btn ghost" id="team-clear" type="button">清空队伍</button>
+      </div>
+      <p class="muted" id="team-strategy-help" style="margin-top:10px"></p>
+      <p class="muted">联机标志不包含人数上限、跨平台或在线/本地联机限制，游玩前请确认游戏支持当前队伍。</p>
+      <p id="team-status" class="muted" role="status" aria-live="polite"></p>
+    </div>
+    <div id="team-out" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ 图谱浏览 ============ -->
+  <section class="view" id="v-kg">
+    <div class="card">
+      <h2>知识图谱子图浏览</h2>
+      <p class="muted">
+        BFS 从种子游戏展开。边为 <code>similar_to</code>（Jaccard 权重）。
+        在线查询走 HBase <code>kg_edge</code> 表前缀扫描，一跳是 O(1) 次 Get。
+      </p>
+      <div class="row" style="margin-top:14px">
+        <input id="kg-input" placeholder="游戏名" value="Rust">
+        <button class="btn" onclick="doKgSearch()">搜索</button>
+        <button class="btn ghost" onclick="loadGraph(252490)">Rust 子图</button>
+        <select id="kg-depth">
+          <option value="1">一跳</option>
+          <option value="2" selected>两跳</option>
+          <option value="3">三跳</option>
+        </select>
+      </div>
+      <div class="chips" id="kg-pick"></div>
+    </div>
+    <div class="card" style="padding:12px">
+      <div id="graph"></div>
+      <p class="muted" id="graph-info" style="margin-top:10px"></p>
+    </div>
+  </section>
+
+  <!-- ============ 技术架构 ============ -->
+  <section class="view" id="v-about">
+    <div class="card">
+      <h2>五层架构与大数据技术栈</h2>
+      <div class="grid2" style="margin-top:6px">
+        <div>
+          <dl class="kv">
+            <dt>交互层</dt><dd>FastAPI + 原生 ECharts 风格 SVG 图谱</dd>
+            <dt>应用算法层</dt><dd>IDF 加权 Jaccard · 三路融合排序 · 组队契合度</dd>
+            <dt>计算层</dt><dd>MapReduce ×4（图构建）+ Spark MLlib ALS + GraphFrames</dd>
+            <dt>存储层</dt><dd>HDFS → Hive（ODS/DWD/DWS/ADS）→ HBase（图谱点查）</dd>
+            <dt>采集层</dt><dd>Steam Store API + 商店页 HTML + Steam Web API</dd>
+          </dl>
+        </div>
+        <div>
+          <dl class="kv">
+            <dt>游戏节点</dt><dd id="a-games">—</dd>
+            <dt>标签节点</dt><dd id="a-tags">—</dd>
+            <dt>相似边</dt><dd id="a-edges">—</dd>
+            <dt>关联规则</dt><dd id="a-rules">—</dd>
+            <dt>可联机占比</dt><dd id="a-coop">—</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>为什么这样分工：MapReduce 与 Spark 的边界</h2>
+      <p class="muted">
+        <b>MapReduce 承担"重且一次性"的图构建</b>：MR1 清洗去重、MR2 标签共现、
+        MR3 关联规则、MR4 倒排索引 + 全对相似度。这些作业扫描全量数据、
+        不需要迭代，MR 的"一次落盘"特性反而是优势 —— 结果直接成为 Hive 外部表的数据源。
+      </p>
+      <p class="muted" style="margin-top:10px">
+        <b>Spark 承担"迭代型"算法</b>：ALS 需要 10~20 轮交替求解，
+        PageRank / 连通分量需要多轮消息传播。MapReduce 每轮都要落 HDFS 再读回，
+        I/O 是计算本身的数倍；Spark 用内存缓存 + lineage，迭代开销几乎只剩计算。
+        这就是选型边界的量化依据，不是"哪个新就用哪个"。
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>推荐算法的可解释性</h2>
+      <p class="muted">
+        纯协同过滤只能给出"相似用户也喜欢"，无法解释原因。
+        本系统把每条推荐回溯成图谱路径：
+      </p>
+      <p class="muted" style="margin-top:10px;padding:12px 16px;
+         background:var(--panel2);border-radius:9px;border-left:3px solid var(--acc2)">
+        玩过《Rust》 → 共享标签 <b>Survival / Open World / Crafting</b>
+        → 推荐《Raft》，加权 Jaccard <b>0.60</b>
+      </p>
+      <p class="muted" style="margin-top:10px">
+        这条路径同时给出了<b>召回依据</b>（哪些标签贡献了相似度）和
+        <b>可验证性</b>（标签是真实的社区标签，不是模型黑盒）。
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  玩伴图谱 PlayMate Graph · Hadoop MapReduce + Hive + HBase + Spark · 数据来源 Steam 公开接口
+</footer>
+
+<script>
+const API = "";
+let OVERVIEW = null;
+let TG = null;
+
+/* ---------------- 工具 ---------------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function api(path){
+  const r = await fetch(API + path);
+  if(!r.ok){
+    let msg = r.statusText;
+    try{ const j = await r.json(); msg = j.detail || msg; }catch(e){}
+    throw new Error(`${r.status} ${msg}`);
+  }
+  return r.json();
+}
+
+/* ---------------- 导航 ---------------- */
+document.querySelectorAll("nav button").forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));
+    document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    $("v-" + b.dataset.view).classList.add("on");
+    if(b.dataset.view === "kg" && !$("graph").dataset.drawn) loadGraph(252490);
+    if(b.dataset.view === "team" && TEAM === null) loadTeamPlayers();
+  };
+});
+
+/* ---------------- 顶部统计 ---------------- */
+async function loadOverview(){
+  try{
+    const j = await api("/api/overview");
+    OVERVIEW = j.data;
+    const d = j.data;
+    $("stats").innerHTML = `
+      <div class="stat"><b>${d.games.toLocaleString()}</b><i>游戏节点</i></div>
+      <div class="stat"><b>${d.tags.toLocaleString()}</b><i>标签节点</i></div>
+      <div class="stat"><b>${d.similar_edges.toLocaleString()}</b><i>相似边</i></div>
+      <div class="stat"><b>${d.rules.toLocaleString()}</b><i>关联规则</i></div>
+      <div class="stat"><b>${(d.coop_ratio*100).toFixed(1)}%</b><i>可联机占比</i></div>`;
+    $("a-games").textContent = d.games.toLocaleString();
+    $("a-tags").textContent = d.tags.toLocaleString();
+    $("a-edges").textContent = d.similar_edges.toLocaleString();
+    $("a-rules").textContent = d.rules.toLocaleString();
+    $("a-coop").textContent = (d.coop_ratio*100).toFixed(1) + "%";
+  }catch(e){
+    $("stats").innerHTML = `<div class="stat"><b style="color:var(--bad)">离线</b><i>API 未连接</i></div>`;
+  }
+}
+
+/* ---------------- 渲染一张游戏卡片 ---------------- */
+function gameCard(it, i, opts={}){
+  const tags = (it.tags || []).slice(0, 6).map(t=>{
+    const share = (it.shared_tags || []).includes(t);
+    return `<span class="tag${share?' share':''}">${esc(t)}</span>`;
+  }).join("");
+
+  const badges = [];
+  if(it.coop) badges.push('<span class="badge coop">合作</span>');
+  if(it.multiplayer) badges.push('<span class="badge coop">多人</span>');
+  if(it.release_year) badges.push(`<span class="badge">${esc(it.release_year)}</span>`);
+  if(it.price_usd != null && it.price_usd === 0) badges.push('<span class="badge">免费</span>');
+
+  const rate = it.positive_rate != null
+    ? `<b>${(it.positive_rate*100).toFixed(0)}%</b> 好评` : "";
+
+  const score = it.score != null
+    ? `<div class="score"><b>${it.score.toFixed(3)}</b><i>${esc(opts.scoreLabel || '融合分')}</i></div>` : "";
+
+  const extra = opts.extra || "";
+
+  return `
+  <div class="item">
+    <div class="rank">${i+1}</div>
+    <div class="meta">
+      <div class="name">${esc(it.name)} ${badges.join(" ")}</div>
+      <div class="sub">${rate}${it.reason ? " · " + esc(it.reason) : ""}</div>
+      <div class="tags">${tags}</div>
+      ${extra}
+    </div>
+    ${score}
+  </div>`;
+}
+
+/* ---------------- 游戏搜索 ---------------- */
+async function doSearch(){
+  const q = $("seed-input").value.trim();
+  if(!q) return;
+  const box = $("seed-results");
+  box.innerHTML = `<div class="loading">搜索中…</div>`;
+  try{
+    const j = await api("/api/search?q=" + encodeURIComponent(q) + "&limit=8");
+    if(!j.data.length){
+      box.innerHTML = `<div class="empty">没有匹配「${esc(q)}」的游戏</div>`;
+      return;
+    }
+    box.innerHTML = `<div class="list">` + j.data.map((g,i)=>`
+      <div class="item" style="cursor:pointer" onclick="loadRec(${g.appid})">
+        <div class="rank">${i+1}</div>
+        <div class="meta">
+          <div class="name">${esc(g.name)}</div>
+          <div class="sub">${g.release_year||""} ${
+            g.positive_rate!=null?`· ${(g.positive_rate*100).toFixed(0)}% 好评`:""}</div>
+          <div class="tags">${(g.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+        </div>
+        <div class="score"><b style="font-size:12px">推荐 →</b></div>
+      </div>`).join("") + `</div>`;
+  }catch(e){
+    box.innerHTML = `<div class="err">搜索失败：${esc(e.message)}</div>`;
+  }
+}
+
+/* ---------------- 游戏推荐 ---------------- */
+async function loadRec(appid){
+  const out = $("rec-out");
+  out.innerHTML = `<div class="card"><div class="loading">计算推荐中…</div></div>`;
+  try{
+    const j = await api(`/api/recommend/game/${appid}?topk=12`);
+    const d = j.data;
+    const w = d.explain.weights;
+    out.innerHTML = `
+      <div class="card">
+        <h2>种子：《${esc(d.seed.name)}》</h2>
+        <div class="tags">${d.seed.tags.map(t=>`<span class="tag share">${esc(t)}</span>`).join("")}</div>
+        <p class="muted" style="margin-top:12px">
+          融合权重 α=${w.content}（内容） β=${w.graph}（图谱） γ=${w.quality}（质量）
+          · 耗时 ${j.meta.cost_ms} ms
+        </p>
+      </div>
+      <div class="card">
+        <h2>推荐结果 Top ${d.items.length}</h2>
+        <p class="muted legend">
+          <span class="tag share">绿色标签</span> = 与种子游戏共享的标签（相似度来源）
+          · <span class="tag">蓝色标签</span> = 该游戏自身标签
+        </p>
+        <div class="list">
+          ${d.items.map((it,i)=>gameCard(it,i)).join("")}
+        </div>
+      </div>`;
+  }catch(e){
+    out.innerHTML = `<div class="card"><div class="err">推荐失败：${esc(e.message)}</div></div>`;
+  }
+}
+
+/* ---------------- 标签冷启动 ---------------- */
+let SELECTED = new Set();
+
+async function loadTags(){
+  try{
+    const j = await api("/api/tags?limit=36");
+    $("tag-chips").innerHTML = j.data.map(t=>
+      `<span class="chip" data-tag="${esc(t.tag)}">${esc(t.tag)} <i style="opacity:.55;font-style:normal">${t.df}</i></span>`
+    ).join("");
+    $("tag-chips").querySelectorAll(".chip").forEach(c=>{
+      c.onclick = ()=>{
+        const t = c.dataset.tag;
+        if(SELECTED.has(t)){ SELECTED.delete(t); c.classList.remove("on"); }
+        else { SELECTED.add(t); c.classList.add("on"); }
+      };
+    });
+  }catch(e){
+    $("tag-chips").innerHTML = `<div class="err">标签加载失败：${esc(e.message)}</div>`;
+  }
+}
+
+async function doTagRec(){
+  const out = $("cold-out");
+  if(!SELECTED.size){
+    out.innerHTML = `<div class="card"><div class="err">请先选择至少一个标签</div></div>`;
+    return;
+  }
+  out.innerHTML = `<div class="card"><div class="loading">推荐中…</div></div>`;
+  try{
+    const coop = $("only-coop").checked;
+    const j = await api("/api/recommend/tags?tags=" +
+      encodeURIComponent([...SELECTED].join(",")) +
+      "&topk=12&only_coop=" + coop);
+    const d = j.data;
+    out.innerHTML = `
+      <div class="card">
+        <h2>推荐结果（偏好：${d.tags.map(esc).join(" / ")}）</h2>
+        <p class="muted">纯内容路径，不依赖交互历史 · 耗时 ${j.meta.cost_ms} ms</p>
+        <div class="list">
+          ${d.items.length
+            ? d.items.map((it,i)=>gameCard(it,i)).join("")
+            : '<div class="empty">没有匹配的游戏，试试减少标签或取消联机筛选</div>'}
+        </div>
+      </div>`;
+  }catch(e){
+    out.innerHTML = `<div class="card"><div class="err">推荐失败：${esc(e.message)}</div></div>`;
+  }
+}
+
+/* ---------------- 组队匹配 ---------------- */
+async function loadUsers(){
+  try{
+    const j = await api("/api/users?limit=200");
+    $("uid-select").innerHTML = `<option value="">— 选择示例用户（共 ${j.meta.total} 个）—</option>` +
+      j.data.slice(0,60).map(u=>`<option value="${esc(u)}">${esc(u)}</option>`).join("");
+  }catch(e){}
+}
+
+async function doMatch(){
+  const uid = $("uid-input").value.trim();
+  if(!uid) return;
+  const out = $("mate-out");
+  out.innerHTML = `<div class="card"><div class="loading">匹配中…</div></div>`;
+  try{
+    const j = await api(`/api/match/${encodeURIComponent(uid)}?topk=10`);
+    const d = j.data;
+    const w = d.weights;
+    out.innerHTML = `
+      <div class="card">
+        <h2>${esc(d.user_id)} 的组队搭子</h2>
+        <p class="muted">
+          该用户拥有 <b>${d.my_games}</b> 款游戏，其中 <b>${d.my_coop_games}</b> 款可联机 |
+          权重 w1=${w.pref}（口味） w2=${w.shared}（共同联机） w3=${w.active}（活跃度）
+          · 耗时 ${j.meta.cost_ms} ms
+        </p>
+      </div>
+      <div class="card">
+        <h2>匹配结果 Top ${d.items.length}</h2>
+        <div class="list">
+          ${d.items.length ? d.items.map((it,i)=>`
+            <div class="item">
+              <div class="rank">${i+1}</div>
+              <div class="meta">
+                <div class="name">${esc(it.user_id)}
+                  <span class="badge coop">${it.shared_coop} 款可联机重合</span></div>
+                <div class="sub">口味余弦相似 <b>${it.pref_sim.toFixed(3)}</b> · ${esc(it.reason)}</div>
+                <div class="tags">${(it.shared_games||[]).map(g=>`<span class="tag share">${esc(g)}</span>`).join("")}</div>
+              </div>
+              <div class="score"><b>${it.score.toFixed(3)}</b><i>契合度</i></div>
+            </div>`).join("")
+            : '<div class="empty">没有找到符合"共同可联机游戏"条件的搭子</div>'}
+        </div>
+      </div>`;
+  }catch(e){
+    out.innerHTML = `<div class="card"><div class="err">匹配失败：${esc(e.message)}</div></div>`;
+  }
+}
+
+/* ---------------- 多人游戏推荐 ---------------- */
+let TEAM = null;
+let teamSelected = new Set();
+let teamLimit = 48;
+let teamVersion = 0;
+let teamLoading = false;
+
+function renderTeamPlayers(){
+  if(!TEAM) return;
+  const q = $("team-search").value.trim().toLowerCase();
+  const hits = TEAM.players.filter(p=>[p.name,p.user_id,...p.top_tags].join(' ').toLowerCase().includes(q));
+  $("team-player-count").textContent = `共 ${TEAM.players.length} 名虚拟玩家，匹配 ${hits.length} 名，显示 ${Math.min(hits.length,teamLimit)} 名`;
+  $("team-more").hidden = hits.length <= teamLimit;
+  $("team-players").innerHTML = hits.slice(0,teamLimit).map(p=>`
+    <button type="button" class="player-card" data-uid="${esc(p.user_id)}"
+      aria-pressed="${teamSelected.has(p.user_id)}" ${teamSelected.size>=4 && !teamSelected.has(p.user_id)?'disabled':''}>
+      <strong>${esc(p.name)} ${teamSelected.has(p.user_id)?'✓':''}</strong>
+      <div class="sub">${esc(p.user_id)}<br>${p.game_count} 款游戏 · ${p.coop_count} 款可联机</div>
+      <div class="tags">${p.top_tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+    </button>`).join('') || '<div class="empty">没有匹配的玩家，试试其他编号或标签。</div>';
+  $("team-players").querySelectorAll('[data-uid]').forEach(b=>b.onclick=()=>toggleTeamPlayer(b.dataset.uid));
+}
+
+function updateTeam(){
+  teamVersion++;
+  $("team-out").innerHTML = '';
+  $("team-count").textContent = `${teamSelected.size} / 4 人`;
+  $("team-submit").disabled = teamSelected.size < 2;
+  $("team-submit").textContent = '推荐一起玩的游戏';
+  $("team-status").textContent = teamSelected.size < 2 ? '请至少选择两名玩家。' : '队伍已就绪，点击推荐查看结果。';
+  $("team-strategy-help").textContent = $("team-strategy").value === 'average'
+    ? '按所有成员的个人偏好分取平均，让团队整体更喜欢。'
+    : '以队伍中最低的个人偏好分排序，尽量照顾口味最不同的成员。';
+  $("team-picked").innerHTML = [...teamSelected].map(uid=>{
+    const p = TEAM.players.find(x=>x.user_id===uid);
+    return `<button type="button" class="chip on" data-remove="${esc(uid)}" aria-label="移除${esc(p.name)}">${esc(p.name)} ×</button>`;
+  }).join('') || '<span class="muted">从上方玩家卡片或示例队伍开始选择。</span>';
+  $("team-picked").querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>toggleTeamPlayer(b.dataset.remove));
+  renderTeamPlayers();
+}
+
+function toggleTeamPlayer(uid){
+  if(teamSelected.has(uid)) teamSelected.delete(uid);
+  else if(teamSelected.size < 4) teamSelected.add(uid);
+  updateTeam();
+}
+
+async function loadTeamPlayers(){
+  if(teamLoading) return;
+  teamLoading = true;
+  $("team-reload").disabled = true;
+  $("team-players").innerHTML = '<div class="loading">正在加载虚拟玩家画像…</div>';
+  try{
+    const j = await api('/api/team/players');
+    TEAM = j.data;
+    teamSelected = new Set([...teamSelected].filter(uid=>TEAM.players.some(p=>p.user_id===uid)));
+    $("team-examples").innerHTML = TEAM.examples.map((e,i)=>`<button type="button" class="chip" data-example="${i}">试试：${esc(e.name)}</button>`).join('');
+    $("team-examples").querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>{
+      teamSelected = new Set(TEAM.examples[Number(b.dataset.example)].user_ids);
+      updateTeam();
+      doTeamRecommend();
+    });
+    updateTeam();
+  }catch(e){
+    $("team-players").innerHTML = `<div class="err">加载失败：${esc(e.message)}。可点击“刷新玩家”重试。</div>`;
+  }finally{
+    teamLoading = false;
+    $("team-reload").disabled = false;
+  }
+}
+
+async function doTeamRecommend(){
+  if(teamSelected.size<2 || teamSelected.size>4) return;
+  const version = ++teamVersion;
+  const params = new URLSearchParams({user_ids:[...teamSelected].join(','),strategy:$("team-strategy").value,topk:'10'});
+  $("team-submit").disabled = true;
+  $("team-submit").textContent = '正在推荐…';
+  $("team-status").textContent = '正在查找共同游戏并计算每位成员的偏好…';
+  $("team-out").innerHTML = '';
+  try{
+    const j = await api('/api/recommend/team?' + params);
+    if(version !== teamVersion) return;
+    const d = j.data;
+    $("team-status").textContent = `共同游戏 ${d.common_games} 款，其中 ${d.candidate_count} 款标记支持联机。`;
+    const body = d.items.length ? `<div class="list">${d.items.map((it,i)=>gameCard(it,i,{
+      scoreLabel: d.strategy==='average'?'团队平均偏好':'最低个人偏好',
+      extra:`<div class="sub" style="margin-top:10px">平均偏好 ${it.average_score.toFixed(3)} · 最低偏好 ${it.min_score.toFixed(3)}</div>
+        <div class="team-members">${it.members.map(m=>`<div>
+          <div class="sub">${esc(m.name)} <b>${m.score.toFixed(3)}</b></div>
+          <progress max="1" value="${m.score}" aria-label="${esc(m.name)}的标签偏好分"></progress>
+          <div class="sub">${m.shared_tags.length?'偏好关联：'+m.shared_tags.map(esc).join(' / '):'暂无共同偏好标签'}</div>
+        </div>`).join('')}</div>`
+    })).join('')}</div>` : `<div class="empty">${d.common_games?'共同游戏中没有标记支持联机的游戏。':'这些玩家暂时没有共同的游戏。'}<br>可以移除一位成员、换一名玩家，或试试上方的同好队。</div>`;
+    $("team-out").innerHTML = `<div class="card"><h2>一起玩的游戏 · ${d.items.length} 款</h2><p class="muted">所有候选都在 ${d.user_ids.length} 名成员的模拟游戏库中；分数由游戏库标签偏好计算。</p>${body}</div>`;
+  }catch(e){
+    if(version !== teamVersion) return;
+    $("team-status").textContent = '推荐失败，可重试。';
+    $("team-out").innerHTML = `<div class="card"><div class="err">${esc(e.message)}</div></div>`;
+  }finally{
+    if(version === teamVersion){
+      $("team-submit").disabled = teamSelected.size < 2;
+      $("team-submit").textContent = '推荐一起玩的游戏';
+    }
+  }
+}
+
+$("team-search").oninput=()=>{teamLimit=48;renderTeamPlayers();};
+$("team-more").onclick=()=>{teamLimit+=48;renderTeamPlayers();};
+$("team-reload").onclick=loadTeamPlayers;
+$("team-clear").onclick=()=>{teamSelected.clear();updateTeam();};
+$("team-strategy").onchange=updateTeam;
+$("team-submit").onclick=doTeamRecommend;
+updateTeam();
+
+/* ---------------- 图谱可视化（纯 SVG 力导向，零依赖）---------------- */
+function drawGraph(g){
+  const host = $("graph");
+  host.dataset.drawn = "1";
+  const W = host.clientWidth, H = host.clientHeight;
+  const nodes = g.nodes.map(n=>({...n}));
+  const links = g.edges.map(e=>({...e}));
+
+  const idx = {};
+  nodes.forEach((n,i)=>{ idx[n.id]=i; n.x = W/2 + (Math.random()-.5)*W*0.6;
+    n.y = H/2 + (Math.random()-.5)*H*0.6; n.vx=0; n.vy=0; });
+
+  const links2 = links.filter(l=>idx[l.source]!=null && idx[l.target]!=null)
+                      .map(l=>({s:idx[l.source], t:idx[l.target], label:l.label}));
+
+  // 力导向迭代（Fruchterman-Reingold 简化版）
+  const K = Math.sqrt((W*H)/Math.max(1,nodes.length)) * 0.85;
+  for(let iter=0; iter<260; iter++){
+    // 斥力
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        let dx = nodes[i].x-nodes[j].x, dy = nodes[i].y-nodes[j].y;
+        let d2 = dx*dx+dy*dy || 0.01, d = Math.sqrt(d2);
+        let f = (K*K)/d2;
+        let fx = dx/d*f, fy = dy/d*f;
+        nodes[i].vx += fx; nodes[i].vy += fy;
+        nodes[j].vx -= fx; nodes[j].vy -= fy;
+      }
+    }
+    // 引力
+    for(const l of links2){
+      let a=nodes[l.s], b=nodes[l.t];
+      let dx=b.x-a.x, dy=b.y-a.y, d=Math.sqrt(dx*dx+dy*dy)||0.01;
+      let f = d*d/K;
+      let fx=dx/d*f, fy=dy/d*f;
+      a.vx += fx; a.vy += fy; b.vx -= fx; b.vy -= fy;
+    }
+    // 向心 + 阻尼 + 位移
+    for(const n of nodes){
+      n.vx += (W/2-n.x)*0.012;
+      n.vy += (H/2-n.y)*0.012;
+      n.x += Math.max(-40, Math.min(40, n.vx*0.09));
+      n.y += Math.max(-40, Math.min(40, n.vy*0.09));
+      n.vx *= 0.72; n.vy *= 0.72;
+      n.x = Math.max(38, Math.min(W-38, n.x));
+      n.y = Math.max(28, Math.min(H-28, n.y));
+    }
+  }
+
+  const color = n => n.type==="seed" ? "#4f8cff"
+    : n.type==="tag" ? "#22d3a6" : "#8ba0c4";
+  const radius = n => n.type==="seed" ? 15 : n.type==="tag" ? 9 : 10;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="ar" markerWidth="8" markerHeight="8" refX="15" refY="3"
+        orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M0,0 L0,6 L7,3 z" fill="#2c3d61"/>
+      </marker>
+      <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>`;
+
+  // 边
+  svg += `<g>`;
+  for(const l of links2){
+    const a=nodes[l.s], b=nodes[l.t];
+    svg += `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}"
+      x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}"
+      stroke="#2c3d61" stroke-width="1.2" marker-end="url(#ar)" opacity="0.75"/>`;
+  }
+  svg += `</g>`;
+
+  // 节点
+  svg += `<g>`;
+  for(const n of nodes){
+    const c = color(n), r = radius(n);
+    const glow = n.type==="seed" ? 'filter="url(#glow)"' : "";
+    svg += `<circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${r}"
+      fill="${c}" opacity="${n.type==="game"?0.85:1}" ${glow}/>`;
+    const label = (n.label||"").length>14 ? (n.label||"").slice(0,13)+"…" : (n.label||"");
+    const lc = n.type==="seed" ? "#e8eefc" : "#8ba0c4";
+    const fs = n.type==="seed" ? 12 : 10.5;
+    const fw = n.type==="seed" ? 600 : 400;
+    svg += `<text x="${n.x.toFixed(1)}" y="${(n.y+r+13).toFixed(1)}"
+      font-size="${fs}" font-weight="${fw}" fill="${lc}"
+      text-anchor="middle" font-family="system-ui,sans-serif">${esc(label)}</text>`;
+  }
+  svg += `</g></svg>`;
+
+  host.innerHTML = svg;
+
+  // 拖拽平移
+  const s = host.querySelector("svg");
+  let down=false, sx=0, sy=0;
+  s.addEventListener("mousedown", e=>{down=true;sx=e.clientX;sy=e.clientY;});
+  window.addEventListener("mouseup", ()=>down=false);
+  s.addEventListener("mousemove", e=>{
+    if(!down) return;
+    const vb = s.getAttribute("viewBox").split(" ").map(Number);
+    vb[0] -= (e.clientX-sx)*1.1;
+    vb[1] -= (e.clientY-sy)*1.1;
+    sx=e.clientX; sy=e.clientY;
+    s.setAttribute("viewBox", vb.join(" "));
+  });
+}
+
+async function loadGraph(appid){
+  const host = $("graph");
+  host.innerHTML = `<div class="loading" style="padding:24px">加载图谱…</div>`;
+  try{
+    const depth = $("kg-depth").value;
+    const j = await api(`/api/graph/${appid}?depth=${depth}&limit=40`);
+    drawGraph(j.data);
+    $("graph-info").innerHTML =
+      `${esc(j.data.nodes.find(n=>n.type==="seed")?.label || appid)} ·
+       ${j.meta.nodes} 个节点 · ${j.meta.edges} 条边 · ${j.meta.depth} 跳 · 耗时 ${j.meta.cost_ms} ms
+       · <span style="color:var(--acc)">蓝色=种子</span>
+       <span style="color:var(--acc2)">绿色=标签</span>
+       <span style="color:var(--dim)">灰色=相似游戏</span> · 可按住鼠标拖动`;
+  }catch(e){
+    host.innerHTML = `<div class="err" style="padding:24px">图谱加载失败：${esc(e.message)}</div>`;
+  }
+}
+
+async function doKgSearch(){
+  const q = $("kg-input").value.trim();
+  if(!q) return;
+  try{
+    const j = await api("/api/search?q=" + encodeURIComponent(q) + "&limit=6");
+    $("kg-pick").innerHTML = j.data.map(g=>
+      `<span class="chip" onclick="loadGraph(${g.appid})">${esc(g.name)}</span>`).join("")
+      || `<div class="empty">没有匹配结果</div>`;
+  }catch(e){
+    $("kg-pick").innerHTML = `<div class="err">${esc(e.message)}</div>`;
+  }
+}
+
+/* ---------------- 启动 ---------------- */
+loadOverview();
+loadTags();
+loadUsers();
+$("seed-input").addEventListener("keydown", e=>{ if(e.key==="Enter") doSearch(); });
+$("kg-input").addEventListener("keydown", e=>{ if(e.key==="Enter") doKgSearch(); });
+$("uid-input").addEventListener("keydown", e=>{ if(e.key==="Enter") doMatch(); });
+</script>
+<script src="/static/catalog.js"></script>
+</body>
+</html>

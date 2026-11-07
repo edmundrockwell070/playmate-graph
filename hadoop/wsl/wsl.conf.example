@@ -1,0 +1,9 @@
+[boot]
+systemd=true
+
+[interop]
+enabled=true
+appendWindowsPath=false
+
+[user]
+default=lab

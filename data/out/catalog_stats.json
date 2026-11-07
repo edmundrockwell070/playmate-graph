@@ -1,0 +1,826 @@
+{
+  "source": "mr1_clean.tsv",
+  "source_sha256": "030a1930802f2a3e87fdb788a2d808aaec33f701fba95266b43d8593e2fab520",
+  "currency": "USD",
+  "total_games": 3758,
+  "summary": {
+    "known_prices": 3749,
+    "unknown_prices": 9,
+    "average_price": 18.92,
+    "coop_games": 1742,
+    "price_bands": [
+      {
+        "name": "免费",
+        "count": 458
+      },
+      {
+        "name": "0–10 USD（不含 0）",
+        "count": 924
+      },
+      {
+        "name": "10–30 USD",
+        "count": 1789
+      },
+      {
+        "name": "30–60 USD",
+        "count": 530
+      },
+      {
+        "name": "60 USD 以上",
+        "count": 48
+      },
+      {
+        "name": "价格未知",
+        "count": 9
+      }
+    ],
+    "genres": [
+      {
+        "name": "Indie",
+        "count": 1853
+      },
+      {
+        "name": "Action",
+        "count": 1730
+      },
+      {
+        "name": "Adventure",
+        "count": 1535
+      },
+      {
+        "name": "Simulation",
+        "count": 1192
+      },
+      {
+        "name": "RPG",
+        "count": 1114
+      },
+      {
+        "name": "Strategy",
+        "count": 997
+      },
+      {
+        "name": "Casual",
+        "count": 920
+      },
+      {
+        "name": "Early Access",
+        "count": 452
+      },
+      {
+        "name": "Free To Play",
+        "count": 438
+      },
+      {
+        "name": "Massively Multiplayer",
+        "count": 300
+      },
+      {
+        "name": "Sports",
+        "count": 291
+      },
+      {
+        "name": "Racing",
+        "count": 270
+      },
+      {
+        "name": "Utilities",
+        "count": 14
+      },
+      {
+        "name": "Animation & Modeling",
+        "count": 11
+      },
+      {
+        "name": "Design & Illustration",
+        "count": 8
+      },
+      {
+        "name": "Game Development",
+        "count": 7
+      },
+      {
+        "name": "Video Production",
+        "count": 7
+      },
+      {
+        "name": "Education",
+        "count": 3
+      },
+      {
+        "name": "Photo Editing",
+        "count": 2
+      },
+      {
+        "name": "Web Publishing",
+        "count": 2
+      },
+      {
+        "name": "Audio Production",
+        "count": 1
+      },
+      {
+        "name": "Software Training",
+        "count": 1
+      }
+    ]
+  },
+  "genre_price": [
+    {
+      "genre": "Action",
+      "price_band": "免费",
+      "game_count": 213,
+      "known_prices": 213,
+      "average_price": 0.0,
+      "coop_games": 190
+    },
+    {
+      "genre": "Action",
+      "price_band": "0–10 USD（不含 0）",
+      "game_count": 379,
+      "known_prices": 379,
+      "average_price": 7.12,
+      "coop_games": 192
+    },
+    {
+      "genre": "Action",
+      "price_band": "10–30 USD",
+      "game_count": 811,
+      "known_prices": 811,
+      "average_price": 20.95,
+      "coop_games": 431
+    },
+    {
+      "genre": "Action",
+      "price_band": "30–60 USD",
+      "game_count": 287,
+      "known_prices": 287,
+      "average_price": 46.84,
+      "coop_games": 165
+    },
+    {
+      "genre": "Action",
+      "price_band": "60 USD 以上",
+      "game_count": 34,
+      "known_prices": 34,
+      "average_price": 70.28,
+      "coop_games": 15
+    },
+    {
+      "genre": "Action",
+      "price_band": "价格未知",
+      "game_count": 6,
+      "known_prices": 0,
+      "average_price": null,
+      "coop_games": 1
+    },
+    {
+      "genre": "Adventure",
+      "price_band": "免费",
+      "game_count": 160,
+      "known_prices": 160,
+      "average_price": 0.0,
+      "coop_games": 124
+    },
+    {
+      "genre": "Adventure",
+      "price_band": "0–10 USD（不含 0）",
+      "game_count": 339,
+      "known_prices": 339,
+      "average_price": 6.82,
+      "coop_games": 121
+    },
+    {
+      "genre": "Adventure",
+      "price_band": "10–30 USD",
+      "game_count": 796,
+      "known_prices": 796,
+      "average_price": 20.7,
+      "coop_games": 264
+    },
+    {
+      "genre": "Adventure",
+      "price_band": "30–60 USD",
+      "game_count": 215,
+      "known_prices": 215,
+      "average_price": 46.19,
+      "coop_games": 83
+    },
+    {
+      "genre": "Adventure",
+      "price_band": "60 USD 以上",
+      "game_count": 22,
+      "known_prices": 22,
+      "average_price": 69.99,
+      "coop_games": 4
+    },
+    {
+      "genre": "Adventure",
+      "price_band": "价格未知",
+      "game_count": 3,
+      "known_prices": 0,
+      "average_price": null,
+      "coop_games": 1
+    },
+    {
+      "genre": "Animation & Modeling",
+      "price_band": "免费",
+      "game_count": 5,
+      "known_prices": 5,
+      "average_price": 0.0,
+      "coop_games": 0
+    },
+    {
+      "genre": "Animation & Modeling",
+      "price_band": "0–10 USD（不含 0）",
+      "game_count": 3,
+      "known_prices": 3,
+      "average_price": 7.99,
+      "coop_games": 0
+    },
+    {
+      "genre": "Animation & Modeling",
+      "price_band": "10–30 USD",
+      "game_count": 3,
+      "known_prices": 3,
+      "average_price": 22.99,
+      "coop_games": 1
+    },
+    {
+      "genre": "Audio Production",
+      "price_band": "10–30 USD",
+      "game_count": 1,
+      "known_prices": 1,
+      "average_price": 24.99,
+      "coop_games": 1
+    },
+    {
+      "genre": "Casual",
+      "price_band": "免费",
+      "game_count": 153,
+      "known_prices": 153,
+      "average_price": 0.0,
+      "coop_games": 119
+    },
+    {
+      "genre": "Casual",
+      "price_band": "0–10 USD（不含 0）",
+      "game_count": 351,
+      "known_prices": 351,
+      "average_price": 7.01,
+      "coop_games": 138
+    },
+    {
+      "genre": "Casual",
+      "price_band": "10–30 USD",
+      "game_count": 363,
+      "known_prices": 363,
+      "average_price": 18.62,
+      "coop_games": 135
+    },
+    {
+      "genre": "Casual",
+      "price_band": "30–60 USD",
+      "game_count": 52,
+      "known_prices": 52,
+      "average_price": 41.69,
+      "coop_games": 27
+    },
+    {
+      "genre": "Casual",
+      "price_band": "价格未知",
+      "game_count": 1,
+      "known_prices": 0,
+      "average_price": null,
+      "coop_games": 1
+    },
+    {
+      "genre": "Design & Illustration",
+      "price_band": "免费",
+      "game_count": 2,
+      "known_prices": 2,
+      "average_price": 0.0,
+      "coop_games": 0
+    },
+    {
+      "genre": "Design & Illustration",
+      "price_band": "0–10 USD（不含 0）",
+      "game_count": 2,
+      "known_prices": 2,
+      "average_price": 7.49,
+      "coop_games": 0
+    },
+    {
+      "genre": "Design & Illustration",
+      "price_band": "10–30 USD",
+      "game_count": 2,
+      "known_prices": 2,
+      "average_price": 21.99,
+      "coop_games": 0
+    },
+    {
+      "genre": "Design & Illustration",
+      "price_band": "60 USD 以上",
+      "game_count": 2,
+      "known_prices": 2,
+      "average_price": 79.99,
+      "coop_games": 0
+    },
+    {
+      "genre": "Early Access",
+      "price_band": "免费",
+      "game_count": 31,
+      "known_prices": 31,
+      "average_price": 0.0,
+      "coop_games": 29
+    },
+    {
+      "genre": "Early Access",
+      "price_band": "0–10 USD（不含 0）",
+      "game_count": 90,
+      "known_prices": 90,
+      "average_price": 8.37,
+      "coop_games": 46
+    },
+    {
+      "genre": "Early Access",
+      "price_band": "10–30 USD",
+      "game_count": 309,
+      "known_prices": 309,
+      "average_price": 19.95,
+      "coop_games": 148
+    },
+    {
+      "genre": "Early Access",
+      "price_band": "30–60 USD",
+      "game_count": 22,
+      "known_prices": 22,
+      "average_price": 39.78,
+      "coop_games": 12
+    },
+    {
+      "genre": "Education",
+      "price_band": "免费",
+      "game_count": 1,
+      "known_prices": 1,
+      "average_price": 0.0,
+      "coop_games": 0
+    },
+    {
+      "genre": "Education",
+      "price_band": "60 USD 以上",
+      "game_count": 2,
+      "known_prices": 2,
+      "average_price": 79.99,
+      "coop_games": 0
+    },
+    {
+      "genre": "Free To Play",
+      "price_band": "免费",
+      "game_count": 422,
+      "known_prices": 422,
+      "average_price": 0.0,
+      "coop_games": 347
+    },
+    {
+      "genre": "Free To Play",
+      "price_band": "0–10 USD（不含 0）",
+      "game_count": 4,
+      "known_prices": 4,
+      "average_price": 8.74,
+      "coop_games": 2
+    },
+    {
+      "genre": "Free To Play",
+      "price_band": "10–30 USD",
+      "game_count": 12,
+      "known_prices": 12,
+      "average_price": 16.49,
+      "coop_games": 7
+    },
+    {
+      "genre": "Game Development",
+      "price_band": "免费",
+      "game_count": 1,
+      "known_prices": 1,
+      "average_price": 0.0,
+      "coop_games": 0
+    },
+    {
+      "genre": "Game Development",
+      "price_band": "10–30 USD",
+      "game_count": 2,
+      "known_prices": 2,
+      "average_price": 24.99,
+      "coop_games": 0
+    },
+    {
+      "genre": "Game Development",
+      "price_band": "30–60 USD",
+      "game_count": 2,
+      "known_prices": 2,
+      "average_price": 59.25,
+      "coop_games": 0
+    },
+    {
+      "genre": "Game Development",
+      "price_band": "60 USD 以上",
+      "game_count": 2,
+      "known_prices": 2,
+      "average_price": 79.99,
+      "coop_games": 0
+    },
+    {
+      "genre": "Indie",
+      "price_band": "免费",
+      "game_count": 124,
+      "known_prices": 124,
+      "average_price": 0.0,
+      "coop_games": 80
+    },
+    {
+      "genre": "Indie",
+      "price_band": "0–10 USD（不含 0）",
+      "game_count": 581,
+      "known_prices": 581,
+      "average_price": 7.11,
+      "coop_games": 215
+    },
+    {
+      "genre": "Indie",
+      "price_band": "10–30 USD",
+      "game_count": 1075,
+      "known_prices": 1075,
+      "average_price": 19.3,
+      "coop_games": 387
+    },
+    {
+      "genre": "Indie",
+      "price_band": "30–60 USD",
+      "game_count": 71,
+      "known_prices": 71,
+      "average_price": 39.68,
+      "coop_games": 38
+    },
+    {
+      "genre": "Indie",
+      "price_band": "60 USD 以上",
+      "game_count": 1,
+      "known_prices": 1,
+      "average_price": 69.99,
+      "coop_games": 1
+    },
+    {
+      "genre": "Indie",
+      "price_band": "价格未知",
+      "game_count": 1,
+      "known_prices": 0,
+      "average_price": null,
+      "coop_games": 0
+    },
+    {
+      "genre": "Massively Multiplayer",
+      "price_band": "免费",
+      "game_count": 198,
+      "known_prices": 198,
+      "average_price": 0.0,
+      "coop_games": 197
+    },
+    {
+      "genre": "Massively Multiplayer",
+      "price_band": "0–10 USD（不含 0）",
+      "game_count": 18,
+      "known_prices": 18,
+      "average_price": 6.67,
+      "coop_games": 17
+    },
+    {
+      "genre": "Massively Multiplayer",
+      "price_band": "10–30 USD",
+      "game_count": 63,
+      "known_prices": 63,
+      "average_price": 21.26,
+      "coop_games": 63
+    },
+    {
+      "genre": "Massively Multiplayer",
+      "price_band": "30–60 USD",
+      "game_count": 20,
+      "known_prices": 20,
+      "average_price": 42.16,
+      "coop_games": 20
+    },
+    {
+      "genre": "Massively Multiplayer",
+      "price_band": "价格未知",
+      "game_count": 1,
+      "known_prices": 0,
+      "average_price": null,
+      "coop_games": 1
+    },
+    {
+      "genre": "Photo Editing",
+      "price_band": "0–10 USD（不含 0）",
+      "game_count": 2,
+      "known_prices": 2,
+      "average_price": 7.49,
+      "coop_games": 0
+    },
+    {
+      "genre": "RPG",
+      "price_band": "免费",
+      "game_count": 211,
+      "known_prices": 211,
+      "average_price": 0.0,
+      "coop_games": 179
+    },
+    {
+      "genre": "RPG",
+      "price_band": "0–10 USD（不含 0）",
+      "game_count": 159,
+      "known_prices": 159,
+      "average_price": 7.46,
+      "coop_games": 47
+    },
+    {
+      "genre": "RPG",
+      "price_band": "10–30 USD",
+      "game_count": 542,
+      "known_prices": 542,
+      "average_price": 20.35,
+      "coop_games": 168
+    },
+    {
+      "genre": "RPG",
+      "price_band": "30–60 USD",
+      "game_count": 183,
+      "known_prices": 183,
+      "average_price": 47.34,
+      "coop_games": 63
+    },
+    {
+      "genre": "RPG",
+      "price_band": "60 USD 以上",
+      "game_count": 18,
+      "known_prices": 18,
+      "average_price": 71.1,
+      "coop_games": 5
+    },
+    {
+      "genre": "RPG",
+      "price_band": "价格未知",
+      "game_count": 1,
+      "known_prices": 0,
+      "average_price": null,
+      "coop_games": 0
+    },
+    {
+      "genre": "Racing",
+      "price_band": "免费",
+      "game_count": 16,
+      "known_prices": 16,
+      "average_price": 0.0,
+      "coop_games": 16
+    },
+    {
+      "genre": "Racing",
+      "price_band": "0–10 USD（不含 0）",
+      "game_count": 57,
+      "known_prices": 57,
+      "average_price": 6.63,
+      "coop_games": 39
+    },
+    {
+      "genre": "Racing",
+      "price_band": "10–30 USD",
+      "game_count": 148,
+      "known_prices": 148,
+      "average_price": 21.04,
+      "coop_games": 108
+    },
+    {
+      "genre": "Racing",
+      "price_band": "30–60 USD",
+      "game_count": 44,
+      "known_prices": 44,
+      "average_price": 46.43,
+      "coop_games": 40
+    },
+    {
+      "genre": "Racing",
+      "price_band": "60 USD 以上",
+      "game_count": 5,
+      "known_prices": 5,
+      "average_price": 69.99,
+      "coop_games": 5
+    },
+    {
+      "genre": "Simulation",
+      "price_band": "免费",
+      "game_count": 115,
+      "known_prices": 115,
+      "average_price": 0.0,
+      "coop_games": 92
+    },
+    {
+      "genre": "Simulation",
+      "price_band": "0–10 USD（不含 0）",
+      "game_count": 306,
+      "known_prices": 306,
+      "average_price": 6.9,
+      "coop_games": 111
+    },
+    {
+      "genre": "Simulation",
+      "price_band": "10–30 USD",
+      "game_count": 613,
+      "known_prices": 613,
+      "average_price": 20.19,
+      "coop_games": 249
+    },
+    {
+      "genre": "Simulation",
+      "price_band": "30–60 USD",
+      "game_count": 149,
+      "known_prices": 149,
+      "average_price": 44.14,
+      "coop_games": 88
+    },
+    {
+      "genre": "Simulation",
+      "price_band": "60 USD 以上",
+      "game_count": 8,
+      "known_prices": 8,
+      "average_price": 71.24,
+      "coop_games": 8
+    },
+    {
+      "genre": "Simulation",
+      "price_band": "价格未知",
+      "game_count": 1,
+      "known_prices": 0,
+      "average_price": null,
+      "coop_games": 1
+    },
+    {
+      "genre": "Software Training",
+      "price_band": "0–10 USD（不含 0）",
+      "game_count": 1,
+      "known_prices": 1,
+      "average_price": 9.99,
+      "coop_games": 0
+    },
+    {
+      "genre": "Sports",
+      "price_band": "免费",
+      "game_count": 33,
+      "known_prices": 33,
+      "average_price": 0.0,
+      "coop_games": 32
+    },
+    {
+      "genre": "Sports",
+      "price_band": "0–10 USD（不含 0）",
+      "game_count": 56,
+      "known_prices": 56,
+      "average_price": 7.32,
+      "coop_games": 39
+    },
+    {
+      "genre": "Sports",
+      "price_band": "10–30 USD",
+      "game_count": 136,
+      "known_prices": 136,
+      "average_price": 21.31,
+      "coop_games": 95
+    },
+    {
+      "genre": "Sports",
+      "price_band": "30–60 USD",
+      "game_count": 58,
+      "known_prices": 58,
+      "average_price": 46.41,
+      "coop_games": 54
+    },
+    {
+      "genre": "Sports",
+      "price_band": "60 USD 以上",
+      "game_count": 8,
+      "known_prices": 8,
+      "average_price": 69.99,
+      "coop_games": 8
+    },
+    {
+      "genre": "Strategy",
+      "price_band": "免费",
+      "game_count": 156,
+      "known_prices": 156,
+      "average_price": 0.0,
+      "coop_games": 134
+    },
+    {
+      "genre": "Strategy",
+      "price_band": "0–10 USD（不含 0）",
+      "game_count": 247,
+      "known_prices": 247,
+      "average_price": 7.26,
+      "coop_games": 78
+    },
+    {
+      "genre": "Strategy",
+      "price_band": "10–30 USD",
+      "game_count": 476,
+      "known_prices": 476,
+      "average_price": 20.53,
+      "coop_games": 169
+    },
+    {
+      "genre": "Strategy",
+      "price_band": "30–60 USD",
+      "game_count": 115,
+      "known_prices": 115,
+      "average_price": 45.13,
+      "coop_games": 68
+    },
+    {
+      "genre": "Strategy",
+      "price_band": "60 USD 以上",
+      "game_count": 2,
+      "known_prices": 2,
+      "average_price": 69.99,
+      "coop_games": 2
+    },
+    {
+      "genre": "Strategy",
+      "price_band": "价格未知",
+      "game_count": 1,
+      "known_prices": 0,
+      "average_price": null,
+      "coop_games": 0
+    },
+    {
+      "genre": "Utilities",
+      "price_band": "免费",
+      "game_count": 4,
+      "known_prices": 4,
+      "average_price": 0.0,
+      "coop_games": 0
+    },
+    {
+      "genre": "Utilities",
+      "price_band": "0–10 USD（不含 0）",
+      "game_count": 6,
+      "known_prices": 6,
+      "average_price": 6.99,
+      "coop_games": 0
+    },
+    {
+      "genre": "Utilities",
+      "price_band": "10–30 USD",
+      "game_count": 3,
+      "known_prices": 3,
+      "average_price": 25.32,
+      "coop_games": 0
+    },
+    {
+      "genre": "Utilities",
+      "price_band": "30–60 USD",
+      "game_count": 1,
+      "known_prices": 1,
+      "average_price": 59.0,
+      "coop_games": 0
+    },
+    {
+      "genre": "Video Production",
+      "price_band": "免费",
+      "game_count": 3,
+      "known_prices": 3,
+      "average_price": 0.0,
+      "coop_games": 0
+    },
+    {
+      "genre": "Video Production",
+      "price_band": "0–10 USD（不含 0）",
+      "game_count": 1,
+      "known_prices": 1,
+      "average_price": 8.99,
+      "coop_games": 0
+    },
+    {
+      "genre": "Video Production",
+      "price_band": "10–30 USD",
+      "game_count": 3,
+      "known_prices": 3,
+      "average_price": 28.32,
+      "coop_games": 1
+    },
+    {
+      "genre": "Web Publishing",
+      "price_band": "60 USD 以上",
+      "game_count": 2,
+      "known_prices": 2,
+      "average_price": 79.99,
+      "coop_games": 0
+    }
+  ]
+}

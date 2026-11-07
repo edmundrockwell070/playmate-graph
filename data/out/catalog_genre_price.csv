@@ -1,0 +1,88 @@
+﻿genre,price_band,game_count,known_prices,average_price,coop_games
+Action,免费,213,213,0.0,190
+Action,0–10 USD（不含 0）,379,379,7.12,192
+Action,10–30 USD,811,811,20.95,431
+Action,30–60 USD,287,287,46.84,165
+Action,60 USD 以上,34,34,70.28,15
+Action,价格未知,6,0,,1
+Adventure,免费,160,160,0.0,124
+Adventure,0–10 USD（不含 0）,339,339,6.82,121
+Adventure,10–30 USD,796,796,20.7,264
+Adventure,30–60 USD,215,215,46.19,83
+Adventure,60 USD 以上,22,22,69.99,4
+Adventure,价格未知,3,0,,1
+Animation & Modeling,免费,5,5,0.0,0
+Animation & Modeling,0–10 USD（不含 0）,3,3,7.99,0
+Animation & Modeling,10–30 USD,3,3,22.99,1
+Audio Production,10–30 USD,1,1,24.99,1
+Casual,免费,153,153,0.0,119
+Casual,0–10 USD（不含 0）,351,351,7.01,138
+Casual,10–30 USD,363,363,18.62,135
+Casual,30–60 USD,52,52,41.69,27
+Casual,价格未知,1,0,,1
+Design & Illustration,免费,2,2,0.0,0
+Design & Illustration,0–10 USD（不含 0）,2,2,7.49,0
+Design & Illustration,10–30 USD,2,2,21.99,0
+Design & Illustration,60 USD 以上,2,2,79.99,0
+Early Access,免费,31,31,0.0,29
+Early Access,0–10 USD（不含 0）,90,90,8.37,46
+Early Access,10–30 USD,309,309,19.95,148
+Early Access,30–60 USD,22,22,39.78,12
+Education,免费,1,1,0.0,0
+Education,60 USD 以上,2,2,79.99,0
+Free To Play,免费,422,422,0.0,347
+Free To Play,0–10 USD（不含 0）,4,4,8.74,2
+Free To Play,10–30 USD,12,12,16.49,7
+Game Development,免费,1,1,0.0,0
+Game Development,10–30 USD,2,2,24.99,0
+Game Development,30–60 USD,2,2,59.25,0
+Game Development,60 USD 以上,2,2,79.99,0
+Indie,免费,124,124,0.0,80
+Indie,0–10 USD（不含 0）,581,581,7.11,215
+Indie,10–30 USD,1075,1075,19.3,387
+Indie,30–60 USD,71,71,39.68,38
+Indie,60 USD 以上,1,1,69.99,1
+Indie,价格未知,1,0,,0
+Massively Multiplayer,免费,198,198,0.0,197
+Massively Multiplayer,0–10 USD（不含 0）,18,18,6.67,17
+Massively Multiplayer,10–30 USD,63,63,21.26,63
+Massively Multiplayer,30–60 USD,20,20,42.16,20
+Massively Multiplayer,价格未知,1,0,,1
+Photo Editing,0–10 USD（不含 0）,2,2,7.49,0
+RPG,免费,211,211,0.0,179
+RPG,0–10 USD（不含 0）,159,159,7.46,47
+RPG,10–30 USD,542,542,20.35,168
+RPG,30–60 USD,183,183,47.34,63
+RPG,60 USD 以上,18,18,71.1,5
+RPG,价格未知,1,0,,0
+Racing,免费,16,16,0.0,16
+Racing,0–10 USD（不含 0）,57,57,6.63,39
+Racing,10–30 USD,148,148,21.04,108
+Racing,30–60 USD,44,44,46.43,40
+Racing,60 USD 以上,5,5,69.99,5
+Simulation,免费,115,115,0.0,92
+Simulation,0–10 USD（不含 0）,306,306,6.9,111
+Simulation,10–30 USD,613,613,20.19,249
+Simulation,30–60 USD,149,149,44.14,88
+Simulation,60 USD 以上,8,8,71.24,8
+Simulation,价格未知,1,0,,1
+Software Training,0–10 USD（不含 0）,1,1,9.99,0
+Sports,免费,33,33,0.0,32
+Sports,0–10 USD（不含 0）,56,56,7.32,39
+Sports,10–30 USD,136,136,21.31,95
+Sports,30–60 USD,58,58,46.41,54
+Sports,60 USD 以上,8,8,69.99,8
+Strategy,免费,156,156,0.0,134
+Strategy,0–10 USD（不含 0）,247,247,7.26,78
+Strategy,10–30 USD,476,476,20.53,169
+Strategy,30–60 USD,115,115,45.13,68
+Strategy,60 USD 以上,2,2,69.99,2
+Strategy,价格未知,1,0,,0
+Utilities,免费,4,4,0.0,0
+Utilities,0–10 USD（不含 0）,6,6,6.99,0
+Utilities,10–30 USD,3,3,25.32,0
+Utilities,30–60 USD,1,1,59.0,0
+Video Production,免费,3,3,0.0,0
+Video Production,0–10 USD（不含 0）,1,1,8.99,0
+Video Production,10–30 USD,3,3,28.32,1
+Web Publishing,60 USD 以上,2,2,79.99,0

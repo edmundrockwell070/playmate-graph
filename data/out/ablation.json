@@ -1,0 +1,76 @@
+{
+  "k": 10,
+  "results": [
+    {
+      "config": "A 纯内容",
+      "weights": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "precision": 0.11,
+      "recall": 0.1454,
+      "ndcg": 0.1602,
+      "users": 80
+    },
+    {
+      "config": "B 纯图谱",
+      "weights": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "precision": 0.1062,
+      "recall": 0.1448,
+      "ndcg": 0.149,
+      "users": 80
+    },
+    {
+      "config": "C 纯质量基线",
+      "weights": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "precision": 0.0025,
+      "recall": 0.0022,
+      "ndcg": 0.0019,
+      "users": 80
+    },
+    {
+      "config": "D 内容+图谱",
+      "weights": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "precision": 0.115,
+      "recall": 0.1545,
+      "ndcg": 0.161,
+      "users": 80
+    },
+    {
+      "config": "E 完整融合(本项目)",
+      "weights": [
+        0.45,
+        0.4,
+        0.15
+      ],
+      "precision": 0.1162,
+      "recall": 0.1532,
+      "ndcg": 0.1613,
+      "users": 80
+    },
+    {
+      "config": "网格最优",
+      "weights": [
+        0.65,
+        0.35,
+        0.0
+      ],
+      "precision": 0.1212,
+      "ndcg": 0.1668,
+      "users": 80
+    }
+  ]
+}

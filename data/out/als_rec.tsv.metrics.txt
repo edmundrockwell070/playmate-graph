@@ -1,0 +1,15 @@
+# 本地 numpy ALS（与 Spark MLlib ALS 同算法）
+interactions=25978
+users=800
+items=3251
+density=0.009988
+rank=32
+iter=12
+reg=0.1
+train=21116
+test=4862
+rmse=4.393163
+mae=4.189861
+precision@10=0.116625
+recall@10=0.188907
+ndcg@10=0.181421
