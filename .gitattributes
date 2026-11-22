@@ -10,6 +10,8 @@
 *.csv text eol=lf
 *.json text eol=lf
 *.jsonl text eol=lf
+# Preserve trailing spaces present in the captured descriptions.
+data/raw/kg_games.csv whitespace=-blank-at-eol
 *.png binary
 *.pdf binary
 *.docx binary

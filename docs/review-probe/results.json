@@ -1,0 +1,320 @@
+{
+  "tested_at": "2026-11-13T16:36:20+08:00",
+  "probes": [
+    {
+      "endpoint": "new",
+      "route": "proxy",
+      "appid": 252490,
+      "language": "schinese",
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "final_path": "/IUserReviewsService/GetAppReviews/v1/",
+      "bytes": 57451,
+      "returned": 100,
+      "cursor_present": true,
+      "total_matching": 28604,
+      "query_summary": {
+        "num_reviews": 100,
+        "review_score": 6,
+        "review_score_desc": "Mostly Positive",
+        "total_positive": 21643,
+        "total_negative": 6961,
+        "total_reviews": 28604
+      },
+      "seconds": 0.81
+    },
+    {
+      "endpoint": "new",
+      "route": "proxy",
+      "appid": 252490,
+      "language": "schinese",
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "final_path": "/IUserReviewsService/GetAppReviews/v1/",
+      "bytes": 64256,
+      "returned": 100,
+      "cursor_present": true,
+      "total_matching": 28604,
+      "query_summary": {
+        "num_reviews": 100
+      },
+      "seconds": 0.88
+    },
+    {
+      "endpoint": "new",
+      "route": "proxy",
+      "appid": 413150,
+      "language": "schinese",
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "final_path": "/IUserReviewsService/GetAppReviews/v1/",
+      "bytes": 62897,
+      "returned": 100,
+      "cursor_present": true,
+      "total_matching": 221878,
+      "query_summary": {
+        "num_reviews": 100,
+        "review_score": 9,
+        "review_score_desc": "Overwhelmingly Positive",
+        "total_positive": 216867,
+        "total_negative": 5011,
+        "total_reviews": 221878
+      },
+      "seconds": 0.83
+    },
+    {
+      "endpoint": "new",
+      "route": "proxy",
+      "appid": 413150,
+      "language": "schinese",
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "final_path": "/IUserReviewsService/GetAppReviews/v1/",
+      "bytes": 59661,
+      "returned": 100,
+      "cursor_present": true,
+      "total_matching": 221878,
+      "query_summary": {
+        "num_reviews": 100
+      },
+      "seconds": 0.95
+    },
+    {
+      "endpoint": "new",
+      "route": "proxy",
+      "appid": 730,
+      "language": "schinese",
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "final_path": "/IUserReviewsService/GetAppReviews/v1/",
+      "bytes": 56733,
+      "returned": 100,
+      "cursor_present": true,
+      "total_matching": 1421751,
+      "query_summary": {
+        "num_reviews": 100,
+        "review_score": 8,
+        "review_score_desc": "Very Positive",
+        "total_positive": 1265335,
+        "total_negative": 156416,
+        "total_reviews": 1421751
+      },
+      "seconds": 1.03
+    },
+    {
+      "endpoint": "new",
+      "route": "proxy",
+      "appid": 730,
+      "language": "schinese",
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "final_path": "/IUserReviewsService/GetAppReviews/v1/",
+      "bytes": 57014,
+      "returned": 100,
+      "cursor_present": true,
+      "total_matching": 1421751,
+      "query_summary": {
+        "num_reviews": 100
+      },
+      "seconds": 1.17
+    },
+    {
+      "endpoint": "new",
+      "route": "proxy",
+      "appid": 1091500,
+      "language": "schinese",
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "final_path": "/IUserReviewsService/GetAppReviews/v1/",
+      "bytes": 67387,
+      "returned": 100,
+      "cursor_present": true,
+      "total_matching": 251737,
+      "query_summary": {
+        "num_reviews": 100,
+        "review_score": 8,
+        "review_score_desc": "Very Positive",
+        "total_positive": 201806,
+        "total_negative": 49931,
+        "total_reviews": 251737
+      },
+      "seconds": 0.95
+    },
+    {
+      "endpoint": "new",
+      "route": "proxy",
+      "appid": 1091500,
+      "language": "schinese",
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "final_path": "/IUserReviewsService/GetAppReviews/v1/",
+      "bytes": 66511,
+      "returned": 100,
+      "cursor_present": true,
+      "total_matching": 251737,
+      "query_summary": {
+        "num_reviews": 100
+      },
+      "seconds": 1.2
+    },
+    {
+      "endpoint": "new",
+      "route": "proxy",
+      "appid": 570,
+      "language": "schinese",
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "final_path": "/IUserReviewsService/GetAppReviews/v1/",
+      "bytes": 57585,
+      "returned": 100,
+      "cursor_present": true,
+      "total_matching": 208069,
+      "query_summary": {
+        "num_reviews": 100,
+        "review_score": 6,
+        "review_score_desc": "Mostly Positive",
+        "total_positive": 163709,
+        "total_negative": 44360,
+        "total_reviews": 208069
+      },
+      "seconds": 1.11
+    },
+    {
+      "endpoint": "new",
+      "route": "proxy",
+      "appid": 570,
+      "language": "schinese",
+      "status": 200,
+      "content_type": "application/json; charset=UTF-8",
+      "final_path": "/IUserReviewsService/GetAppReviews/v1/",
+      "bytes": 55787,
+      "returned": 100,
+      "cursor_present": true,
+      "total_matching": 208069,
+      "query_summary": {
+        "num_reviews": 100
+      },
+      "seconds": 0.88
+    }
+  ],
+  "games": [
+    {
+      "appid": 252490,
+      "name": "Rust",
+      "page1": 100,
+      "page2": 100,
+      "unique": 200,
+      "duplicate_between_pages": 0,
+      "cursor_advanced": true,
+      "chinese": 200,
+      "positive": 160,
+      "negative": 40,
+      "short_under_10": 109,
+      "median_chars": 8.0,
+      "field_coverage": {
+        "review_id": 200,
+        "text": 200,
+        "recommendation_label": 200,
+        "created_time": 200,
+        "playtime_at_review": 200
+      }
+    },
+    {
+      "appid": 413150,
+      "name": "Stardew Valley",
+      "page1": 100,
+      "page2": 100,
+      "unique": 200,
+      "duplicate_between_pages": 0,
+      "cursor_advanced": true,
+      "chinese": 200,
+      "positive": 197,
+      "negative": 3,
+      "short_under_10": 124,
+      "median_chars": 7.0,
+      "field_coverage": {
+        "review_id": 200,
+        "text": 199,
+        "recommendation_label": 200,
+        "created_time": 200,
+        "playtime_at_review": 200
+      }
+    },
+    {
+      "appid": 730,
+      "name": "Counter-Strike 2",
+      "page1": 100,
+      "page2": 100,
+      "unique": 200,
+      "duplicate_between_pages": 0,
+      "cursor_advanced": true,
+      "chinese": 200,
+      "positive": 163,
+      "negative": 37,
+      "short_under_10": 143,
+      "median_chars": 5.0,
+      "field_coverage": {
+        "review_id": 200,
+        "text": 200,
+        "recommendation_label": 200,
+        "created_time": 200,
+        "playtime_at_review": 200
+      }
+    },
+    {
+      "appid": 1091500,
+      "name": "Cyberpunk 2077",
+      "page1": 100,
+      "page2": 100,
+      "unique": 200,
+      "duplicate_between_pages": 0,
+      "cursor_advanced": true,
+      "chinese": 200,
+      "positive": 172,
+      "negative": 28,
+      "short_under_10": 109,
+      "median_chars": 8.0,
+      "field_coverage": {
+        "review_id": 200,
+        "text": 200,
+        "recommendation_label": 200,
+        "created_time": 200,
+        "playtime_at_review": 200
+      }
+    },
+    {
+      "appid": 570,
+      "name": "Dota 2",
+      "page1": 100,
+      "page2": 100,
+      "unique": 200,
+      "duplicate_between_pages": 0,
+      "cursor_advanced": true,
+      "chinese": 200,
+      "positive": 142,
+      "negative": 58,
+      "short_under_10": 123,
+      "median_chars": 7.0,
+      "field_coverage": {
+        "review_id": 200,
+        "text": 200,
+        "recommendation_label": 200,
+        "created_time": 200,
+        "playtime_at_review": 200
+      }
+    }
+  ],
+  "selected_endpoint": "new",
+  "selected_route": "proxy",
+  "conclusion": "Small-sample results only; not proof of large-scale availability or representative sentiment.",
+  "overall": {
+    "reviews": 1000,
+    "nonempty": 999,
+    "short_under_10": 608,
+    "at_least_20_chars": 209,
+    "median_chars": 7.0,
+    "requests": 10,
+    "all_http_200": true,
+    "mean_request_seconds": 0.98
+  }
+}

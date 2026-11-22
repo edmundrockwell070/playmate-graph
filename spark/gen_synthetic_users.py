@@ -34,6 +34,7 @@ import os
 import random
 import sys
 from collections import defaultdict
+from pathlib import Path
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -147,10 +148,11 @@ def build_taste_clusters(tag_index, aff, n_clusters=24, seed=7):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--games", default="../kg_games.csv")
-    ap.add_argument("--rules", default="data/out/mr3_rules.tsv")
-    ap.add_argument("--sim", default="data/out/mr4c_topk.tsv")
-    ap.add_argument("--out", default="data/out/user_game.tsv")
+    data_dir = Path(__file__).resolve().parents[1] / "data"
+    ap.add_argument("--games", default=str(data_dir / "raw/kg_games.csv"))
+    ap.add_argument("--rules", default=str(data_dir / "out/mr3_rules.tsv"))
+    ap.add_argument("--sim", default=str(data_dir / "out/mr4c_topk.tsv"))
+    ap.add_argument("--out", default=str(data_dir / "out/user_game.tsv"))
     ap.add_argument("--users", type=int, default=800)
     ap.add_argument("--min-games", type=int, default=12)
     ap.add_argument("--max-games", type=int, default=55)

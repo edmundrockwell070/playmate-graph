@@ -4,7 +4,7 @@
 app.py —— FastAPI 服务入口
 
 接口设计原则：
-  1. 所有接口都是幂等 GET（除健康检查），方便缓存和前端直连
+  1. 查询使用 GET；按需评论采集使用 POST 创建可复用的后台任务
   2. 返回结构统一 {ok, data, meta}，前端不需要判断多种形态
   3. 每个接口在响应里带上 cost_ms，答辩时可以直接展示性能数字
   4. 挂载静态目录，一个进程同时提供 API 和网页
@@ -30,6 +30,11 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from service import get_service
+from review_analysis import router as review_analysis_router
+from reviews import ReviewUnavailable, get_reviews
+from epic_store import EpicUnavailable, get_epic_data
+from trending import get_board
+from spark_trending import SparkTrendUnavailable, read_spark_trending
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FRONTEND_DIR = os.path.normpath(os.path.join(HERE, "..", "frontend"))
@@ -39,6 +44,8 @@ app = FastAPI(
     description="基于知识图谱的 Steam 游戏推荐与玩家组队系统",
     version="1.0.0",
 )
+
+app.include_router(review_analysis_router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -72,8 +79,10 @@ def _warmup():
 def health():
     t0 = time.perf_counter()
     svc = get_service()
-    return ok({"status": "up", "games": len(svc.games)}, t0,
-              data_mode=os.environ.get("DATA_MODE", "local"))
+    return ok({"status": "up", "service": "playmate-graph",
+               "games": len(svc.games)}, t0,
+              data_mode=svc.src.mode,
+              requested_mode=os.environ.get("DATA_MODE", "local"))
 
 
 @app.get("/api/overview")
@@ -81,6 +90,26 @@ def overview():
     t0 = time.perf_counter()
     svc = get_service()
     return ok(svc.overview(), t0)
+
+
+@app.get("/api/trending")
+def trending(limit: int = Query(20, ge=1, le=50)):
+    t0 = time.perf_counter()
+    return JSONResponse(ok(get_board(get_service().games).snapshot(limit), t0,
+                           data_kind="simulated"),
+                        headers={"Cache-Control": "no-store"})
+
+
+@app.get("/api/trending/spark")
+def spark_trending(limit: int = Query(20, ge=1, le=50)):
+    t0 = time.perf_counter()
+    try:
+        data = read_spark_trending(limit)
+    except SparkTrendUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return JSONResponse(ok(data, t0, data_kind="simulated",
+                           engine="spark_structured_streaming"),
+                        headers={"Cache-Control": "no-store"})
 
 
 @app.get("/api/tags")
@@ -109,6 +138,36 @@ def game_detail(appid: str):
     payload["tags_list"] = g["tags_list"]
     payload["genres_list"] = g["genres_list"]
     return ok(payload, t0)
+
+
+@app.get("/api/game/{appid}/reviews")
+def game_reviews(appid: str,
+                 language: Literal["schinese", "english", "all"] = "schinese",
+                 sort: Literal["helpful", "recent"] = "helpful",
+                 limit: int = Query(6, ge=1, le=10)):
+    t0 = time.perf_counter()
+    if appid not in get_service().games:
+        raise HTTPException(404, f"游戏 {appid} 不存在")
+    try:
+        result = get_reviews(appid, language, sort, limit)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    except ReviewUnavailable as exc:
+        raise HTTPException(502, str(exc)) from exc
+    return ok(result, t0)
+
+
+@app.get("/api/game/{appid}/epic")
+def game_epic(appid: str, country: Literal["CN", "US"] = "CN"):
+    t0 = time.perf_counter()
+    game = get_service().games.get(appid)
+    if not game:
+        raise HTTPException(404, f"游戏 {appid} 不存在")
+    try:
+        result = get_epic_data(appid, game["name"], country)
+    except EpicUnavailable as exc:
+        raise HTTPException(502, str(exc)) from exc
+    return ok(result, t0)
 
 
 @app.get("/api/catalog/facets")
@@ -164,6 +223,19 @@ def recommend_by_tags(
     return ok(res, t0, topk=topk, only_coop=only_coop)
 
 
+@app.get("/api/recommend/user/{user_id}")
+def recommend_for_user(user_id: str, topk: int = Query(10, ge=1, le=50)):
+    """Spark ALS 候选 + 内容偏好 + 图谱邻居 + PageRank 融合推荐。"""
+    t0 = time.perf_counter()
+    try:
+        result = get_service().recommend_for_user(user_id, topk)
+    except RuntimeError as exc:
+        raise HTTPException(503, str(exc)) from exc
+    if result is None:
+        raise HTTPException(404, f"用户 {user_id} 没有游戏交互记录")
+    return ok(result, t0, topk=topk)
+
+
 # ---------------------------------------------------------------------------
 # 组队
 # ---------------------------------------------------------------------------
@@ -213,6 +285,28 @@ def match(user_id: str, topk: int = Query(8, ge=1, le=50)):
 # ---------------------------------------------------------------------------
 # 图谱
 # ---------------------------------------------------------------------------
+@app.get("/api/graph/communities")
+def graph_communities(limit: int = Query(30, ge=1, le=500),
+                      min_size: int = Query(2, ge=1, le=1000)):
+    """GraphFrames 标签传播社区与连通分量概览。"""
+    t0 = time.perf_counter()
+    try:
+        data = get_service().communities.overview(limit, min_size)
+    except RuntimeError as exc:
+        raise HTTPException(503, str(exc)) from exc
+    return ok(data, t0)
+
+
+@app.get("/api/graph/community/{label}")
+def graph_community(label: str, graph_limit: int = Query(32, ge=5, le=60)):
+    """一个社区的核心游戏和可浏览的关系图样本。"""
+    t0 = time.perf_counter()
+    data = get_service().communities.detail(label, graph_limit)
+    if data is None:
+        raise HTTPException(404, f"社区 {label} 不存在")
+    return ok(data, t0)
+
+
 @app.get("/api/graph/{appid}")
 def graph(appid: str, depth: int = Query(2, ge=1, le=3),
           limit: int = Query(40, ge=5, le=200)):

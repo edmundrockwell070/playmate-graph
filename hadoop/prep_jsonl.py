@@ -13,11 +13,13 @@ prep_jsonl.py —— 把 kg_games_raw.json（美化数组）转成 Hadoop 可直
 import json
 import os
 import sys
+from pathlib import Path
 
 
 def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else "../data/raw/kg_games_raw.json"
-    dst = sys.argv[2] if len(sys.argv) > 2 else "../data/raw/kg_games.jsonl"
+    raw_dir = Path(__file__).resolve().parents[1] / "data/raw"
+    src = sys.argv[1] if len(sys.argv) > 1 else raw_dir / "kg_games_raw.json"
+    dst = sys.argv[2] if len(sys.argv) > 2 else raw_dir / "kg_games.jsonl"
 
     with open(src, "r", encoding="utf-8") as f:
         data = json.load(f)

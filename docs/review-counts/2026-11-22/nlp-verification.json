@@ -1,0 +1,7 @@
+{
+  "games": 500,
+  "analyzed_reviews": 816524,
+  "candidate_clauses": 150214,
+  "insufficient_topic_groups": 2,
+  "status": "PASS"
+}

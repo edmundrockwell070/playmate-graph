@@ -51,6 +51,14 @@ cat > "$HB/conf/hbase-site.xml" <<'XML'
     <value>localhost</value>
   </property>
   <property>
+    <name>hbase.wal.provider</name>
+    <value>filesystem</value>
+  </property>
+  <property>
+    <name>hbase.wal.meta_provider</name>
+    <value>filesystem</value>
+  </property>
+  <property>
     <name>hbase.master.info.port</name>
     <value>16010</value>
   </property>

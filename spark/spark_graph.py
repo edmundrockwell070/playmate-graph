@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-spark_graph.py —— Spark GraphFrames 图分析（PageRank / 连通分量 / 度数分布）
+spark_graph.py —— Spark GraphFrames 图分析（PageRank / 连通分量 / 社区 / 度数）
 
 为什么图算法必须用 Spark：
   PageRank、社区发现这类算法本质上也是**迭代**的（PageRank 默认 10~20 轮，
@@ -17,10 +17,10 @@ spark_graph.py —— Spark GraphFrames 图分析（PageRank / 连通分量 / �
   2. 连通分量：检验图谱是否连通，孤立子图有多少
   3. 度数分布：识别超级节点（长尾标签），为 HBase 分区设计提供依据
   4. Motif 查询：两跳相似游戏 —— 这正是在线"猜你喜欢"的召回逻辑
+  5. 标签传播：把大连通分量拆成可浏览的相似游戏社区
 
 用法：
-    spark-submit --packages graphframes:graphframes:0.8.2-spark3.2-s_2.12 \
-        spark_graph.py --edges data/out/mr4c_topk.tsv
+    bash spark/run_graph.sh --edges data/out/mr4c_topk.tsv
 """
 import argparse
 import os
@@ -30,11 +30,16 @@ from pyspark.sql import SparkSession, functions as F
 
 
 def build_spark(app_name="PlayMate-Graph"):
+    jar_dir = "/home/lab/graphframes-jars"
+    jars = ["graphframes-spark3_2.12-0.12.3.jar",
+            "graphframes-graphx-spark3_2.12-0.12.3.jar",
+            "datasketches-java-6.2.0.jar",
+            "datasketches-memory-3.0.2.jar"]
     return (SparkSession.builder
             .appName(app_name)
             .config("spark.sql.shuffle.partitions", "16")
-            .config("spark.jars.packages",
-                    "graphframes:graphframes:0.8.2-spark3.2-s_2.12")
+            .config("spark.hadoop.fs.defaultFS", "file:///")
+            .config("spark.jars", ",".join(os.path.join(jar_dir, j) for j in jars))
             .getOrCreate())
 
 
@@ -43,11 +48,14 @@ def main():
     ap.add_argument("--edges", default="data/out/mr4c_topk.tsv")
     ap.add_argument("--out", default="data/out/graph_analysis")
     ap.add_argument("--topk", type=int, default=10)
+    ap.add_argument("--communities-only", action="store_true",
+                    help="只重算标签传播社区，不重复 PageRank/Motif 等任务")
     args = ap.parse_args()
 
     spark = build_spark()
     sc = spark.sparkContext
     sc.setLogLevel("WARN")
+    sc.setCheckpointDir("file:///home/lab/playmate/data/checkpoints")
 
     # 读相似度边：appid_a \t appid_b \t common \t jaccard
     edges = (spark.read.option("sep", "\t").csv(args.edges)
@@ -68,6 +76,26 @@ def main():
 
     from graphframes import GraphFrame
     g = GraphFrame(verts, edges.select("src", "dst", "jaccard"))
+
+    # Top-K 相似边是有向的；社区发现按无向邻接关系传播标签。
+    community_edges = (edges.select("src", "dst")
+                       .union(edges.select(F.col("dst").alias("src"),
+                                           F.col("src").alias("dst")))
+                       .filter(F.col("src") != F.col("dst"))
+                       .distinct())
+    community_graph = GraphFrame(verts, community_edges)
+    communities = community_graph.labelPropagation(maxIter=5)
+    os.makedirs(args.out, exist_ok=True)
+    (communities.select("id", "label").coalesce(1).write.mode("overwrite")
+     .option("header", "true").csv(os.path.join(args.out, "communities")))
+    n_communities = communities.select("label").distinct().count()
+    biggest = (communities.groupBy("label").count()
+               .orderBy(F.desc("count")).first()["count"])
+    print(f"[graph] 标签传播社区 {n_communities} 个 | 最大社区 {biggest:,} 游戏")
+    communities.unpersist()
+    if args.communities_only:
+        spark.stop()
+        return
 
     # ---- 1. 度数分布（识别超级节点）----
     deg = (g.degrees

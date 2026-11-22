@@ -33,6 +33,7 @@ except ImportError:
 
 
 BATCH = 1000
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def hbase_conn(host="localhost", port=9090):
@@ -57,13 +58,13 @@ def ensure_tables(conn):
 
 def load_nodes(conn, games_csv, edges_csv):
     """游戏/标签/厂商 -> kg_node"""
-    table = conn.table("kg_node", batch_size=BATCH)
+    batch = conn.table("kg_node").batch(batch_size=BATCH)
     tag_cnt = defaultdict(int)
     dev_cnt = defaultdict(int)
     n_game = 0
 
     # 先扫一遍边表，统计标签和厂商的度数
-    with open(edges_csv, encoding="utf-8") as f:
+    with open(edges_csv, encoding="utf-8-sig") as f:
         r = csv.DictReader(f)
         for row in r:
             t = row.get("target_type") or row.get("dst_type") or ""
@@ -77,7 +78,7 @@ def load_nodes(conn, games_csv, edges_csv):
                 dev_cnt[local] += 1
 
     # 游戏节点
-    with open(games_csv, encoding="utf-8") as f:
+    with open(games_csv, encoding="utf-8-sig") as f:
         r = csv.DictReader(f)
         for row in r:
             appid = row.get("appid") or row.get("id") or ""
@@ -98,7 +99,7 @@ def load_nodes(conn, games_csv, edges_csv):
                 b"attr:owners": (row.get("owners") or "").encode("utf-8"),
                 b"stat:degree": str(tag_cnt.get(appid, 0)).encode(),
             }
-            table.put(rk, data)
+            batch.put(rk, data)
             n_game += 1
             if n_game % 500 == 0:
                 print(f"  nodes: {n_game} games ...", flush=True)
@@ -107,7 +108,7 @@ def load_nodes(conn, games_csv, edges_csv):
     for tag, deg in tag_cnt.items():
         if not tag:
             continue
-        table.put(f"tag#{tag}", {
+        batch.put(f"tag#{tag}", {
             b"info:name": tag.encode("utf-8"),
             b"info:type": b"tag",
             b"stat:degree": str(deg).encode(),
@@ -117,13 +118,13 @@ def load_nodes(conn, games_csv, edges_csv):
     for dev, deg in dev_cnt.items():
         if not dev:
             continue
-        table.put(f"dev#{dev}", {
+        batch.put(f"dev#{dev}", {
             b"info:name": dev.encode("utf-8"),
             b"info:type": b"developer",
             b"stat:degree": str(deg).encode(),
         })
 
-    table.close()
+    batch.send()
     print(f"[hbase] kg_node: {n_game} games, {len(tag_cnt)} tags, {len(dev_cnt)} devs")
 
 
@@ -132,11 +133,11 @@ def load_edges(conn, topk_tsv, edges_csv, limit=None):
     1) has_tag 边：从 kg_edges.csv
     2) similar_to 边：从 MR4 Top-K 产出
     """
-    table = conn.table("kg_edge", batch_size=BATCH)
+    batch = conn.table("kg_edge").batch(batch_size=BATCH)
     n = 0
 
     if os.path.exists(edges_csv):
-        with open(edges_csv, encoding="utf-8") as f:
+        with open(edges_csv, encoding="utf-8-sig") as f:
             r = csv.DictReader(f)
             for row in r:
                 # kg_edges.csv 实际表头: source,relation,target,source_type,target_type,weight,evidence
@@ -153,12 +154,12 @@ def load_edges(conn, topk_tsv, edges_csv, limit=None):
                 w = row.get("weight") or "1"
 
                 # 正向 + 反向（图数据库常见做法，保证入边可查）
-                table.put(f"{src}#{pred}#{dst}", {
+                batch.put(f"{src}#{pred}#{dst}", {
                     b"rel:weight": str(w).encode(),
                     b"rel:predicate": pred.encode("utf-8"),
                     b"meta:source": b"kg_edges.csv",
                 })
-                table.put(f"{dst}#{pred}#{src}", {
+                batch.put(f"{dst}#{pred}#{src}", {
                     b"rel:weight": str(w).encode(),
                     b"rel:predicate": pred.encode("utf-8"),
                     b"meta:source": b"kg_edges.csv",
@@ -178,7 +179,7 @@ def load_edges(conn, topk_tsv, edges_csv, limit=None):
                     continue
                 a, b, common, jac = p
                 rk = f"game#{a}#similar_to#game#{b}"
-                table.put(rk, {
+                batch.put(rk, {
                     b"rel:weight": jac.encode(),
                     b"rel:jaccard": jac.encode(),
                     b"rel:common_tags": common.encode(),
@@ -187,16 +188,16 @@ def load_edges(conn, topk_tsv, edges_csv, limit=None):
                 })
                 n += 1
 
-    table.close()
+    batch.send()
     print(f"[hbase] kg_edge: {n} directed edges written")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", default="all", choices=["all", "nodes", "edges"])
-    ap.add_argument("--games", default="../kg_games.csv")
-    ap.add_argument("--edges", default="../kg_edges.csv")
-    ap.add_argument("--topk", default="../data/out/mr4c_topk.tsv")
+    ap.add_argument("--games", default=os.path.join(PROJECT_ROOT, "data", "raw", "kg_games.csv"))
+    ap.add_argument("--edges", default=os.path.join(PROJECT_ROOT, "data", "raw", "kg_edges.csv"))
+    ap.add_argument("--topk", default=os.path.join(PROJECT_ROOT, "data", "out", "mr4c_topk.tsv"))
     ap.add_argument("--host", default="localhost")
     ap.add_argument("--port", type=int, default=9090)
     ap.add_argument("--limit", type=int, default=0)

@@ -3,6 +3,8 @@ from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 import math
 
+from search_terms import game_query, normalize_text
+
 
 def price_of(game):
     if str(game.get('is_free', 0)).lower() in ('1', 'true'):
@@ -74,9 +76,9 @@ class GameCatalog:
                 (price_mode == 'free' and self.prices[gid] == 0) or
                 (price_mode == 'paid' and self.prices[gid] is not None and self.prices[gid] > 0) or
                 (price_mode == 'unknown' and self.prices[gid] is None))}
-        q = q.strip().casefold()
+        q = game_query(q)
         if q:
-            ids = {gid for gid in ids if q in self.games[gid]['name'].casefold()}
+            ids = {gid for gid in ids if q in normalize_text(self.games[gid]['name'])}
         rows = [self.games[gid] for gid in ids]
         if sort.startswith('price_'):
             rows.sort(key=lambda g: (self.prices[g['appid']] is None,

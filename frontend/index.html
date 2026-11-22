@@ -114,10 +114,25 @@
   .score b{font-size:17px;color:var(--acc2);display:block}
   .score i{font-style:normal;font-size:10.5px;color:var(--dim)}
 
-  #graph{width:100%;height:520px;background:#0a111e;border-radius:12px;
+  #graph,#community-graph{width:100%;height:520px;background:#0a111e;border-radius:12px;
     border:1px solid var(--line);margin-top:14px;position:relative;overflow:hidden}
-  #graph svg{display:block;width:100%;height:100%;cursor:grab}
-  #graph svg:active{cursor:grabbing}
+  #community-graph{height:420px}
+  .graph-canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+  .graph-canvas:active{cursor:grabbing}
+  .graph-tooltip{position:absolute;z-index:2;pointer-events:none;max-width:230px;padding:8px 10px;border:1px solid var(--acc);border-radius:8px;background:rgba(18,27,46,.96);box-shadow:0 8px 26px #0008;color:var(--txt);font-size:12px;line-height:1.45}
+  #graph-node-list{margin-top:10px}
+  #graph-node-list summary{cursor:pointer;color:var(--acc2);font-size:12px}
+  .community-layout{display:grid;grid-template-columns:minmax(235px,310px) minmax(0,1fr);gap:18px;margin-top:15px}
+  .community-list{max-height:540px;overflow:auto;display:grid;align-content:start;gap:7px;margin-top:10px;padding-right:4px}
+  .community-row{width:100%;text-align:left;color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px;cursor:pointer;font:inherit}
+  .community-row[aria-pressed="true"]{border-color:var(--acc2);background:rgba(34,211,166,.09)}
+  .community-row strong{display:block;font-size:13px}
+  .community-row small{display:block;color:var(--dim);margin-top:4px;line-height:1.5}
+  .community-metrics{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+  .community-metrics span{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:12px}
+  .community-metrics b{color:var(--acc2);font-size:15px}
+  .community-games{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  @media(max-width:760px){.community-layout{grid-template-columns:1fr}.community-list{max-height:240px}}
 
   .badge{font-size:10.5px;padding:2px 7px;border-radius:5px;
     background:var(--panel2);color:var(--dim);border:1px solid var(--line)}
@@ -144,6 +159,44 @@
   @media(max-width:600px){#v-team .row>*{max-width:100%}.player-grid{grid-template-columns:1fr}#team-out .item{flex-wrap:wrap}}
   .loading{color:var(--acc);font-size:13px;padding:16px 0}
   .err{color:var(--bad);font-size:13px;padding:12px 0}
+  .review-trigger,.epic-trigger{margin-top:9px;padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--acc2);font:inherit;font-size:11.5px;cursor:pointer}
+  .review-trigger:hover,.epic-trigger:hover{border-color:var(--acc2)}
+  #review-dialog{width:min(700px,calc(100vw - 28px));max-height:85vh;margin:auto;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:15px;color:var(--txt)}
+  #review-dialog::backdrop{background:rgba(0,0,0,.72)}
+  #review-dialog .review-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:13px}
+  #review-dialog h2{font-size:17px;line-height:1.45}
+  #review-dialog .review-controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0}
+  #review-dialog .review-controls select{min-width:120px}
+  #epic-dialog{width:min(700px,calc(100vw - 28px));max-height:85vh;margin:auto;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:15px;color:var(--txt)}
+  #epic-dialog::backdrop{background:rgba(0,0,0,.72)}
+  #epic-dialog .epic-head{display:flex;justify-content:space-between;align-items:start;gap:12px}
+  #epic-dialog h2{font-size:17px}
+  .epic-section{padding:15px 0;border-top:1px solid var(--line);margin-top:13px}
+  .epic-section h3{font-size:14px;margin-bottom:9px}
+  .epic-section p{font-size:13px;line-height:1.65;margin-top:8px;overflow-wrap:anywhere}
+  .epic-price{font-size:23px;font-weight:700;color:var(--acc2)}
+  .epic-old{text-decoration:line-through;color:var(--dim);margin-left:9px;font-size:13px}
+  #game-detail-dialog{width:min(650px,calc(100vw - 28px));max-height:85vh;margin:auto;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:15px;color:var(--txt)}
+  #game-detail-dialog::backdrop{background:rgba(0,0,0,.72)}
+  #game-detail-dialog .detail-head{display:flex;justify-content:space-between;gap:12px;align-items:start}
+  #game-detail-dialog h2{font-size:18px}
+  .review-entry{padding:14px 0;border-top:1px solid var(--line)}
+  .review-entry p{margin:10px 0;line-height:1.65;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+  .review-entry .review-up{color:var(--acc2)}
+  .review-entry .review-down{color:var(--bad)}
+  .trend-list{display:grid;gap:8px;margin-top:12px}
+  .trend-mode[aria-pressed="true"]{border-color:var(--acc2)!important;color:var(--acc2)!important;background:rgba(34,211,166,.09)!important}
+  .trend-row{display:grid;grid-template-columns:42px minmax(140px,1fr) 100px 110px 130px;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--txt);font:inherit;cursor:pointer}
+  .trend-row:hover{border-color:var(--acc);background:#1b2b48}
+  .trend-row strong{font-size:13px}
+  .trend-row small{display:block;color:var(--dim);font-size:11px;margin-top:4px}
+  .trend-rank{font-size:17px;font-weight:700;color:var(--acc)}
+  .trend-up{color:var(--acc2)}
+  .trend-down{color:var(--bad)}
+  .trend-flat{color:var(--dim)}
+  .trend-heat{font-size:18px;font-weight:700;color:var(--acc2);font-variant-numeric:tabular-nums}
+  .trend-spark{width:120px;height:34px}
+  @media(max-width:760px){.trend-row{grid-template-columns:36px minmax(0,1fr) 90px}.trend-row .trend-detail{grid-column:2/4}.trend-spark{display:none}}
   footer{padding:26px 28px;border-top:1px solid var(--line);color:var(--dim);
     font-size:11.5px;text-align:center}
 </style>
@@ -161,11 +214,13 @@
 <nav>
   <button class="on" data-view="rec">游戏推荐</button>
   <button data-view="catalog">按类型和价格找游戏</button>
+  <button data-view="trending">模拟实时热度榜</button>
   <button data-view="cold">标签冷启动</button>
   <button data-view="mate">组队匹配</button>
   <button data-view="team">一起玩什么</button>
-  <button data-view="kg">图谱浏览</button>
+  <button data-view="kg">图谱社区与浏览</button>
   <button data-view="about">技术架构</button>
+  <a href="/static/review-analysis.html" style="padding:8px 16px;color:#46d9ba">中文评价分析 ↗</a>
 </nav>
 
 <main>
@@ -190,6 +245,15 @@
       <button type="button" class="btn ghost" style="margin-top:12px" onclick="document.querySelector('[data-view=catalog]').click()">按游戏类型和预算筛选 →</button>
     </div>
     <div id="rec-out"></div>
+    <div class="card">
+      <h2>按玩家历史推荐：Spark ALS + 图谱</h2>
+      <p class="muted">输入演示用户 ID，将 Spark ALS 候选、游玩偏好、相似游戏图和 GraphFrames PageRank 融合排序。用户交互是合成演示数据，分数权重尚未用真实用户反馈校准。</p>
+      <div class="row" style="margin-top:14px">
+        <input id="personal-uid" value="synthetic-u00007" placeholder="如 synthetic-u00007">
+        <button class="btn" type="button" onclick="loadPersonalRec()">生成个人推荐</button>
+      </div>
+    </div>
+    <div id="personal-out" aria-live="polite"></div>
   </section>
 
   <section class="view" id="v-catalog">
@@ -218,6 +282,33 @@
       <p class="muted" style="margin-top:10px">游戏来自 MapReduce 清洗去重后的宽表。服务加载时建立“类型 → 游戏”的倒排索引和价格有序索引，先筛选候选，再排序分页。下方统计覆盖全部匹配结果，而非仅当前页。</p>
       <p class="muted">同一份数据可离线汇总为“类型 × 价格段”统计表；项目提供本地导出脚本和 Hive 分组聚合 SQL。当前页面从本地清洗结果计算，没有实时连接 Hive。</p>
     </details></div>
+  </section>
+
+  <!-- ============ 模拟实时热度榜 ============ -->
+  <section class="view" id="v-trending">
+    <div class="card">
+      <h2>模拟实时热度榜 <span class="badge">模拟数据</span></h2>
+      <p class="muted">基于现有游戏的历史并发人数和评价量生成模拟浏览、收藏、开玩活动。可对比单机聚合与 Spark Structured Streaming 的滑动窗口计算。两种模式都没有接入真实玩家实时行为。</p>
+      <div class="row" role="group" aria-label="热度榜计算方式" style="margin-top:14px">
+        <button type="button" class="btn ghost trend-mode" data-trend-source="local" aria-pressed="true">单机模拟</button>
+        <button type="button" class="btn ghost trend-mode" data-trend-source="spark" aria-pressed="false">Spark 流式计算</button>
+      </div>
+      <p class="muted" id="trend-engine-note" style="margin-top:9px">单机模式：页面请求时生成模拟批次并聚合，不需要额外进程。</p>
+      <div class="row" style="margin-top:14px">
+        <button type="button" class="btn ghost" id="trend-refresh">立即刷新</button>
+        <button type="button" class="btn ghost" id="trend-pause">暂停更新</button>
+        <span class="muted" id="trend-status" role="status">打开此页后开始模拟</span>
+      </div>
+      <div class="community-metrics" id="trend-metrics" aria-live="polite"></div>
+    </div>
+    <div class="card">
+      <h2>最近 60 秒热度 Top 20</h2>
+      <p class="muted">热度分 = 模拟浏览 × 1 + 模拟收藏 × 3 + 模拟开玩 × 5。<span id="trend-chart-note">小折线展示每 5 秒的模拟热度。</span>名次变化与上一批次比较。点击游戏可查看详情。</p>
+      <div id="trend-list" class="trend-list" aria-live="polite"><div class="empty">正在等待模拟数据…</div></div>
+    </div>
+    <div class="card"><h2>数据处理过程</h2>
+      <p class="muted">单机模式：离线游戏目录 → 模拟活动批次 → 最近 12 个批次聚合 → 排序。Spark 模式：独立事件生成器 → JSONL 文件流 → Spark 事件时间滑动窗口与水位线 → 检查点 → 榜单快照 → 网站读取。Spark 模式在完整模式网站（8011）使用，需要另行启动 D:\PlayMateGraph\启动 Spark 热度榜.cmd；两个模式的数据源都是模拟事件。</p>
+    </div>
   </section>
 
   <!-- ============ 标签冷启动 ============ -->
@@ -301,10 +392,25 @@
   <!-- ============ 图谱浏览 ============ -->
   <section class="view" id="v-kg">
     <div class="card">
+      <h2>GraphFrames 游戏社区</h2>
+      <p class="muted">Spark 标签传播将相似游戏划成社区；PageRank 和度数用于找出社区中的核心游戏。下方的连通分量表示整张图是否连在一起，与社区数含义不同。</p>
+      <div id="community-stats" class="community-metrics" aria-live="polite"></div>
+      <p class="muted" id="community-note" style="margin-top:10px"></p>
+      <div class="community-layout">
+        <div>
+          <label for="community-search" class="muted">查找社区（游戏名或标签）</label>
+          <input id="community-search" type="search" placeholder="例如 Strategy、RPG" style="width:100%;margin-top:6px">
+          <div id="community-list" class="community-list" aria-label="社区列表"></div>
+          <button class="btn ghost" id="community-more" type="button" style="margin-top:10px" hidden>显示更多社区</button>
+        </div>
+        <div id="community-detail" aria-live="polite"><div class="loading">打开图谱后加载社区…</div></div>
+      </div>
+    </div>
+    <div class="card">
       <h2>知识图谱子图浏览</h2>
       <p class="muted">
         BFS 从种子游戏展开。边为 <code>similar_to</code>（Jaccard 权重）。
-        在线查询走 HBase <code>kg_edge</code> 表前缀扫描，一跳是 O(1) 次 Get。
+        完整模式的在线邻居查询走 HBase <code>kg_edge</code> 表前缀扫描；社区和中心性由 Spark 离线计算。
       </p>
       <div class="row" style="margin-top:14px">
         <input id="kg-input" placeholder="游戏名" value="Rust">
@@ -321,6 +427,7 @@
     <div class="card" style="padding:12px">
       <div id="graph"></div>
       <p class="muted" id="graph-info" style="margin-top:10px"></p>
+      <details id="graph-node-list"><summary>按名称查看图中的游戏</summary><div class="community-games" id="graph-node-buttons"></div></details>
     </div>
   </section>
 
@@ -386,8 +493,35 @@
 </main>
 
 <footer>
-  玩伴图谱 PlayMate Graph · Hadoop MapReduce + Hive + HBase + Spark · 数据来源 Steam 公开接口
+  玩伴图谱 PlayMate Graph · Hadoop MapReduce + Hive + HBase + Spark · 数据来源 Steam 公开接口及 EGData
 </footer>
+
+<dialog id="review-dialog" aria-labelledby="review-title">
+  <div class="review-head">
+    <div><h2 id="review-title">真实玩家评论</h2><p class="muted">评论来自 Steam 玩家评测，按需获取。</p></div>
+    <button type="button" class="btn ghost" id="review-close" aria-label="关闭评论">关闭</button>
+  </div>
+  <div class="review-controls">
+    <label class="muted">语言 <select id="review-language"><option value="schinese">简体中文</option><option value="english">英语</option><option value="all">全部语言</option></select></label>
+    <label class="muted">排序 <select id="review-sort"><option value="helpful">最有帮助</option><option value="recent">最新发布</option></select></label>
+  </div>
+  <div id="review-content" aria-live="polite"></div>
+</dialog>
+
+<dialog id="epic-dialog" aria-labelledby="epic-title">
+  <div class="epic-head"><div><h2 id="epic-title">Epic 商店价格与评价</h2>
+    <p class="muted" style="margin-top:5px">价格按地区查询；社区评论与媒体评论分别标明来源。</p></div>
+    <button type="button" class="btn ghost" id="epic-close">关闭</button></div>
+  <label class="muted" style="display:block;margin-top:15px">价格地区
+    <select id="epic-country"><option value="CN">中国（人民币）</option><option value="US">美国（美元）</option></select></label>
+  <div id="epic-content" aria-live="polite"></div>
+</dialog>
+
+<dialog id="game-detail-dialog" aria-labelledby="game-detail-title">
+  <div class="detail-head"><h2 id="game-detail-title">游戏详情</h2>
+    <button type="button" class="btn ghost" id="game-detail-close">关闭</button></div>
+  <div id="game-detail-content" aria-live="polite"></div>
+</dialog>
 
 <script>
 const API = "";
@@ -409,6 +543,55 @@ async function api(path){
   return r.json();
 }
 
+/* ---------------- Steam 真实玩家评论 ---------------- */
+let reviewRequest = 0;
+function showReviews(appid, name){
+  const dialog = $("review-dialog");
+  dialog.dataset.appid = appid;
+  $("review-title").textContent = `《${name}》玩家评论`;
+  if(!dialog.open) dialog.showModal();
+  loadReviews();
+}
+async function loadReviews(){
+  const dialog = $("review-dialog"), appid = dialog.dataset.appid;
+  if(!appid) return;
+  const current = ++reviewRequest;
+  const box = $("review-content");
+  box.innerHTML = '<div class="loading">正在从 Steam 获取玩家评论…</div>';
+  try{
+    const params = new URLSearchParams({language:$("review-language").value,sort:$("review-sort").value,limit:"6"});
+    const j = await api(`/api/game/${encodeURIComponent(appid)}/reviews?${params}`);
+    if(current !== reviewRequest || !dialog.open) return;
+    const d = j.data, s = d.summary;
+    const total = s.total_reviews ? `${s.total_reviews.toLocaleString()} 条评测 · ${Math.round(s.total_positive / s.total_reviews * 100)}% 好评` : '当前筛选没有评测汇总';
+    const when = new Date(d.fetched_at).toLocaleString('zh-CN');
+    const entries = d.reviews.map(r=>{
+      const date = r.created_at ? new Date(r.created_at * 1000).toLocaleDateString('zh-CN') : '日期未知';
+      return `<article class="review-entry">
+        <div class="row"><strong class="${r.voted_up?'review-up':'review-down'}">${r.voted_up?'推荐':'不推荐'}</strong>
+          <span class="muted">${esc(date)} · ${esc(r.language)} · 评测时游玩 ${r.playtime_hours} 小时 · ${r.helpful_votes} 人觉得有帮助</span></div>
+        <p>${esc(r.text).replace(/\n/g,'<br>')}</p>
+        <a href="${esc(r.review_url)}" target="_blank" rel="noopener noreferrer">在 Steam 查看原评测${r.truncated?'全文':''} ↗</a>
+      </article>`;
+    }).join('');
+    box.innerHTML = `<p class="muted">${esc(total)} · 获取时间 ${esc(when)} · <a href="${esc(d.source_url)}" target="_blank" rel="noopener noreferrer">Steam 来源页 ↗</a></p>
+      ${entries || '<div class="empty">当前语言或排序下暂无玩家评测，可尝试“全部语言”。</div>'}`;
+  }catch(e){
+    if(current !== reviewRequest || !dialog.open) return;
+    box.innerHTML = `<div class="err">${esc(e.message)}</div><button type="button" class="btn ghost" onclick="loadReviews()">重试</button>`;
+  }
+}
+document.addEventListener('click', e=>{
+  const button = e.target.closest('.review-trigger');
+  if(!button) return;
+  e.preventDefault();
+  e.stopPropagation();
+  showReviews(button.dataset.reviewAppid, button.dataset.reviewName);
+}, true);
+$("review-close").addEventListener('click', () => $("review-dialog").close());
+$("review-language").addEventListener('change', loadReviews);
+$("review-sort").addEventListener('change', loadReviews);
+
 /* ---------------- 导航 ---------------- */
 document.querySelectorAll("nav button").forEach(b=>{
   b.onclick = ()=>{
@@ -417,6 +600,7 @@ document.querySelectorAll("nav button").forEach(b=>{
     b.classList.add("on");
     $("v-" + b.dataset.view).classList.add("on");
     if(b.dataset.view === "kg" && !$("graph").dataset.drawn) loadGraph(252490);
+    if(b.dataset.view === "kg" && COMMUNITIES === null) loadCommunities();
     if(b.dataset.view === "team" && TEAM === null) loadTeamPlayers();
   };
 });
@@ -472,6 +656,8 @@ function gameCard(it, i, opts={}){
       <div class="sub">${rate}${it.reason ? " · " + esc(it.reason) : ""}</div>
       <div class="tags">${tags}</div>
       ${extra}
+      <button type="button" class="review-trigger" data-review-appid="${esc(it.appid)}" data-review-name="${esc(it.name)}">查看真实玩家评论 ↗</button>
+      <button type="button" class="epic-trigger" data-epic-appid="${esc(it.appid)}" data-epic-name="${esc(it.name)}">Epic 价格与评价 ↗</button>
     </div>
     ${score}
   </div>`;
@@ -497,6 +683,8 @@ async function doSearch(){
           <div class="sub">${g.release_year||""} ${
             g.positive_rate!=null?`· ${(g.positive_rate*100).toFixed(0)}% 好评`:""}</div>
           <div class="tags">${(g.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+          <button type="button" class="review-trigger" data-review-appid="${esc(g.appid)}" data-review-name="${esc(g.name)}">查看真实玩家评论 ↗</button>
+          <button type="button" class="epic-trigger" data-epic-appid="${esc(g.appid)}" data-epic-name="${esc(g.name)}">Epic 价格与评价 ↗</button>
         </div>
         <div class="score"><b style="font-size:12px">推荐 →</b></div>
       </div>`).join("") + `</div>`;
@@ -517,6 +705,8 @@ async function loadRec(appid){
       <div class="card">
         <h2>种子：《${esc(d.seed.name)}》</h2>
         <div class="tags">${d.seed.tags.map(t=>`<span class="tag share">${esc(t)}</span>`).join("")}</div>
+        <button type="button" class="review-trigger" data-review-appid="${esc(d.seed.appid)}" data-review-name="${esc(d.seed.name)}">查看真实玩家评论 ↗</button>
+        <button type="button" class="epic-trigger" data-epic-appid="${esc(d.seed.appid)}" data-epic-name="${esc(d.seed.name)}">Epic 价格与评价 ↗</button>
         <p class="muted" style="margin-top:12px">
           融合权重 α=${w.content}（内容） β=${w.graph}（图谱） γ=${w.quality}（质量）
           · 耗时 ${j.meta.cost_ms} ms
@@ -534,6 +724,43 @@ async function loadRec(appid){
       </div>`;
   }catch(e){
     out.innerHTML = `<div class="card"><div class="err">推荐失败：${esc(e.message)}</div></div>`;
+  }
+}
+
+async function loadPersonalRec(){
+  const uid = $("personal-uid").value.trim();
+  const out = $("personal-out");
+  if(!uid){
+    out.innerHTML = '<div class="card"><div class="err">请输入用户 ID</div></div>';
+    return;
+  }
+  out.innerHTML = '<div class="card"><div class="loading">融合推荐中…</div></div>';
+  try{
+    const j = await api(`/api/recommend/user/${encodeURIComponent(uid)}?topk=12`);
+    const d = j.data;
+    const w = d.explain.weights;
+    out.innerHTML = `
+      <div class="card">
+        <h2>${esc(d.user_id)} 的个人推荐</h2>
+        <p class="muted">已玩 ${d.owned_games} 款 · 候选 ${d.candidate_count} 款 · Spark ALS 覆盖 ${d.explain.als_users} 名用户 · 耗时 ${j.meta.cost_ms} ms</p>
+        <div class="tags">${d.profile_tags.map(t=>`<span class="tag share">${esc(t)}</span>`).join("")}</div>
+        <p class="muted" style="margin-top:12px">融合权重：ALS ${w.als} · 内容 ${w.content} · 图谱 ${w.graph} · PageRank ${w.pagerank}。下方分数均已归一化至 0–1；${esc(d.explain.note)}。</p>
+      </div>
+      <div class="card">
+        <h2>推荐结果 Top ${d.items.length}</h2>
+        <div class="list">${d.items.length ? d.items.map((it,i)=>{
+          const s = it.signals;
+          const detail = `<div class="tags" aria-label="四路分数">
+            <span class="tag">ALS ${s.als.toFixed(3)}</span>
+            <span class="tag">内容 ${s.content.toFixed(3)}</span>
+            <span class="tag">图谱 ${s.graph.toFixed(3)}</span>
+            <span class="tag">PageRank ${s.pagerank.toFixed(3)}</span>
+          </div>`;
+          return gameCard(it,i,{extra:detail});
+        }).join("") : '<div class="empty">没有可推荐的游戏</div>'}</div>
+      </div>`;
+  }catch(e){
+    out.innerHTML = `<div class="card"><div class="err">个人推荐失败：${esc(e.message)}</div></div>`;
   }
 }
 
@@ -749,128 +976,131 @@ $("team-strategy").onchange=updateTeam;
 $("team-submit").onclick=doTeamRecommend;
 updateTeam();
 
-/* ---------------- 图谱可视化（纯 SVG 力导向，零依赖）---------------- */
-function drawGraph(g){
-  const host = $("graph");
-  host.dataset.drawn = "1";
-  const W = host.clientWidth, H = host.clientHeight;
-  const nodes = g.nodes.map(n=>({...n}));
-  const links = g.edges.map(e=>({...e}));
+/* ---------------- GraphFrames 社区分析 ---------------- */
+let COMMUNITIES = null;
+let communityActive = null;
+let communityVisible = 15;
+let communityVersion = 0;
 
-  const idx = {};
-  nodes.forEach((n,i)=>{ idx[n.id]=i; n.x = W/2 + (Math.random()-.5)*W*0.6;
-    n.y = H/2 + (Math.random()-.5)*H*0.6; n.vx=0; n.vy=0; });
-
-  const links2 = links.filter(l=>idx[l.source]!=null && idx[l.target]!=null)
-                      .map(l=>({s:idx[l.source], t:idx[l.target], label:l.label}));
-
-  // 力导向迭代（Fruchterman-Reingold 简化版）
-  const K = Math.sqrt((W*H)/Math.max(1,nodes.length)) * 0.85;
-  for(let iter=0; iter<260; iter++){
-    // 斥力
-    for(let i=0;i<nodes.length;i++){
-      for(let j=i+1;j<nodes.length;j++){
-        let dx = nodes[i].x-nodes[j].x, dy = nodes[i].y-nodes[j].y;
-        let d2 = dx*dx+dy*dy || 0.01, d = Math.sqrt(d2);
-        let f = (K*K)/d2;
-        let fx = dx/d*f, fy = dy/d*f;
-        nodes[i].vx += fx; nodes[i].vy += fy;
-        nodes[j].vx -= fx; nodes[j].vy -= fy;
-      }
-    }
-    // 引力
-    for(const l of links2){
-      let a=nodes[l.s], b=nodes[l.t];
-      let dx=b.x-a.x, dy=b.y-a.y, d=Math.sqrt(dx*dx+dy*dy)||0.01;
-      let f = d*d/K;
-      let fx=dx/d*f, fy=dy/d*f;
-      a.vx += fx; a.vy += fy; b.vx -= fx; b.vy -= fy;
-    }
-    // 向心 + 阻尼 + 位移
-    for(const n of nodes){
-      n.vx += (W/2-n.x)*0.012;
-      n.vy += (H/2-n.y)*0.012;
-      n.x += Math.max(-40, Math.min(40, n.vx*0.09));
-      n.y += Math.max(-40, Math.min(40, n.vy*0.09));
-      n.vx *= 0.72; n.vy *= 0.72;
-      n.x = Math.max(38, Math.min(W-38, n.x));
-      n.y = Math.max(28, Math.min(H-28, n.y));
-    }
-  }
-
-  const color = n => n.type==="seed" ? "#4f8cff"
-    : n.type==="tag" ? "#22d3a6" : "#8ba0c4";
-  const radius = n => n.type==="seed" ? 15 : n.type==="tag" ? 9 : 10;
-
-  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <marker id="ar" markerWidth="8" markerHeight="8" refX="15" refY="3"
-        orient="auto" markerUnits="userSpaceOnUse">
-        <path d="M0,0 L0,6 L7,3 z" fill="#2c3d61"/>
-      </marker>
-      <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/>
-        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    </defs>`;
-
-  // 边
-  svg += `<g>`;
-  for(const l of links2){
-    const a=nodes[l.s], b=nodes[l.t];
-    svg += `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}"
-      x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}"
-      stroke="#2c3d61" stroke-width="1.2" marker-end="url(#ar)" opacity="0.75"/>`;
-  }
-  svg += `</g>`;
-
-  // 节点
-  svg += `<g>`;
-  for(const n of nodes){
-    const c = color(n), r = radius(n);
-    const glow = n.type==="seed" ? 'filter="url(#glow)"' : "";
-    svg += `<circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${r}"
-      fill="${c}" opacity="${n.type==="game"?0.85:1}" ${glow}/>`;
-    const label = (n.label||"").length>14 ? (n.label||"").slice(0,13)+"…" : (n.label||"");
-    const lc = n.type==="seed" ? "#e8eefc" : "#8ba0c4";
-    const fs = n.type==="seed" ? 12 : 10.5;
-    const fw = n.type==="seed" ? 600 : 400;
-    svg += `<text x="${n.x.toFixed(1)}" y="${(n.y+r+13).toFixed(1)}"
-      font-size="${fs}" font-weight="${fw}" fill="${lc}"
-      text-anchor="middle" font-family="system-ui,sans-serif">${esc(label)}</text>`;
-  }
-  svg += `</g></svg>`;
-
-  host.innerHTML = svg;
-
-  // 拖拽平移
-  const s = host.querySelector("svg");
-  let down=false, sx=0, sy=0;
-  s.addEventListener("mousedown", e=>{down=true;sx=e.clientX;sy=e.clientY;});
-  window.addEventListener("mouseup", ()=>down=false);
-  s.addEventListener("mousemove", e=>{
-    if(!down) return;
-    const vb = s.getAttribute("viewBox").split(" ").map(Number);
-    vb[0] -= (e.clientX-sx)*1.1;
-    vb[1] -= (e.clientY-sy)*1.1;
-    sx=e.clientX; sy=e.clientY;
-    s.setAttribute("viewBox", vb.join(" "));
-  });
+function renderCommunityList(){
+  if(!COMMUNITIES) return;
+  const typed = $("community-search").value.trim().toLowerCase();
+  const q = typed === 'cs2' ? 'counter-strike 2' : typed;
+  const rows = COMMUNITIES.communities.filter(c=>
+    [c.id,...c.top_tags].join(" ").toLowerCase().includes(q) ||
+    c.search_games.some(g=>g.name.toLowerCase().includes(q)));
+  $("community-list").innerHTML = rows.slice(0,communityVisible).map(c=>`
+    <button type="button" class="community-row" data-community="${esc(c.id)}"
+      aria-pressed="${c.id===communityActive}">
+      <strong>社区 #${c.rank} · ${c.size} 款游戏</strong>
+      <small>${c.top_tags.map(esc).join(' / ') || '暂无标签'}</small>
+      <small>${q && c.search_games.find(g=>g.name.toLowerCase().includes(q))
+        ? '匹配游戏：'+esc(c.search_games.find(g=>g.name.toLowerCase().includes(q)).name)
+        : '代表游戏：'+esc(c.top_games[0]?.name || '暂无')}</small>
+    </button>`).join("") || '<div class="empty">没有匹配的社区</div>';
+  $("community-list").querySelectorAll('[data-community]').forEach(button=>
+    button.onclick=()=>loadCommunity(button.dataset.community));
+  $("community-more").hidden = rows.length <= communityVisible;
 }
 
+async function loadCommunities(){
+  $("community-list").innerHTML = '<div class="loading">加载 GraphFrames 社区…</div>';
+  try{
+    const j = await api('/api/graph/communities?limit=300&min_size=2');
+    COMMUNITIES = j.data;
+    const d = j.data;
+    $("community-stats").innerHTML = `
+      <span><b>${d.community_count}</b> 个标签传播社区</span>
+      <span><b>${d.connected_components}</b> 个连通分量</span>
+      <span><b>${d.largest_component}</b> 款游戏位于最大连通分量</span>
+      <span><b>${d.vertices}</b> 节点 · <b>${d.undirected_edges}</b> 无向相似边</span>`;
+    $("community-note").textContent = `${d.method}；${d.note} 列表显示至少 2 款游戏的社区。`;
+    renderCommunityList();
+    if(d.communities.length) loadCommunity(d.communities[0].id);
+  }catch(e){
+    $("community-list").innerHTML = `<div class="err">社区加载失败：${esc(e.message)}</div>`;
+  }
+}
+
+async function loadCommunity(id){
+  const version = ++communityVersion;
+  communityActive = String(id);
+  renderCommunityList();
+  stopGraph3D($("community-graph"));
+  $("community-detail").innerHTML = '<div class="loading">读取社区中的核心游戏和关系…</div>';
+  try{
+    const j = await api(`/api/graph/community/${encodeURIComponent(id)}?graph_limit=32`);
+    if(version !== communityVersion) return;
+    const d = j.data;
+    const typed = $("community-search").value.trim().toLowerCase();
+    const q = typed === 'cs2' ? 'counter-strike 2' : typed;
+    const matched = q ? d.search_games.find(g=>g.name.toLowerCase().includes(q)) : null;
+    $("community-detail").innerHTML = `
+      <h3>社区 #${d.rank} · ${d.size} 款游戏</h3>
+      ${matched ? `<button type="button" class="btn ghost" data-community-game="${esc(matched.appid)}" style="margin-top:10px">查看匹配游戏：${esc(matched.name)} →</button>` : ''}
+      <p class="muted" style="margin-top:7px">社区内 ${d.internal_edges} 条相似边，跨社区 ${d.boundary_edges} 条相似边。图中展示 ${d.sample_size} 款${d.graph_sampled?'代表':'全部'}游戏和它们之间的关系。</p>
+      <div class="tags">${d.top_tags.map(t=>`<span class="tag share">${esc(t)}</span>`).join('')}</div>
+      <div id="community-graph" aria-label="社区游戏关系图"></div>
+      <p class="muted" id="community-graph-note" style="margin-top:9px"></p>
+      <h3 style="margin-top:17px">核心游戏 · PageRank / 度数</h3>
+      <div class="community-games">${d.games.slice(0,12).map(g=>`
+        <button type="button" class="chip" data-community-game="${esc(g.appid)}">
+          ${esc(g.name)} · ${g.pagerank.toFixed(2)} / ${g.degree}
+        </button>`).join('')}</div>`;
+    const drawnEdges = drawCommunityGraph(d.graph);
+    $("community-graph-note").textContent =
+      `蓝色为 PageRank 最高的核心游戏，绿色为其他高排名游戏。图中显示样本内部 ${d.graph.edges.length} 条边里最有代表性的 ${drawnEdges} 条。拖动旋转、滚轮缩放、悬停看全名，点击游戏点查看详情；空间位置仅用于展示。`;
+    $("community-detail").querySelectorAll('[data-community-game]').forEach(button=>
+      button.onclick=()=>{
+        loadGraph(button.dataset.communityGame);
+        $("graph").scrollIntoView({behavior:'smooth',block:'center'});
+      });
+  }catch(e){
+    if(version===communityVersion)
+      $("community-detail").innerHTML = `<div class="err">社区详情加载失败：${esc(e.message)}</div>`;
+  }
+}
+
+$("community-search").oninput=()=>{
+  communityVisible=15;
+  renderCommunityList();
+  const buttons=[...$("community-list").querySelectorAll('[data-community]')];
+  if(!buttons.length){
+    communityActive=null;
+    $("community-detail").innerHTML='<div class="empty">没有匹配的社区</div>';
+  }else if(!buttons.some(button=>button.dataset.community===communityActive))
+    buttons[0].click();
+};
+$("community-more").onclick=()=>{communityVisible+=15;renderCommunityList();};
+
+/* ---------------- 图谱可视化（透视投影，零依赖）---------------- */
+function drawCommunityGraph(graph){
+  return drawCommunityGraph3D(graph);
+}
+
+let graphVersion = 0;
 async function loadGraph(appid){
+  const version = ++graphVersion;
   const host = $("graph");
+  stopGraph3D(host);
   host.innerHTML = `<div class="loading" style="padding:24px">加载图谱…</div>`;
+  $("graph-node-buttons").innerHTML = '';
   try{
     const depth = $("kg-depth").value;
     const j = await api(`/api/graph/${appid}?depth=${depth}&limit=40`);
-    drawGraph(j.data);
+    if(version !== graphVersion) return;
+    drawGraph3D(j.data);
+    $("graph-node-buttons").innerHTML = j.data.nodes.filter(n=>n.type==="game"||n.type==="seed")
+      .map(n=>`<button type="button" class="chip" data-graph-game="${esc(n.id.split(':')[1])}">${esc(n.label)}</button>`).join('');
     $("graph-info").innerHTML =
       `${esc(j.data.nodes.find(n=>n.type==="seed")?.label || appid)} ·
        ${j.meta.nodes} 个节点 · ${j.meta.edges} 条边 · ${j.meta.depth} 跳 · 耗时 ${j.meta.cost_ms} ms
        · <span style="color:var(--acc)">蓝色=种子</span>
-       <span style="color:var(--acc2)">绿色=标签</span>
-       <span style="color:var(--dim)">灰色=相似游戏</span> · 可按住鼠标拖动`;
+       <span style="color:var(--acc2)">绿色=相似游戏</span>
+       · 拖动旋转视角 · 滚轮缩放 · 悬停看全名 · 点击游戏点查看详情`;
   }catch(e){
-    host.innerHTML = `<div class="err" style="padding:24px">图谱加载失败：${esc(e.message)}</div>`;
+    if(version === graphVersion)
+      host.innerHTML = `<div class="err" style="padding:24px">图谱加载失败：${esc(e.message)}</div>`;
   }
 }
 
@@ -896,5 +1126,8 @@ $("kg-input").addEventListener("keydown", e=>{ if(e.key==="Enter") doKgSearch();
 $("uid-input").addEventListener("keydown", e=>{ if(e.key==="Enter") doMatch(); });
 </script>
 <script src="/static/catalog.js"></script>
+<script src="/static/graph3d.js"></script>
+<script src="/static/epic.js"></script>
+<script src="/static/trending.js"></script>
 </body>
 </html>

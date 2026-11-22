@@ -25,6 +25,7 @@ import csv
 import json
 import os
 import sys
+import threading
 from collections import defaultdict
 
 try:
@@ -38,7 +39,6 @@ except Exception:
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.normpath(os.path.join(HERE, ".."))
 OUT_DIR = os.path.join(PROJECT_ROOT, "data", "out")
-RAW_CSV = os.path.join(PROJECT_ROOT, "..", "kg_games.csv")
 
 DATA_MODE = os.environ.get("DATA_MODE", "local").lower()
 
@@ -76,6 +76,7 @@ def _split(v):
 # ---------------------------------------------------------------------------
 class LocalSource:
     """直接读 data/out/mr1_clean.tsv，零外部依赖"""
+    mode = "local"
 
     def __init__(self):
         self.games = {}
@@ -197,13 +198,52 @@ class HBaseSource:
       kg_node : <type>#<id>
       kg_edge : <src>#<predicate>#<dst>
     """
+    mode = "hbase"
 
     def __init__(self, host="localhost", port=9090):
         import happybase
-        self.conn = happybase.Connection(host=host, port=port, timeout=30000)
-        self.node = self.conn.table("kg_node")
-        self.edge = self.conn.table("kg_edge")
+        self._host = host
+        self._port = port
+        self._connections = threading.local()
+        self._connection().tables()
         self._game_cache = {}
+        # HBase 保存节点与关系；清洗字段、规则和用户交互仍由离线 TSV 提供。
+        self.local = LocalSource()
+        self.similar = self.local.similar
+        self.rules = self.local.rules
+
+    def _connection(self):
+        import happybase
+        conn = getattr(self._connections, "conn", None)
+        if conn is None:
+            conn = happybase.Connection(host=self._host, port=self._port, timeout=30000)
+            self._connections.conn = conn
+        return conn
+
+    def _read_with_retry(self, action):
+        """Reconnect once when the Thrift server has closed an idle socket."""
+        from thriftpy2.transport.base import TTransportException
+        for attempt in range(2):
+            try:
+                return action()
+            except TTransportException:
+                conn = getattr(self._connections, "conn", None)
+                self._connections.conn = None
+                if conn is not None:
+                    try:
+                        conn.close()
+                    except TTransportException:
+                        pass
+                if attempt:
+                    raise
+
+    @property
+    def node(self):
+        return self._connection().table("kg_node")
+
+    @property
+    def edge(self):
+        return self._connection().table("kg_edge")
 
     def _decode(self, d):
         return {k.decode() if isinstance(k, bytes) else k:
@@ -213,6 +253,8 @@ class HBaseSource:
     def _row_to_game(self, rk, d):
         a = self._decode(d)
         appid = rk.split("#", 1)[-1]
+        if appid in self.local.games:
+            return self.local.games[appid]
         tags = _split(a.get("attr:tags", ""))
         return {
             "appid": appid,
@@ -240,7 +282,7 @@ class HBaseSource:
         if appid in self._game_cache:
             return self._game_cache[appid]
         rk = f"game#{appid}"
-        row = self.node.row(rk.encode())
+        row = self._read_with_retry(lambda: self.node.row(rk.encode()))
         if not row:
             return None
         g = self._row_to_game(rk, row)
@@ -250,7 +292,11 @@ class HBaseSource:
     def neighbors(self, appid, limit=15):
         prefix = f"game#{appid}#similar_to#".encode()
         out = []
-        for rk, d in self.edge.scan(row_prefix=prefix, limit=limit):
+        # Finish the Thrift scanner before issuing nested node lookups on the
+        # same connection; interleaving them can invalidate the scanner/socket.
+        rows = self._read_with_retry(
+            lambda: list(self.edge.scan(row_prefix=prefix, limit=limit)))
+        for rk, d in rows:
             a = self._decode(d)
             nb = rk.decode().split("#")[-1]
             g = self.get_game(nb)
@@ -263,19 +309,24 @@ class HBaseSource:
     def by_tag(self, tag, limit=50):
         prefix = f"tag#{tag}#has_tag#game#".encode()
         ids = []
-        for rk, _ in self.edge.scan(row_prefix=prefix, limit=limit):
+        for rk, _ in self._read_with_retry(
+                lambda: list(self.edge.scan(row_prefix=prefix, limit=limit))):
             ids.append(rk.decode().split("#")[-1])
         return [g for g in (self.get_game(i) for i in ids) if g]
 
     def all_games(self):
         out = []
-        for rk, d in self.node.scan(row_prefix=b"game#"):
+        rows = self._read_with_retry(
+            lambda: list(self.node.scan(row_prefix=b"game#")))
+        for rk, d in rows:
             out.append(self._row_to_game(rk.decode(), d))
         return out
 
     def top_tags(self, limit=30):
         out = []
-        for rk, d in self.node.scan(row_prefix=b"tag#"):
+        rows = self._read_with_retry(
+            lambda: list(self.node.scan(row_prefix=b"tag#")))
+        for rk, d in rows:
             a = self._decode(d)
             out.append({"tag": a.get("info:name", ""),
                         "df": _to_int(a.get("stat:degree"))})
@@ -286,16 +337,10 @@ class HBaseSource:
         return {t["tag"]: t["df"] for t in self.top_tags(limit=100000)}
 
     def users(self):
-        ids = []
-        for rk, _ in self.node.scan(row_prefix=b"user#"):
-            ids.append(rk.decode().split("#", 1)[-1])
-        return ids
+        return list(self.local.user_games.keys())
 
     def user_games(self, uid):
-        out = set()
-        for rk, d in self.edge.scan(row_prefix=f"user#{uid}#played#".encode()):
-            out.add(rk.decode().split("#")[-1])
-        return out
+        return self.local.user_games.get(uid, set())
 
 
 # ---------------------------------------------------------------------------

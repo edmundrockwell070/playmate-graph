@@ -1,0 +1,5728 @@
+{
+  "source": "mr1_clean.tsv",
+  "source_sha256": "030a1930802f2a3e87fdb788a2d808aaec33f701fba95266b43d8593e2fab520",
+  "threshold": ">50000",
+  "parameters": {
+    "filter": 1,
+    "languages": [
+      "schinese",
+      "tchinese"
+    ],
+    "purchase_type": 1,
+    "review_type": 0,
+    "num_per_page": 1,
+    "cursor": "*",
+    "filter_offtopic_activity": true
+  },
+  "started_at": "2026-11-13T17:06:24+08:00",
+  "expected_games": 387,
+  "results": [
+    {
+      "appid": 10090,
+      "name": "Call of Duty: World at War",
+      "snapshot_all_language_reviews": 50549,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:48:45+08:00",
+      "ok": true,
+      "chinese_reviews": 1028,
+      "total_positive": 942,
+      "total_negative": 86,
+      "summary_total": 1028,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 10180,
+      "name": "Call of Duty®: Modern Warfare® 2 (2009)",
+      "snapshot_all_language_reviews": 58118,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:48:46+08:00",
+      "ok": true,
+      "chinese_reviews": 777,
+      "total_positive": 740,
+      "total_negative": 37,
+      "summary_total": 777,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 107410,
+      "name": "Arma 3",
+      "snapshot_all_language_reviews": 283264,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:52:22+08:00",
+      "ok": true,
+      "chinese_reviews": 20409,
+      "total_positive": 17087,
+      "total_negative": 3322,
+      "summary_total": 20409,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1085660,
+      "name": "Destiny 2",
+      "snapshot_all_language_reviews": 625616,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:52:23+08:00",
+      "ok": true,
+      "chinese_reviews": 103396,
+      "total_positive": 73719,
+      "total_negative": 29677,
+      "summary_total": 103396,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 108600,
+      "name": "Project Zomboid",
+      "snapshot_all_language_reviews": 377063,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:52:24+08:00",
+      "ok": true,
+      "chinese_reviews": 32504,
+      "total_positive": 27834,
+      "total_negative": 4670,
+      "summary_total": 32504,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1086940,
+      "name": "Baldur's Gate 3",
+      "snapshot_all_language_reviews": 760662,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:52:25+08:00",
+      "ok": true,
+      "chinese_reviews": 109893,
+      "total_positive": 105799,
+      "total_negative": 4094,
+      "summary_total": 109893,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1089980,
+      "name": "The Henry Stickmin Collection",
+      "snapshot_all_language_reviews": 50698,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:52:26+08:00",
+      "ok": true,
+      "chinese_reviews": 2968,
+      "total_positive": 2919,
+      "total_negative": 49,
+      "summary_total": 2968,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1091500,
+      "name": "Cyberpunk 2077",
+      "snapshot_all_language_reviews": 844921,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:52:27+08:00",
+      "ok": true,
+      "chinese_reviews": 262781,
+      "total_positive": 211025,
+      "total_negative": 51756,
+      "summary_total": 262781,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1092790,
+      "name": "Inscryption",
+      "snapshot_all_language_reviews": 131890,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:52:28+08:00",
+      "ok": true,
+      "chinese_reviews": 28130,
+      "total_positive": 27345,
+      "total_negative": 785,
+      "summary_total": 28130,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1113000,
+      "name": "Persona 4 Golden",
+      "snapshot_all_language_reviews": 78346,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:52:30+08:00",
+      "ok": true,
+      "chinese_reviews": 15173,
+      "total_positive": 14595,
+      "total_negative": 578,
+      "summary_total": 15173,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1118200,
+      "name": "People Playground",
+      "snapshot_all_language_reviews": 281763,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:52:31+08:00",
+      "ok": true,
+      "chinese_reviews": 4700,
+      "total_positive": 4585,
+      "total_negative": 115,
+      "summary_total": 4700,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 113200,
+      "name": "The Binding of Isaac",
+      "snapshot_all_language_reviews": 60379,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:52:32+08:00",
+      "ok": true,
+      "chinese_reviews": 3518,
+      "total_positive": 3268,
+      "total_negative": 250,
+      "summary_total": 3518,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1142710,
+      "name": "Total War: WARHAMMER III",
+      "snapshot_all_language_reviews": 119858,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:52:33+08:00",
+      "ok": true,
+      "chinese_reviews": 25169,
+      "total_positive": 15526,
+      "total_negative": 9643,
+      "summary_total": 25169,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1144200,
+      "name": "Ready or Not",
+      "snapshot_all_language_reviews": 236196,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:52:34+08:00",
+      "ok": true,
+      "chinese_reviews": 39304,
+      "total_positive": 29199,
+      "total_negative": 10105,
+      "summary_total": 39304,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1145350,
+      "name": "Hades II",
+      "snapshot_all_language_reviews": 64132,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:52:35+08:00",
+      "ok": true,
+      "chinese_reviews": 17726,
+      "total_positive": 15801,
+      "total_negative": 1925,
+      "summary_total": 17726,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1145360,
+      "name": "Hades",
+      "snapshot_all_language_reviews": 279741,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:52:36+08:00",
+      "ok": true,
+      "chinese_reviews": 62762,
+      "total_positive": 60833,
+      "total_negative": 1929,
+      "summary_total": 62762,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1147560,
+      "name": "Skul: The Hero Slayer",
+      "snapshot_all_language_reviews": 54901,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:52:37+08:00",
+      "ok": true,
+      "chinese_reviews": 21382,
+      "total_positive": 19569,
+      "total_negative": 1813,
+      "summary_total": 21382,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1150690,
+      "name": "OMORI",
+      "snapshot_all_language_reviews": 80237,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:52:38+08:00",
+      "ok": true,
+      "chinese_reviews": 4677,
+      "total_positive": 4422,
+      "total_negative": 255,
+      "summary_total": 4677,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1151340,
+      "name": "Fallout 76",
+      "snapshot_all_language_reviews": 122549,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:52:39+08:00",
+      "ok": true,
+      "chinese_reviews": 14712,
+      "total_positive": 9760,
+      "total_negative": 4952,
+      "summary_total": 14712,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 10,
+      "name": "Counter-Strike",
+      "snapshot_all_language_reviews": 250245,
+      "attempts": 2,
+      "queried_at": "2026-11-13T16:53:22+08:00",
+      "ok": false,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+    },
+    {
+      "appid": 1030840,
+      "name": "Mafia: Definitive Edition",
+      "snapshot_all_language_reviews": 91793,
+      "attempts": 2,
+      "queried_at": "2026-11-13T16:53:36+08:00",
+      "ok": false,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+    },
+    {
+      "appid": 1049590,
+      "name": "Eternal Return",
+      "snapshot_all_language_reviews": 65046,
+      "attempts": 2,
+      "queried_at": "2026-11-13T16:53:49+08:00",
+      "ok": false,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+    },
+    {
+      "appid": 105600,
+      "name": "Terraria",
+      "snapshot_all_language_reviews": 1409473,
+      "attempts": 2,
+      "queried_at": "2026-11-13T16:54:02+08:00",
+      "ok": false,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+    },
+    {
+      "appid": 1057090,
+      "name": "Ori and the Will of the Wisps",
+      "snapshot_all_language_reviews": 136690,
+      "attempts": 2,
+      "queried_at": "2026-11-13T16:54:15+08:00",
+      "ok": false,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+    },
+    {
+      "appid": 1151640,
+      "name": "Horizon Zero Dawn™ Complete Edition",
+      "snapshot_all_language_reviews": 125197,
+      "attempts": 2,
+      "queried_at": "2026-11-13T16:54:28+08:00",
+      "ok": false,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+    },
+    {
+      "appid": 1158310,
+      "name": "Crusader Kings III",
+      "snapshot_all_language_reviews": 126909,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:33+08:00",
+      "ok": true,
+      "chinese_reviews": 24280,
+      "total_positive": 21655,
+      "total_negative": 2625,
+      "summary_total": 24280,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1167630,
+      "name": "Teardown",
+      "snapshot_all_language_reviews": 109462,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:34+08:00",
+      "ok": true,
+      "chinese_reviews": 3086,
+      "total_positive": 2871,
+      "total_negative": 215,
+      "summary_total": 3086,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1172380,
+      "name": "STAR WARS Jedi: Fallen Order™",
+      "snapshot_all_language_reviews": 158579,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:35+08:00",
+      "ok": true,
+      "chinese_reviews": 24399,
+      "total_positive": 19978,
+      "total_negative": 4421,
+      "summary_total": 24399,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1172470,
+      "name": "Apex Legends™",
+      "snapshot_all_language_reviews": 994979,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:36+08:00",
+      "ok": true,
+      "chinese_reviews": 308911,
+      "total_positive": 137167,
+      "total_negative": 171744,
+      "summary_total": 308911,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1172620,
+      "name": "Sea of Thieves: 2026 Edition",
+      "snapshot_all_language_reviews": 355238,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:37+08:00",
+      "ok": true,
+      "chinese_reviews": 38521,
+      "total_positive": 29637,
+      "total_negative": 8884,
+      "summary_total": 38521,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1174180,
+      "name": "Red Dead Redemption 2",
+      "snapshot_all_language_reviews": 733542,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:38+08:00",
+      "ok": true,
+      "chinese_reviews": 283254,
+      "total_positive": 256243,
+      "total_negative": 27011,
+      "summary_total": 283254,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1196590,
+      "name": "Resident Evil Village",
+      "snapshot_all_language_reviews": 119350,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:39+08:00",
+      "ok": true,
+      "chinese_reviews": 27777,
+      "total_positive": 26464,
+      "total_negative": 1313,
+      "summary_total": 27777,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1203220,
+      "name": "NARAKA: BLADEPOINT",
+      "snapshot_all_language_reviews": 324927,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:40+08:00",
+      "ok": true,
+      "chinese_reviews": 257305,
+      "total_positive": 184979,
+      "total_negative": 72326,
+      "summary_total": 257305,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1203620,
+      "name": "Enshrouded",
+      "snapshot_all_language_reviews": 78080,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:41+08:00",
+      "ok": true,
+      "chinese_reviews": 10196,
+      "total_positive": 6768,
+      "total_negative": 3428,
+      "summary_total": 10196,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1217060,
+      "name": "Gunfire Reborn",
+      "snapshot_all_language_reviews": 99172,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:42+08:00",
+      "ok": true,
+      "chinese_reviews": 38566,
+      "total_positive": 34273,
+      "total_negative": 4293,
+      "summary_total": 38566,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 12210,
+      "name": "Grand Theft Auto IV: The Complete Edition",
+      "snapshot_all_language_reviews": 175184,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:43+08:00",
+      "ok": true,
+      "chinese_reviews": 16811,
+      "total_positive": 13384,
+      "total_negative": 3427,
+      "summary_total": 16811,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1222140,
+      "name": "Detroit: Become Human",
+      "snapshot_all_language_reviews": 169199,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:44+08:00",
+      "ok": true,
+      "chinese_reviews": 84632,
+      "total_positive": 81590,
+      "total_negative": 3042,
+      "summary_total": 84632,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1222670,
+      "name": "The Sims™ 4",
+      "snapshot_all_language_reviews": 170727,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:45+08:00",
+      "ok": true,
+      "chinese_reviews": 17927,
+      "total_positive": 13095,
+      "total_negative": 4832,
+      "summary_total": 17927,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1222680,
+      "name": "Need for Speed™ Heat",
+      "snapshot_all_language_reviews": 132855,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:46+08:00",
+      "ok": true,
+      "chinese_reviews": 24336,
+      "total_positive": 19023,
+      "total_negative": 5313,
+      "summary_total": 24336,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1222700,
+      "name": "A Way Out",
+      "snapshot_all_language_reviews": 82462,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:47+08:00",
+      "ok": true,
+      "chinese_reviews": 17641,
+      "total_positive": 13128,
+      "total_negative": 4513,
+      "summary_total": 17641,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 1229490,
+      "name": "ULTRAKILL",
+      "snapshot_all_language_reviews": 169751,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:48+08:00",
+      "ok": true,
+      "chinese_reviews": 1298,
+      "total_positive": 1240,
+      "total_negative": 58,
+      "summary_total": 1298,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 1237950,
+      "name": "STAR WARS™ Battlefront™ II",
+      "snapshot_all_language_reviews": 71208,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:49+08:00",
+      "ok": true,
+      "chinese_reviews": 5707,
+      "total_positive": 4862,
+      "total_negative": 845,
+      "summary_total": 5707,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1237970,
+      "name": "Titanfall® 2",
+      "snapshot_all_language_reviews": 256188,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:50+08:00",
+      "ok": true,
+      "chinese_reviews": 121756,
+      "total_positive": 116533,
+      "total_negative": 5223,
+      "summary_total": 121756,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1238810,
+      "name": "Battlefield™ V",
+      "snapshot_all_language_reviews": 250288,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:51+08:00",
+      "ok": true,
+      "chinese_reviews": 171339,
+      "total_positive": 117769,
+      "total_negative": 53570,
+      "summary_total": 171339,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1238840,
+      "name": "Battlefield™ 1",
+      "snapshot_all_language_reviews": 192821,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:52+08:00",
+      "ok": true,
+      "chinese_reviews": 90018,
+      "total_positive": 74375,
+      "total_negative": 15643,
+      "summary_total": 90018,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1238860,
+      "name": "Battlefield 4™",
+      "snapshot_all_language_reviews": 71148,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:53+08:00",
+      "ok": true,
+      "chinese_reviews": 3092,
+      "total_positive": 1987,
+      "total_negative": 1105,
+      "summary_total": 3092,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 1240440,
+      "name": "Halo Infinite",
+      "snapshot_all_language_reviews": 177041,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:54+08:00",
+      "ok": true,
+      "chinese_reviews": 9812,
+      "total_positive": 6907,
+      "total_negative": 2905,
+      "summary_total": 9812,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1245620,
+      "name": "ELDEN RING",
+      "snapshot_all_language_reviews": 1056677,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:55+08:00",
+      "ok": true,
+      "chinese_reviews": 271555,
+      "total_positive": 246661,
+      "total_negative": 24894,
+      "summary_total": 271555,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1248130,
+      "name": "Farming Simulator 22",
+      "snapshot_all_language_reviews": 84512,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:56+08:00",
+      "ok": true,
+      "chinese_reviews": 860,
+      "total_positive": 701,
+      "total_negative": 159,
+      "summary_total": 860,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1250,
+      "name": "Killing Floor",
+      "snapshot_all_language_reviews": 67472,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:57+08:00",
+      "ok": true,
+      "chinese_reviews": 1157,
+      "total_positive": 1062,
+      "total_negative": 95,
+      "summary_total": 1157,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1250410,
+      "name": "Microsoft Flight Simulator (2020) 40th Anniversary Edition",
+      "snapshot_all_language_reviews": 65666,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:58+08:00",
+      "ok": true,
+      "chinese_reviews": 2110,
+      "total_positive": 1533,
+      "total_negative": 577,
+      "summary_total": 2110,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1259420,
+      "name": "Days Gone",
+      "snapshot_all_language_reviews": 103143,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:54:59+08:00",
+      "ok": true,
+      "chinese_reviews": 9991,
+      "total_positive": 8549,
+      "total_negative": 1442,
+      "summary_total": 9991,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 1260320,
+      "name": "Party Animals",
+      "snapshot_all_language_reviews": 64032,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:00+08:00",
+      "ok": true,
+      "chinese_reviews": 38144,
+      "total_positive": 26314,
+      "total_negative": 11830,
+      "summary_total": 38144,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1272080,
+      "name": "PAYDAY 3",
+      "snapshot_all_language_reviews": 58692,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:01+08:00",
+      "ok": true,
+      "chinese_reviews": 6429,
+      "total_positive": 1759,
+      "total_negative": 4670,
+      "summary_total": 6429,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1274570,
+      "name": "DEVOUR",
+      "snapshot_all_language_reviews": 82514,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:02+08:00",
+      "ok": true,
+      "chinese_reviews": 12548,
+      "total_positive": 10987,
+      "total_negative": 1561,
+      "summary_total": 12548,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1282100,
+      "name": "REMNANT II®",
+      "snapshot_all_language_reviews": 60363,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:03+08:00",
+      "ok": true,
+      "chinese_reviews": 13204,
+      "total_positive": 9798,
+      "total_negative": 3406,
+      "summary_total": 13204,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1284190,
+      "name": "The Planet Crafter",
+      "snapshot_all_language_reviews": 54316,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:04+08:00",
+      "ok": true,
+      "chinese_reviews": 3110,
+      "total_positive": 2773,
+      "total_negative": 337,
+      "summary_total": 3110,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1286830,
+      "name": "STAR WARS™: The Old Republic™",
+      "snapshot_all_language_reviews": 67952,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:05+08:00",
+      "ok": true,
+      "chinese_reviews": 383,
+      "total_positive": 298,
+      "total_negative": 85,
+      "summary_total": 383,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1290000,
+      "name": "PowerWash Simulator",
+      "snapshot_all_language_reviews": 52410,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:06+08:00",
+      "ok": true,
+      "chinese_reviews": 3632,
+      "total_positive": 3249,
+      "total_negative": 383,
+      "summary_total": 3632,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1304930,
+      "name": "The Outlast Trials",
+      "snapshot_all_language_reviews": 66956,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:07+08:00",
+      "ok": true,
+      "chinese_reviews": 19405,
+      "total_positive": 17096,
+      "total_negative": 2309,
+      "summary_total": 19405,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1313140,
+      "name": "Cult of the Lamb",
+      "snapshot_all_language_reviews": 103228,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:08+08:00",
+      "ok": true,
+      "chinese_reviews": 9906,
+      "total_positive": 8393,
+      "total_negative": 1513,
+      "summary_total": 9906,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1326470,
+      "name": "Sons Of The Forest",
+      "snapshot_all_language_reviews": 253546,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:09+08:00",
+      "ok": true,
+      "chinese_reviews": 37833,
+      "total_positive": 31243,
+      "total_negative": 6590,
+      "summary_total": 37833,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1328670,
+      "name": "Mass Effect™ Legendary Edition",
+      "snapshot_all_language_reviews": 56328,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:10+08:00",
+      "ok": true,
+      "chinese_reviews": 4408,
+      "total_positive": 3670,
+      "total_negative": 738,
+      "summary_total": 4408,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1332010,
+      "name": "Stray",
+      "snapshot_all_language_reviews": 156607,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:11+08:00",
+      "ok": true,
+      "chinese_reviews": 17940,
+      "total_positive": 16867,
+      "total_negative": 1073,
+      "summary_total": 17940,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 1361210,
+      "name": "Warhammer 40,000: Darktide",
+      "snapshot_all_language_reviews": 112960,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:12+08:00",
+      "ok": true,
+      "chinese_reviews": 19634,
+      "total_positive": 9051,
+      "total_negative": 10583,
+      "summary_total": 19634,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1363080,
+      "name": "Manor Lords",
+      "snapshot_all_language_reviews": 72120,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:13+08:00",
+      "ok": true,
+      "chinese_reviews": 10027,
+      "total_positive": 5466,
+      "total_negative": 4561,
+      "summary_total": 10027,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1364780,
+      "name": "Street Fighter™ 6",
+      "snapshot_all_language_reviews": 56666,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:14+08:00",
+      "ok": true,
+      "chinese_reviews": 30345,
+      "total_positive": 24425,
+      "total_negative": 5920,
+      "summary_total": 30345,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1366540,
+      "name": "Dyson Sphere Program",
+      "snapshot_all_language_reviews": 85088,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:15+08:00",
+      "ok": true,
+      "chinese_reviews": 57640,
+      "total_positive": 56555,
+      "total_negative": 1085,
+      "summary_total": 57640,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1371980,
+      "name": "No Rest for the Wicked",
+      "snapshot_all_language_reviews": 50533,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:16+08:00",
+      "ok": true,
+      "chinese_reviews": 24747,
+      "total_positive": 15651,
+      "total_negative": 9096,
+      "summary_total": 24747,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1384160,
+      "name": "GUILTY GEAR -STRIVE-",
+      "snapshot_all_language_reviews": 59382,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:17+08:00",
+      "ok": true,
+      "chinese_reviews": 6235,
+      "total_positive": 4198,
+      "total_negative": 2037,
+      "summary_total": 6235,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 1407200,
+      "name": "World of Tanks",
+      "snapshot_all_language_reviews": 87836,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:18+08:00",
+      "ok": true,
+      "chinese_reviews": 11864,
+      "total_positive": 8906,
+      "total_negative": 2958,
+      "summary_total": 11864,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1426210,
+      "name": "It Takes Two",
+      "snapshot_all_language_reviews": 218383,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:19+08:00",
+      "ok": true,
+      "chinese_reviews": 150474,
+      "total_positive": 143068,
+      "total_negative": 7406,
+      "summary_total": 150474,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1446780,
+      "name": "MONSTER HUNTER RISE",
+      "snapshot_all_language_reviews": 112672,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:20+08:00",
+      "ok": true,
+      "chinese_reviews": 47520,
+      "total_positive": 36683,
+      "total_negative": 10837,
+      "summary_total": 47520,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1454400,
+      "name": "Cookie Clicker",
+      "snapshot_all_language_reviews": 79892,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:21+08:00",
+      "ok": true,
+      "chinese_reviews": 4636,
+      "total_positive": 4447,
+      "total_negative": 189,
+      "summary_total": 4636,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1466860,
+      "name": "Age of Empires IV: Anniversary Edition",
+      "snapshot_all_language_reviews": 80870,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:22+08:00",
+      "ok": true,
+      "chinese_reviews": 27023,
+      "total_positive": 21922,
+      "total_negative": 5101,
+      "summary_total": 27023,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1533390,
+      "name": "Gorilla Tag",
+      "snapshot_all_language_reviews": 71163,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:23+08:00",
+      "ok": true,
+      "chinese_reviews": 123,
+      "total_positive": 105,
+      "total_negative": 18,
+      "summary_total": 123,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 1551360,
+      "name": "Forza Horizon 5",
+      "snapshot_all_language_reviews": 225629,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:24+08:00",
+      "ok": true,
+      "chinese_reviews": 77215,
+      "total_positive": 66630,
+      "total_negative": 10585,
+      "summary_total": 77215,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1593500,
+      "name": "God of War",
+      "snapshot_all_language_reviews": 158017,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:25+08:00",
+      "ok": true,
+      "chinese_reviews": 21367,
+      "total_positive": 18994,
+      "total_negative": 2373,
+      "summary_total": 21367,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1599340,
+      "name": "Lost Ark",
+      "snapshot_all_language_reviews": 202021,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:26+08:00",
+      "ok": true,
+      "chinese_reviews": 2084,
+      "total_positive": 1386,
+      "total_negative": 698,
+      "summary_total": 2084,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1604030,
+      "name": "V Rising",
+      "snapshot_all_language_reviews": 119440,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:27+08:00",
+      "ok": true,
+      "chinese_reviews": 16473,
+      "total_positive": 12726,
+      "total_negative": 3747,
+      "summary_total": 16473,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1621690,
+      "name": "Core Keeper",
+      "snapshot_all_language_reviews": 54979,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:28+08:00",
+      "ok": true,
+      "chinese_reviews": 10661,
+      "total_positive": 8755,
+      "total_negative": 1906,
+      "summary_total": 10661,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1623730,
+      "name": "Palworld",
+      "snapshot_all_language_reviews": 380709,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:29+08:00",
+      "ok": true,
+      "chinese_reviews": 152740,
+      "total_positive": 141226,
+      "total_negative": 11514,
+      "summary_total": 152740,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1627720,
+      "name": "Lies of P",
+      "snapshot_all_language_reviews": 52485,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:30+08:00",
+      "ok": true,
+      "chinese_reviews": 15638,
+      "total_positive": 13186,
+      "total_negative": 2452,
+      "summary_total": 15638,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1643320,
+      "name": "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
+      "snapshot_all_language_reviews": 113346,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:31+08:00",
+      "ok": true,
+      "chinese_reviews": 8106,
+      "total_positive": 4418,
+      "total_negative": 3688,
+      "summary_total": 8106,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1665460,
+      "name": "eFootball™",
+      "snapshot_all_language_reviews": 92333,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:32+08:00",
+      "ok": true,
+      "chinese_reviews": 2097,
+      "total_positive": 980,
+      "total_negative": 1117,
+      "summary_total": 2097,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1677740,
+      "name": "Stumble Guys",
+      "snapshot_all_language_reviews": 128011,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:33+08:00",
+      "ok": true,
+      "chinese_reviews": 580,
+      "total_positive": 409,
+      "total_negative": 171,
+      "summary_total": 580,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1687950,
+      "name": "Persona 5 Royal",
+      "snapshot_all_language_reviews": 103144,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:34+08:00",
+      "ok": true,
+      "chinese_reviews": 70752,
+      "total_positive": 67962,
+      "total_negative": 2790,
+      "summary_total": 70752,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1693980,
+      "name": "Dead Space",
+      "snapshot_all_language_reviews": 51259,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:35+08:00",
+      "ok": true,
+      "chinese_reviews": 13944,
+      "total_positive": 12630,
+      "total_negative": 1314,
+      "summary_total": 13944,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1716740,
+      "name": "Starfield",
+      "snapshot_all_language_reviews": 165527,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:36+08:00",
+      "ok": true,
+      "chinese_reviews": 21852,
+      "total_positive": 11338,
+      "total_negative": 10514,
+      "summary_total": 21852,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1721470,
+      "name": "Poppy Playtime",
+      "snapshot_all_language_reviews": 98914,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:37+08:00",
+      "ok": true,
+      "chinese_reviews": 4712,
+      "total_positive": 3825,
+      "total_negative": 887,
+      "summary_total": 4712,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 17390,
+      "name": "SPORE™",
+      "snapshot_all_language_reviews": 66120,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:38+08:00",
+      "ok": true,
+      "chinese_reviews": 2147,
+      "total_positive": 1852,
+      "total_negative": 295,
+      "summary_total": 2147,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1771300,
+      "name": "Kingdom Come: Deliverance II",
+      "snapshot_all_language_reviews": 102337,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:39+08:00",
+      "ok": true,
+      "chinese_reviews": 44654,
+      "total_positive": 41569,
+      "total_negative": 3085,
+      "summary_total": 44654,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 1774580,
+      "name": "STAR WARS Jedi: Survivor™",
+      "snapshot_all_language_reviews": 67054,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:40+08:00",
+      "ok": true,
+      "chinese_reviews": 8770,
+      "total_positive": 5771,
+      "total_negative": 2999,
+      "summary_total": 8770,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1778820,
+      "name": "TEKKEN 8",
+      "snapshot_all_language_reviews": 61068,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:41+08:00",
+      "ok": true,
+      "chinese_reviews": 1315,
+      "total_positive": 868,
+      "total_negative": 447,
+      "summary_total": 1315,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 1790600,
+      "name": "DRAGON BALL: Sparking! ZERO",
+      "snapshot_all_language_reviews": 65180,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:42+08:00",
+      "ok": true,
+      "chinese_reviews": 3330,
+      "total_positive": 2636,
+      "total_negative": 694,
+      "summary_total": 3330,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1794680,
+      "name": "Vampire Survivors",
+      "snapshot_all_language_reviews": 250334,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:43+08:00",
+      "ok": true,
+      "chinese_reviews": 33149,
+      "total_positive": 32279,
+      "total_negative": 869,
+      "summary_total": 33148,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1817070,
+      "name": "Marvel’s Spider-Man Remastered",
+      "snapshot_all_language_reviews": 112392,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:44+08:00",
+      "ok": true,
+      "chinese_reviews": 13861,
+      "total_positive": 12527,
+      "total_negative": 1334,
+      "summary_total": 13861,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1868140,
+      "name": "DAVE THE DIVER",
+      "snapshot_all_language_reviews": 129331,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:45+08:00",
+      "ok": true,
+      "chinese_reviews": 70275,
+      "total_positive": 67337,
+      "total_negative": 2938,
+      "summary_total": 70275,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 1888930,
+      "name": "The Last of Us™ Part I",
+      "snapshot_all_language_reviews": 79855,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:46+08:00",
+      "ok": true,
+      "chinese_reviews": 15807,
+      "total_positive": 12767,
+      "total_negative": 3040,
+      "summary_total": 15807,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1903340,
+      "name": "Clair Obscur: Expedition 33",
+      "snapshot_all_language_reviews": 111032,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:47+08:00",
+      "ok": true,
+      "chinese_reviews": 44589,
+      "total_positive": 39014,
+      "total_negative": 5575,
+      "summary_total": 44589,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1938090,
+      "name": "Call of Duty®",
+      "snapshot_all_language_reviews": 714114,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:48+08:00",
+      "ok": true,
+      "chinese_reviews": 147225,
+      "total_positive": 65845,
+      "total_negative": 81380,
+      "summary_total": 147225,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1942280,
+      "name": "Brotato",
+      "snapshot_all_language_reviews": 97801,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:49+08:00",
+      "ok": true,
+      "chinese_reviews": 46515,
+      "total_positive": 43732,
+      "total_negative": 2783,
+      "summary_total": 46515,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1943950,
+      "name": "Escape the Backrooms",
+      "snapshot_all_language_reviews": 102529,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:50+08:00",
+      "ok": true,
+      "chinese_reviews": 37524,
+      "total_positive": 34003,
+      "total_negative": 3521,
+      "summary_total": 37524,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 1966720,
+      "name": "Lethal Company",
+      "snapshot_all_language_reviews": 487160,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:51+08:00",
+      "ok": true,
+      "chinese_reviews": 19555,
+      "total_positive": 18191,
+      "total_negative": 1364,
+      "summary_total": 19555,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2001120,
+      "name": "Split Fiction",
+      "snapshot_all_language_reviews": 81558,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:52+08:00",
+      "ok": true,
+      "chinese_reviews": 62526,
+      "total_positive": 61055,
+      "total_negative": 1471,
+      "summary_total": 62526,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 200510,
+      "name": "XCOM: Enemy Unknown",
+      "snapshot_all_language_reviews": 56414,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:53+08:00",
+      "ok": true,
+      "chinese_reviews": 2014,
+      "total_positive": 1723,
+      "total_negative": 291,
+      "summary_total": 2014,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 201810,
+      "name": "Wolfenstein: The New Order",
+      "snapshot_all_language_reviews": 56469,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:54+08:00",
+      "ok": true,
+      "chinese_reviews": 2683,
+      "total_positive": 2358,
+      "total_negative": 325,
+      "summary_total": 2683,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 203160,
+      "name": "Tomb Raider Game of the Year",
+      "snapshot_all_language_reviews": 247930,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:55+08:00",
+      "ok": true,
+      "chinese_reviews": 64895,
+      "total_positive": 62610,
+      "total_negative": 2285,
+      "summary_total": 64895,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 203770,
+      "name": "Crusader Kings II",
+      "snapshot_all_language_reviews": 73809,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:56+08:00",
+      "ok": true,
+      "chinese_reviews": 4214,
+      "total_positive": 3644,
+      "total_negative": 570,
+      "summary_total": 4214,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 204100,
+      "name": "Max Payne 3",
+      "snapshot_all_language_reviews": 57076,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:57+08:00",
+      "ok": true,
+      "chinese_reviews": 2402,
+      "total_positive": 1980,
+      "total_negative": 422,
+      "summary_total": 2402,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 204360,
+      "name": "Castle Crashers®",
+      "snapshot_all_language_reviews": 125598,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:58+08:00",
+      "ok": true,
+      "chinese_reviews": 15132,
+      "total_positive": 13529,
+      "total_negative": 1603,
+      "summary_total": 15132,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2050650,
+      "name": "Resident Evil 4",
+      "snapshot_all_language_reviews": 181708,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:55:59+08:00",
+      "ok": true,
+      "chinese_reviews": 74071,
+      "total_positive": 72069,
+      "total_negative": 2002,
+      "summary_total": 74071,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 205100,
+      "name": "Dishonored",
+      "snapshot_all_language_reviews": 82370,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:00+08:00",
+      "ok": true,
+      "chinese_reviews": 8727,
+      "total_positive": 8492,
+      "total_negative": 235,
+      "summary_total": 8727,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2054970,
+      "name": "Dragon's Dogma 2",
+      "snapshot_all_language_reviews": 106939,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:01+08:00",
+      "ok": true,
+      "chinese_reviews": 26240,
+      "total_positive": 12306,
+      "total_negative": 13934,
+      "summary_total": 26240,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 206440,
+      "name": "To the Moon",
+      "snapshot_all_language_reviews": 80261,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:02+08:00",
+      "ok": true,
+      "chinese_reviews": 33990,
+      "total_positive": 32852,
+      "total_negative": 1138,
+      "summary_total": 33990,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 207610,
+      "name": "The Walking Dead",
+      "snapshot_all_language_reviews": 73628,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:03+08:00",
+      "ok": true,
+      "chinese_reviews": 3128,
+      "total_positive": 2988,
+      "total_negative": 140,
+      "summary_total": 3128,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 208650,
+      "name": "Batman™: Arkham Knight",
+      "snapshot_all_language_reviews": 140048,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:04+08:00",
+      "ok": true,
+      "chinese_reviews": 19815,
+      "total_positive": 17827,
+      "total_negative": 1988,
+      "summary_total": 19815,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 209000,
+      "name": "Batman™: Arkham Origins",
+      "snapshot_all_language_reviews": 57263,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:05+08:00",
+      "ok": true,
+      "chinese_reviews": 2383,
+      "total_positive": 1904,
+      "total_negative": 479,
+      "summary_total": 2383,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 211820,
+      "name": "Starbound",
+      "snapshot_all_language_reviews": 164906,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:06+08:00",
+      "ok": true,
+      "chinese_reviews": 8687,
+      "total_positive": 8001,
+      "total_negative": 686,
+      "summary_total": 8687,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 212680,
+      "name": "FTL: Faster Than Light",
+      "snapshot_all_language_reviews": 75052,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:07+08:00",
+      "ok": true,
+      "chinese_reviews": 3413,
+      "total_positive": 3041,
+      "total_negative": 372,
+      "summary_total": 3413,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 213670,
+      "name": "South Park™: The Stick of Truth™",
+      "snapshot_all_language_reviews": 68305,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:08+08:00",
+      "ok": true,
+      "chinese_reviews": 3508,
+      "total_positive": 3424,
+      "total_negative": 84,
+      "summary_total": 3508,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 214490,
+      "name": "Alien: Isolation",
+      "snapshot_all_language_reviews": 60831,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:09+08:00",
+      "ok": true,
+      "chinese_reviews": 2263,
+      "total_positive": 2037,
+      "total_negative": 226,
+      "summary_total": 2263,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 214950,
+      "name": "Total War: ROME II - Emperor Edition",
+      "snapshot_all_language_reviews": 88173,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:10+08:00",
+      "ok": true,
+      "chinese_reviews": 3683,
+      "total_positive": 3011,
+      "total_negative": 672,
+      "summary_total": 3683,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 218230,
+      "name": "PlanetSide 2",
+      "snapshot_all_language_reviews": 73694,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:11+08:00",
+      "ok": true,
+      "chinese_reviews": 6090,
+      "total_positive": 4378,
+      "total_negative": 1712,
+      "summary_total": 6090,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2183900,
+      "name": "Warhammer 40,000: Space Marine 2",
+      "snapshot_all_language_reviews": 162585,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:12+08:00",
+      "ok": true,
+      "chinese_reviews": 30253,
+      "total_positive": 18728,
+      "total_negative": 11525,
+      "summary_total": 30253,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 218620,
+      "name": "PAYDAY 2",
+      "snapshot_all_language_reviews": 663082,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:13+08:00",
+      "ok": true,
+      "chinese_reviews": 48557,
+      "total_positive": 41899,
+      "total_negative": 6658,
+      "summary_total": 48557,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 219150,
+      "name": "Hotline Miami",
+      "snapshot_all_language_reviews": 106657,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:14+08:00",
+      "ok": true,
+      "chinese_reviews": 3515,
+      "total_positive": 3282,
+      "total_negative": 233,
+      "summary_total": 3515,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 219740,
+      "name": "Don't Starve",
+      "snapshot_all_language_reviews": 109816,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:15+08:00",
+      "ok": true,
+      "chinese_reviews": 33600,
+      "total_positive": 32277,
+      "total_negative": 1323,
+      "summary_total": 33600,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 219990,
+      "name": "Grim Dawn",
+      "snapshot_all_language_reviews": 99730,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:16+08:00",
+      "ok": true,
+      "chinese_reviews": 26266,
+      "total_positive": 23611,
+      "total_negative": 2655,
+      "summary_total": 26266,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 220,
+      "name": "Half-Life 2",
+      "snapshot_all_language_reviews": 245627,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:17+08:00",
+      "ok": true,
+      "chinese_reviews": 12790,
+      "total_positive": 12279,
+      "total_negative": 511,
+      "summary_total": 12790,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 220200,
+      "name": "Kerbal Space Program",
+      "snapshot_all_language_reviews": 127162,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:18+08:00",
+      "ok": true,
+      "chinese_reviews": 11579,
+      "total_positive": 10474,
+      "total_negative": 1105,
+      "summary_total": 11579,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 220240,
+      "name": "Far Cry 3",
+      "snapshot_all_language_reviews": 114019,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:19+08:00",
+      "ok": true,
+      "chinese_reviews": 7574,
+      "total_positive": 5843,
+      "total_negative": 1731,
+      "summary_total": 7574,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 221040,
+      "name": "Resident Evil 6",
+      "snapshot_all_language_reviews": 54720,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:20+08:00",
+      "ok": true,
+      "chinese_reviews": 15987,
+      "total_positive": 12781,
+      "total_negative": 3206,
+      "summary_total": 15987,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 221100,
+      "name": "DayZ",
+      "snapshot_all_language_reviews": 430252,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:21+08:00",
+      "ok": true,
+      "chinese_reviews": 15911,
+      "total_positive": 10139,
+      "total_negative": 5772,
+      "summary_total": 15911,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2215430,
+      "name": "Ghost of Tsushima DIRECTOR'S CUT",
+      "snapshot_all_language_reviews": 65115,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:22+08:00",
+      "ok": true,
+      "chinese_reviews": 11153,
+      "total_positive": 9896,
+      "total_negative": 1257,
+      "summary_total": 11153,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2231450,
+      "name": "Pizza Tower",
+      "snapshot_all_language_reviews": 66693,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:23+08:00",
+      "ok": true,
+      "chinese_reviews": 1087,
+      "total_positive": 1057,
+      "total_negative": 30,
+      "summary_total": 1087,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 22370,
+      "name": "Fallout 3: Game of the Year Edition",
+      "snapshot_all_language_reviews": 50593,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:24+08:00",
+      "ok": true,
+      "chinese_reviews": 925,
+      "total_positive": 753,
+      "total_negative": 172,
+      "summary_total": 925,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 22380,
+      "name": "Fallout: New Vegas",
+      "snapshot_all_language_reviews": 227700,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:25+08:00",
+      "ok": true,
+      "chinese_reviews": 4959,
+      "total_positive": 4630,
+      "total_negative": 329,
+      "summary_total": 4959,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2246340,
+      "name": "Monster Hunter Wilds",
+      "snapshot_all_language_reviews": 218415,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:26+08:00",
+      "ok": true,
+      "chinese_reviews": 126921,
+      "total_positive": 31204,
+      "total_negative": 95717,
+      "summary_total": 126921,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 225540,
+      "name": "Just Cause™ 3",
+      "snapshot_all_language_reviews": 122161,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:27+08:00",
+      "ok": true,
+      "chinese_reviews": 18248,
+      "total_positive": 13997,
+      "total_negative": 4251,
+      "summary_total": 18248,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 227300,
+      "name": "Euro Truck Simulator 2",
+      "snapshot_all_language_reviews": 867404,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:28+08:00",
+      "ok": true,
+      "chinese_reviews": 70437,
+      "total_positive": 67744,
+      "total_negative": 2692,
+      "summary_total": 70436,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 230410,
+      "name": "Warframe",
+      "snapshot_all_language_reviews": 626503,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:29+08:00",
+      "ok": true,
+      "chinese_reviews": 143463,
+      "total_positive": 103932,
+      "total_negative": 39530,
+      "summary_total": 143462,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 232090,
+      "name": "Killing Floor 2",
+      "snapshot_all_language_reviews": 126866,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:30+08:00",
+      "ok": true,
+      "chinese_reviews": 14296,
+      "total_positive": 11478,
+      "total_negative": 2818,
+      "summary_total": 14296,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 233450,
+      "name": "Prison Architect",
+      "snapshot_all_language_reviews": 72330,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:31+08:00",
+      "ok": true,
+      "chinese_reviews": 8495,
+      "total_positive": 7191,
+      "total_negative": 1304,
+      "summary_total": 8495,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 233860,
+      "name": "Kenshi",
+      "snapshot_all_language_reviews": 98135,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:32+08:00",
+      "ok": true,
+      "chinese_reviews": 18083,
+      "total_positive": 17211,
+      "total_negative": 872,
+      "summary_total": 18083,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 234140,
+      "name": "Mad Max",
+      "snapshot_all_language_reviews": 82660,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:33+08:00",
+      "ok": true,
+      "chinese_reviews": 4382,
+      "total_positive": 3606,
+      "total_negative": 776,
+      "summary_total": 4382,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2344520,
+      "name": "Diablo® IV",
+      "snapshot_all_language_reviews": 50302,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:34+08:00",
+      "ok": true,
+      "chinese_reviews": 21167,
+      "total_positive": 9568,
+      "total_negative": 11599,
+      "summary_total": 21167,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 235460,
+      "name": "METAL GEAR RISING: REVENGEANCE",
+      "snapshot_all_language_reviews": 83293,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:35+08:00",
+      "ok": true,
+      "chinese_reviews": 1360,
+      "total_positive": 1233,
+      "total_negative": 127,
+      "summary_total": 1360,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2358720,
+      "name": "Black Myth: Wukong",
+      "snapshot_all_language_reviews": 1150098,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:36+08:00",
+      "ok": true,
+      "chinese_reviews": 1069379,
+      "total_positive": 1035951,
+      "total_negative": 33428,
+      "summary_total": 1069379,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 236390,
+      "name": "War Thunder",
+      "snapshot_all_language_reviews": 757086,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:37+08:00",
+      "ok": true,
+      "chinese_reviews": 103276,
+      "total_positive": 47556,
+      "total_negative": 55720,
+      "summary_total": 103276,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 236850,
+      "name": "Europa Universalis IV",
+      "snapshot_all_language_reviews": 134436,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:38+08:00",
+      "ok": true,
+      "chinese_reviews": 15445,
+      "total_positive": 12435,
+      "total_negative": 3010,
+      "summary_total": 15445,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2379780,
+      "name": "Balatro",
+      "snapshot_all_language_reviews": 153566,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:39+08:00",
+      "ok": true,
+      "chinese_reviews": 30458,
+      "total_positive": 29397,
+      "total_negative": 1061,
+      "summary_total": 30458,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 238320,
+      "name": "Outlast",
+      "snapshot_all_language_reviews": 125678,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:40+08:00",
+      "ok": true,
+      "chinese_reviews": 16558,
+      "total_positive": 16128,
+      "total_negative": 430,
+      "summary_total": 16558,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 238460,
+      "name": "BattleBlock Theater®",
+      "snapshot_all_language_reviews": 71614,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:41+08:00",
+      "ok": true,
+      "chinese_reviews": 16346,
+      "total_positive": 15797,
+      "total_negative": 549,
+      "summary_total": 16346,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 238960,
+      "name": "Path of Exile",
+      "snapshot_all_language_reviews": 235091,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:42+08:00",
+      "ok": true,
+      "chinese_reviews": 883,
+      "total_positive": 726,
+      "total_negative": 157,
+      "summary_total": 883,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 239030,
+      "name": "Papers, Please",
+      "snapshot_all_language_reviews": 74187,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:43+08:00",
+      "ok": true,
+      "chinese_reviews": 3216,
+      "total_positive": 3038,
+      "total_negative": 178,
+      "summary_total": 3216,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 239140,
+      "name": "Dying Light",
+      "snapshot_all_language_reviews": 457632,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:44+08:00",
+      "ok": true,
+      "chinese_reviews": 124389,
+      "total_positive": 117202,
+      "total_negative": 7187,
+      "summary_total": 124389,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2399830,
+      "name": "ARK: Survival Ascended",
+      "snapshot_all_language_reviews": 75995,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:45+08:00",
+      "ok": true,
+      "chinese_reviews": 11257,
+      "total_positive": 4607,
+      "total_negative": 6650,
+      "summary_total": 11257,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 240,
+      "name": "Counter-Strike: Source",
+      "snapshot_all_language_reviews": 182234,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:46+08:00",
+      "ok": true,
+      "chinese_reviews": 9184,
+      "total_positive": 8892,
+      "total_negative": 292,
+      "summary_total": 9184,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 240720,
+      "name": "Getting Over It with Bennett Foddy",
+      "snapshot_all_language_reviews": 77003,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:47+08:00",
+      "ok": true,
+      "chinese_reviews": 13725,
+      "total_positive": 11505,
+      "total_negative": 2220,
+      "summary_total": 13725,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 242760,
+      "name": "The Forest",
+      "snapshot_all_language_reviews": 627791,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:48+08:00",
+      "ok": true,
+      "chinese_reviews": 83009,
+      "total_positive": 77766,
+      "total_negative": 5243,
+      "summary_total": 83009,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 244210,
+      "name": "Assetto Corsa",
+      "snapshot_all_language_reviews": 151391,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:49+08:00",
+      "ok": true,
+      "chinese_reviews": 6237,
+      "total_positive": 5649,
+      "total_negative": 588,
+      "summary_total": 6237,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 244850,
+      "name": "Space Engineers",
+      "snapshot_all_language_reviews": 132347,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:50+08:00",
+      "ok": true,
+      "chinese_reviews": 4476,
+      "total_positive": 3611,
+      "total_negative": 865,
+      "summary_total": 4476,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 246620,
+      "name": "Plague Inc: Evolved",
+      "snapshot_all_language_reviews": 55664,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:51+08:00",
+      "ok": true,
+      "chinese_reviews": 6929,
+      "total_positive": 6476,
+      "total_negative": 453,
+      "summary_total": 6929,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2479810,
+      "name": "Gray Zone Warfare",
+      "snapshot_all_language_reviews": 59318,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:52+08:00",
+      "ok": true,
+      "chinese_reviews": 6265,
+      "total_positive": 3196,
+      "total_negative": 3069,
+      "summary_total": 6265,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 250900,
+      "name": "The Binding of Isaac: Rebirth",
+      "snapshot_all_language_reviews": 343420,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:53+08:00",
+      "ok": true,
+      "chinese_reviews": 59055,
+      "total_positive": 56790,
+      "total_negative": 2265,
+      "summary_total": 59055,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 251570,
+      "name": "7 Days to Die",
+      "snapshot_all_language_reviews": 370046,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:54+08:00",
+      "ok": true,
+      "chinese_reviews": 56218,
+      "total_positive": 47888,
+      "total_negative": 8330,
+      "summary_total": 56218,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 252490,
+      "name": "Rust",
+      "snapshot_all_language_reviews": 1227784,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:55+08:00",
+      "ok": true,
+      "chinese_reviews": 33159,
+      "total_positive": 25252,
+      "total_negative": 7907,
+      "summary_total": 33159,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2527500,
+      "name": "MiSide",
+      "snapshot_all_language_reviews": 111087,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:56+08:00",
+      "ok": true,
+      "chinese_reviews": 55676,
+      "total_positive": 54824,
+      "total_negative": 852,
+      "summary_total": 55676,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 254700,
+      "name": "Resident Evil 4 (2005)",
+      "snapshot_all_language_reviews": 82434,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:57+08:00",
+      "ok": true,
+      "chinese_reviews": 7003,
+      "total_positive": 6130,
+      "total_negative": 873,
+      "summary_total": 7003,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 255710,
+      "name": "Cities: Skylines",
+      "snapshot_all_language_reviews": 275770,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:58+08:00",
+      "ok": true,
+      "chinese_reviews": 64180,
+      "total_positive": 58648,
+      "total_negative": 5532,
+      "summary_total": 64180,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2567870,
+      "name": "Chained Together",
+      "snapshot_all_language_reviews": 53138,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:56:59+08:00",
+      "ok": true,
+      "chinese_reviews": 14022,
+      "total_positive": 12450,
+      "total_negative": 1572,
+      "summary_total": 14022,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2593370,
+      "name": "The Hungry Lamb: Traveling in the Late Ming Dynasty",
+      "snapshot_all_language_reviews": 52780,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:01+08:00",
+      "ok": true,
+      "chinese_reviews": 58844,
+      "total_positive": 55566,
+      "total_negative": 3278,
+      "summary_total": 58844,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 261550,
+      "name": "Mount & Blade II: Bannerlord",
+      "snapshot_all_language_reviews": 264391,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:02+08:00",
+      "ok": true,
+      "chinese_reviews": 76658,
+      "total_positive": 65960,
+      "total_negative": 10698,
+      "summary_total": 76658,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 261570,
+      "name": "Ori and the Blind Forest",
+      "snapshot_all_language_reviews": 57412,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:03+08:00",
+      "ok": true,
+      "chinese_reviews": 32013,
+      "total_positive": 29434,
+      "total_negative": 2579,
+      "summary_total": 32013,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 262060,
+      "name": "Darkest Dungeon®",
+      "snapshot_all_language_reviews": 149456,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:04+08:00",
+      "ok": true,
+      "chinese_reviews": 40005,
+      "total_positive": 36734,
+      "total_negative": 3271,
+      "summary_total": 40005,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2622380,
+      "name": "ELDEN RING NIGHTREIGN",
+      "snapshot_all_language_reviews": 65672,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:05+08:00",
+      "ok": true,
+      "chinese_reviews": 44056,
+      "total_positive": 29447,
+      "total_negative": 14609,
+      "summary_total": 44056,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2623190,
+      "name": "The Elder Scrolls IV: Oblivion Remastered",
+      "snapshot_all_language_reviews": 52558,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:06+08:00",
+      "ok": true,
+      "chinese_reviews": 2743,
+      "total_positive": 1742,
+      "total_negative": 1001,
+      "summary_total": 2743,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 264710,
+      "name": "Subnautica",
+      "snapshot_all_language_reviews": 313707,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:07+08:00",
+      "ok": true,
+      "chinese_reviews": 36026,
+      "total_positive": 34797,
+      "total_negative": 1229,
+      "summary_total": 36026,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2670630,
+      "name": "Supermarket Simulator",
+      "snapshot_all_language_reviews": 68341,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:08+08:00",
+      "ok": true,
+      "chinese_reviews": 3571,
+      "total_positive": 2796,
+      "total_negative": 775,
+      "summary_total": 3571,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 268500,
+      "name": "XCOM® 2",
+      "snapshot_all_language_reviews": 101701,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:09+08:00",
+      "ok": true,
+      "chinese_reviews": 14271,
+      "total_positive": 11112,
+      "total_negative": 3159,
+      "summary_total": 14271,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 268910,
+      "name": "Cuphead",
+      "snapshot_all_language_reviews": 186835,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:10+08:00",
+      "ok": true,
+      "chinese_reviews": 24752,
+      "total_positive": 23469,
+      "total_negative": 1283,
+      "summary_total": 24752,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2694490,
+      "name": "Path of Exile 2",
+      "snapshot_all_language_reviews": 169021,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:11+08:00",
+      "ok": true,
+      "chinese_reviews": 2870,
+      "total_positive": 1636,
+      "total_negative": 1234,
+      "summary_total": 2870,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 270880,
+      "name": "American Truck Simulator",
+      "snapshot_all_language_reviews": 175287,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:12+08:00",
+      "ok": true,
+      "chinese_reviews": 6904,
+      "total_positive": 6526,
+      "total_negative": 378,
+      "summary_total": 6904,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2709570,
+      "name": "Supermarket Together",
+      "snapshot_all_language_reviews": 67435,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:13+08:00",
+      "ok": true,
+      "chinese_reviews": 8476,
+      "total_positive": 7946,
+      "total_negative": 530,
+      "summary_total": 8476,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 274170,
+      "name": "Hotline Miami 2: Wrong Number",
+      "snapshot_all_language_reviews": 66634,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:14+08:00",
+      "ok": true,
+      "chinese_reviews": 3251,
+      "total_positive": 3033,
+      "total_negative": 218,
+      "summary_total": 3251,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 274190,
+      "name": "Broforce",
+      "snapshot_all_language_reviews": 58880,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:15+08:00",
+      "ok": true,
+      "chinese_reviews": 11076,
+      "total_positive": 10633,
+      "total_negative": 443,
+      "summary_total": 11076,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 275850,
+      "name": "No Man's Sky",
+      "snapshot_all_language_reviews": 352858,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:16+08:00",
+      "ok": true,
+      "chinese_reviews": 70864,
+      "total_positive": 62325,
+      "total_negative": 8539,
+      "summary_total": 70864,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2767030,
+      "name": "Marvel Rivals",
+      "snapshot_all_language_reviews": 287569,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:17+08:00",
+      "ok": true,
+      "chinese_reviews": 21131,
+      "total_positive": 12004,
+      "total_negative": 9127,
+      "summary_total": 21131,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 281990,
+      "name": "Stellaris",
+      "snapshot_all_language_reviews": 185433,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:18+08:00",
+      "ok": true,
+      "chinese_reviews": 48570,
+      "total_positive": 40832,
+      "total_negative": 7738,
+      "summary_total": 48570,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 282070,
+      "name": "This War of Mine",
+      "snapshot_all_language_reviews": 101740,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:19+08:00",
+      "ok": true,
+      "chinese_reviews": 32965,
+      "total_positive": 30912,
+      "total_negative": 2053,
+      "summary_total": 32965,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2835570,
+      "name": "Buckshot Roulette",
+      "snapshot_all_language_reviews": 95541,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:20+08:00",
+      "ok": true,
+      "chinese_reviews": 13491,
+      "total_positive": 12321,
+      "total_negative": 1170,
+      "summary_total": 13491,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 284160,
+      "name": "BeamNG.drive",
+      "snapshot_all_language_reviews": 322278,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:21+08:00",
+      "ok": true,
+      "chinese_reviews": 7305,
+      "total_positive": 7008,
+      "total_negative": 297,
+      "summary_total": 7305,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 285900,
+      "name": "Gang Beasts",
+      "snapshot_all_language_reviews": 60270,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:22+08:00",
+      "ok": true,
+      "chinese_reviews": 2159,
+      "total_positive": 1335,
+      "total_negative": 824,
+      "summary_total": 2159,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 286160,
+      "name": "Tabletop Simulator",
+      "snapshot_all_language_reviews": 70660,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:23+08:00",
+      "ok": true,
+      "chinese_reviews": 3406,
+      "total_positive": 3183,
+      "total_negative": 223,
+      "summary_total": 3406,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 286690,
+      "name": "METRO 2033 Redux",
+      "snapshot_all_language_reviews": 110967,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:24+08:00",
+      "ok": true,
+      "chinese_reviews": 11901,
+      "total_positive": 10135,
+      "total_negative": 1766,
+      "summary_total": 11901,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 287390,
+      "name": "METRO Last Light Redux",
+      "snapshot_all_language_reviews": 70096,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:25+08:00",
+      "ok": true,
+      "chinese_reviews": 7989,
+      "total_positive": 6827,
+      "total_negative": 1162,
+      "summary_total": 7989,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 287700,
+      "name": "METAL GEAR SOLID V: THE PHANTOM PAIN",
+      "snapshot_all_language_reviews": 99922,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:26+08:00",
+      "ok": true,
+      "chinese_reviews": 3003,
+      "total_positive": 2735,
+      "total_negative": 268,
+      "summary_total": 3003,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 2881650,
+      "name": "Content Warning",
+      "snapshot_all_language_reviews": 145091,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:27+08:00",
+      "ok": true,
+      "chinese_reviews": 7691,
+      "total_positive": 6845,
+      "total_negative": 846,
+      "summary_total": 7691,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 289070,
+      "name": "Sid Meier’s Civilization® VI",
+      "snapshot_all_language_reviews": 349920,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:28+08:00",
+      "ok": true,
+      "chinese_reviews": 140900,
+      "total_positive": 121250,
+      "total_negative": 19650,
+      "summary_total": 140900,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 289650,
+      "name": "Assassin's Creed® Unity",
+      "snapshot_all_language_reviews": 74294,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:29+08:00",
+      "ok": true,
+      "chinese_reviews": 23099,
+      "total_positive": 18208,
+      "total_negative": 4891,
+      "summary_total": 23099,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 291550,
+      "name": "Brawlhalla",
+      "snapshot_all_language_reviews": 386456,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:30+08:00",
+      "ok": true,
+      "chinese_reviews": 8753,
+      "total_positive": 6962,
+      "total_negative": 1791,
+      "summary_total": 8753,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 292030,
+      "name": "The Witcher 3: Wild Hunt — Remastered",
+      "snapshot_all_language_reviews": 835349,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:31+08:00",
+      "ok": true,
+      "chinese_reviews": 222294,
+      "total_positive": 210790,
+      "total_negative": 11504,
+      "summary_total": 222294,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 294100,
+      "name": "RimWorld",
+      "snapshot_all_language_reviews": 210517,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:32+08:00",
+      "ok": true,
+      "chinese_reviews": 35922,
+      "total_positive": 34958,
+      "total_negative": 964,
+      "summary_total": 35922,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 298110,
+      "name": "Far Cry® 4",
+      "snapshot_all_language_reviews": 61267,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:33+08:00",
+      "ok": true,
+      "chinese_reviews": 8374,
+      "total_positive": 6635,
+      "total_negative": 1739,
+      "summary_total": 8374,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 304050,
+      "name": "Trove",
+      "snapshot_all_language_reviews": 92370,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:34+08:00",
+      "ok": true,
+      "chinese_reviews": 4321,
+      "total_positive": 3107,
+      "total_negative": 1214,
+      "summary_total": 4321,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 304390,
+      "name": "FOR HONOR™",
+      "snapshot_all_language_reviews": 150256,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:35+08:00",
+      "ok": true,
+      "chinese_reviews": 20768,
+      "total_positive": 13065,
+      "total_negative": 7703,
+      "summary_total": 20768,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 304430,
+      "name": "INSIDE",
+      "snapshot_all_language_reviews": 68046,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:36+08:00",
+      "ok": true,
+      "chinese_reviews": 23664,
+      "total_positive": 23187,
+      "total_negative": 477,
+      "summary_total": 23664,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 304930,
+      "name": "Unturned",
+      "snapshot_all_language_reviews": 555368,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:37+08:00",
+      "ok": true,
+      "chinese_reviews": 48950,
+      "total_positive": 45611,
+      "total_negative": 3339,
+      "summary_total": 48950,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 305620,
+      "name": "The Long Dark",
+      "snapshot_all_language_reviews": 112575,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:38+08:00",
+      "ok": true,
+      "chinese_reviews": 17669,
+      "total_positive": 14697,
+      "total_negative": 2972,
+      "summary_total": 17669,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 306130,
+      "name": "The Elder Scrolls® Online",
+      "snapshot_all_language_reviews": 154113,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:39+08:00",
+      "ok": true,
+      "chinese_reviews": 9749,
+      "total_positive": 6925,
+      "total_negative": 2824,
+      "summary_total": 9749,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 307690,
+      "name": "Sleeping Dogs: Definitive Edition",
+      "snapshot_all_language_reviews": 69029,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:40+08:00",
+      "ok": true,
+      "chinese_reviews": 13700,
+      "total_positive": 12006,
+      "total_negative": 1694,
+      "summary_total": 13700,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 307780,
+      "name": "Mortal Kombat X",
+      "snapshot_all_language_reviews": 56252,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:41+08:00",
+      "ok": true,
+      "chinese_reviews": 1485,
+      "total_positive": 1262,
+      "total_negative": 223,
+      "summary_total": 1485,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 311210,
+      "name": "Call of Duty®: Black Ops III",
+      "snapshot_all_language_reviews": 215026,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:42+08:00",
+      "ok": true,
+      "chinese_reviews": 3979,
+      "total_positive": 2401,
+      "total_negative": 1578,
+      "summary_total": 3979,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 311690,
+      "name": "Enter the Gungeon",
+      "snapshot_all_language_reviews": 85562,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:43+08:00",
+      "ok": true,
+      "chinese_reviews": 10234,
+      "total_positive": 9399,
+      "total_negative": 835,
+      "summary_total": 10234,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 312660,
+      "name": "Sniper Elite 4",
+      "snapshot_all_language_reviews": 59155,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:44+08:00",
+      "ok": true,
+      "chinese_reviews": 18822,
+      "total_positive": 17011,
+      "total_negative": 1811,
+      "summary_total": 18822,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 3164500,
+      "name": "Schedule I",
+      "snapshot_all_language_reviews": 204041,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:45+08:00",
+      "ok": true,
+      "chinese_reviews": 1936,
+      "total_positive": 1826,
+      "total_negative": 110,
+      "summary_total": 1936,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 319510,
+      "name": "Five Nights at Freddy's",
+      "snapshot_all_language_reviews": 52237,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:46+08:00",
+      "ok": true,
+      "chinese_reviews": 812,
+      "total_positive": 788,
+      "total_negative": 24,
+      "summary_total": 812,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 322170,
+      "name": "Geometry Dash",
+      "snapshot_all_language_reviews": 429921,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:47+08:00",
+      "ok": true,
+      "chinese_reviews": 6031,
+      "total_positive": 5701,
+      "total_negative": 330,
+      "summary_total": 6031,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 322330,
+      "name": "Don't Starve Together",
+      "snapshot_all_language_reviews": 499061,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:48+08:00",
+      "ok": true,
+      "chinese_reviews": 172989,
+      "total_positive": 160828,
+      "total_negative": 12161,
+      "summary_total": 172989,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 323190,
+      "name": "Frostpunk",
+      "snapshot_all_language_reviews": 123546,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:49+08:00",
+      "ok": true,
+      "chinese_reviews": 40119,
+      "total_positive": 35961,
+      "total_negative": 4158,
+      "summary_total": 40119,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 3240220,
+      "name": "Grand Theft Auto V Enhanced",
+      "snapshot_all_language_reviews": 55881,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:50+08:00",
+      "ok": true,
+      "chinese_reviews": 61987,
+      "total_positive": 49488,
+      "total_negative": 12499,
+      "summary_total": 61987,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 3241660,
+      "name": "R.E.P.O.",
+      "snapshot_all_language_reviews": 185642,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:51+08:00",
+      "ok": true,
+      "chinese_reviews": 19305,
+      "total_positive": 17855,
+      "total_negative": 1450,
+      "summary_total": 19305,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 335300,
+      "name": "DARK SOULS™ II: Scholar of the First Sin",
+      "snapshot_all_language_reviews": 116710,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:52+08:00",
+      "ok": true,
+      "chinese_reviews": 20194,
+      "total_positive": 15960,
+      "total_negative": 4234,
+      "summary_total": 20194,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 346110,
+      "name": "ARK: Survival Evolved",
+      "snapshot_all_language_reviews": 730170,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:53+08:00",
+      "ok": true,
+      "chinese_reviews": 102384,
+      "total_positive": 84087,
+      "total_negative": 18297,
+      "summary_total": 102384,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 346900,
+      "name": "AdVenture Capitalist",
+      "snapshot_all_language_reviews": 59166,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:54+08:00",
+      "ok": true,
+      "chinese_reviews": 764,
+      "total_positive": 619,
+      "total_negative": 145,
+      "summary_total": 764,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 349040,
+      "name": "NARUTO SHIPPUDEN: Ultimate Ninja STORM 4",
+      "snapshot_all_language_reviews": 88502,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:55+08:00",
+      "ok": true,
+      "chinese_reviews": 23890,
+      "total_positive": 21125,
+      "total_negative": 2765,
+      "summary_total": 23890,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 35140,
+      "name": "Batman: Arkham Asylum Game of the Year Edition",
+      "snapshot_all_language_reviews": 73651,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:56+08:00",
+      "ok": true,
+      "chinese_reviews": 5085,
+      "total_positive": 4658,
+      "total_negative": 427,
+      "summary_total": 5085,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 356190,
+      "name": "Middle-earth™: Shadow of War™",
+      "snapshot_all_language_reviews": 107218,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:57+08:00",
+      "ok": true,
+      "chinese_reviews": 24486,
+      "total_positive": 21462,
+      "total_negative": 3024,
+      "summary_total": 24486,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 3590,
+      "name": "Plants vs. Zombies GOTY Edition",
+      "snapshot_all_language_reviews": 139925,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:58+08:00",
+      "ok": true,
+      "chinese_reviews": 68645,
+      "total_positive": 66514,
+      "total_negative": 2131,
+      "summary_total": 68645,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 359320,
+      "name": "Elite Dangerous",
+      "snapshot_all_language_reviews": 100024,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:57:59+08:00",
+      "ok": true,
+      "chinese_reviews": 4020,
+      "total_positive": 1701,
+      "total_negative": 2319,
+      "summary_total": 4020,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 359550,
+      "name": "Tom Clancy's Rainbow Six Siege",
+      "snapshot_all_language_reviews": 1398584,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:00+08:00",
+      "ok": true,
+      "chinese_reviews": 217487,
+      "total_positive": 164411,
+      "total_negative": 53076,
+      "summary_total": 217487,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 360430,
+      "name": "Mafia III: Definitive Edition",
+      "snapshot_all_language_reviews": 56508,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:01+08:00",
+      "ok": true,
+      "chinese_reviews": 8459,
+      "total_positive": 4000,
+      "total_negative": 4459,
+      "summary_total": 8459,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 361420,
+      "name": "ASTRONEER",
+      "snapshot_all_language_reviews": 128956,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:02+08:00",
+      "ok": true,
+      "chinese_reviews": 17957,
+      "total_positive": 16125,
+      "total_negative": 1832,
+      "summary_total": 17957,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 362890,
+      "name": "Black Mesa",
+      "snapshot_all_language_reviews": 127693,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:03+08:00",
+      "ok": true,
+      "chinese_reviews": 7231,
+      "total_positive": 6682,
+      "total_negative": 549,
+      "summary_total": 7231,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 363970,
+      "name": "Clicker Heroes",
+      "snapshot_all_language_reviews": 61304,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:04+08:00",
+      "ok": true,
+      "chinese_reviews": 6704,
+      "total_positive": 6076,
+      "total_negative": 628,
+      "summary_total": 6704,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 364360,
+      "name": "Total War: WARHAMMER",
+      "snapshot_all_language_reviews": 52422,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:05+08:00",
+      "ok": true,
+      "chinese_reviews": 7071,
+      "total_positive": 4163,
+      "total_negative": 2908,
+      "summary_total": 7071,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 365590,
+      "name": "Tom Clancy’s The Division™",
+      "snapshot_all_language_reviews": 93198,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:06+08:00",
+      "ok": true,
+      "chinese_reviews": 30179,
+      "total_positive": 18581,
+      "total_negative": 11598,
+      "summary_total": 30179,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 367520,
+      "name": "Hollow Knight",
+      "snapshot_all_language_reviews": 415946,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:07+08:00",
+      "ok": true,
+      "chinese_reviews": 128697,
+      "total_positive": 123421,
+      "total_negative": 5276,
+      "summary_total": 128697,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 374320,
+      "name": "DARK SOULS™ III",
+      "snapshot_all_language_reviews": 413775,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:08+08:00",
+      "ok": true,
+      "chinese_reviews": 111581,
+      "total_positive": 105412,
+      "total_negative": 6169,
+      "summary_total": 111581,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 376210,
+      "name": "The Isle",
+      "snapshot_all_language_reviews": 94804,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:09+08:00",
+      "ok": true,
+      "chinese_reviews": 5984,
+      "total_positive": 4193,
+      "total_negative": 1791,
+      "summary_total": 5984,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 377160,
+      "name": "Fallout 4",
+      "snapshot_all_language_reviews": 392287,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:10+08:00",
+      "ok": true,
+      "chinese_reviews": 40383,
+      "total_positive": 31622,
+      "total_negative": 8761,
+      "summary_total": 40383,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 379430,
+      "name": "Kingdom Come: Deliverance",
+      "snapshot_all_language_reviews": 162206,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:11+08:00",
+      "ok": true,
+      "chinese_reviews": 28964,
+      "total_positive": 22943,
+      "total_negative": 6021,
+      "summary_total": 28964,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 379720,
+      "name": "DOOM",
+      "snapshot_all_language_reviews": 207279,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:12+08:00",
+      "ok": true,
+      "chinese_reviews": 20045,
+      "total_positive": 18433,
+      "total_negative": 1612,
+      "summary_total": 20045,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 380600,
+      "name": "Fishing Planet",
+      "snapshot_all_language_reviews": 65699,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:13+08:00",
+      "ok": true,
+      "chinese_reviews": 5083,
+      "total_positive": 3854,
+      "total_negative": 1229,
+      "summary_total": 5083,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 381210,
+      "name": "Dead by Daylight",
+      "snapshot_all_language_reviews": 797216,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:14+08:00",
+      "ok": true,
+      "chinese_reviews": 126895,
+      "total_positive": 80652,
+      "total_negative": 46243,
+      "summary_total": 126895,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 383870,
+      "name": "Firewatch",
+      "snapshot_all_language_reviews": 90438,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:15+08:00",
+      "ok": true,
+      "chinese_reviews": 7963,
+      "total_positive": 7052,
+      "total_negative": 911,
+      "summary_total": 7963,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 386180,
+      "name": "Crossout Remastered",
+      "snapshot_all_language_reviews": 64139,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:16+08:00",
+      "ok": true,
+      "chinese_reviews": 580,
+      "total_positive": 256,
+      "total_negative": 324,
+      "summary_total": 580,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 386360,
+      "name": "SMITE®",
+      "snapshot_all_language_reviews": 119796,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:17+08:00",
+      "ok": true,
+      "chinese_reviews": 3843,
+      "total_positive": 2818,
+      "total_negative": 1025,
+      "summary_total": 3843,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 387990,
+      "name": "Scrap Mechanic",
+      "snapshot_all_language_reviews": 113283,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:18+08:00",
+      "ok": true,
+      "chinese_reviews": 5169,
+      "total_positive": 4282,
+      "total_negative": 887,
+      "summary_total": 5169,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 389730,
+      "name": "TEKKEN 7",
+      "snapshot_all_language_reviews": 92807,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:19+08:00",
+      "ok": true,
+      "chinese_reviews": 4076,
+      "total_positive": 3311,
+      "total_negative": 765,
+      "summary_total": 4076,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 391220,
+      "name": "Rise of the Tomb Raider™",
+      "snapshot_all_language_reviews": 136180,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:20+08:00",
+      "ok": true,
+      "chinese_reviews": 59698,
+      "total_positive": 56796,
+      "total_negative": 2902,
+      "summary_total": 59698,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 391540,
+      "name": "Undertale",
+      "snapshot_all_language_reviews": 272932,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:21+08:00",
+      "ok": true,
+      "chinese_reviews": 29597,
+      "total_positive": 28850,
+      "total_negative": 747,
+      "summary_total": 29597,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 39210,
+      "name": "FINAL FANTASY XIV Online",
+      "snapshot_all_language_reviews": 80036,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:22+08:00",
+      "ok": true,
+      "chinese_reviews": 870,
+      "total_positive": 612,
+      "total_negative": 258,
+      "summary_total": 870,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 393380,
+      "name": "Squad",
+      "snapshot_all_language_reviews": 210551,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:23+08:00",
+      "ok": true,
+      "chinese_reviews": 32809,
+      "total_positive": 22536,
+      "total_negative": 10273,
+      "summary_total": 32809,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 394360,
+      "name": "Hearts of Iron IV",
+      "snapshot_all_language_reviews": 342150,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:24+08:00",
+      "ok": true,
+      "chinese_reviews": 11302,
+      "total_positive": 9648,
+      "total_negative": 1654,
+      "summary_total": 11302,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 397540,
+      "name": "Borderlands 3",
+      "snapshot_all_language_reviews": 149065,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:25+08:00",
+      "ok": true,
+      "chinese_reviews": 49662,
+      "total_positive": 38701,
+      "total_negative": 10961,
+      "summary_total": 49662,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 397900,
+      "name": "Business Tour - Board Game with Online Multiplayer",
+      "snapshot_all_language_reviews": 76772,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:26+08:00",
+      "ok": true,
+      "chinese_reviews": 597,
+      "total_positive": 222,
+      "total_negative": 375,
+      "summary_total": 597,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 400,
+      "name": "Portal",
+      "snapshot_all_language_reviews": 177741,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:27+08:00",
+      "ok": true,
+      "chinese_reviews": 14491,
+      "total_positive": 14225,
+      "total_negative": 266,
+      "summary_total": 14491,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 4000,
+      "name": "Garry's Mod",
+      "snapshot_all_language_reviews": 1159707,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:28+08:00",
+      "ok": true,
+      "chinese_reviews": 43385,
+      "total_positive": 41941,
+      "total_negative": 1444,
+      "summary_total": 43385,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 412020,
+      "name": "Metro Exodus",
+      "snapshot_all_language_reviews": 121315,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:29+08:00",
+      "ok": true,
+      "chinese_reviews": 26887,
+      "total_positive": 22931,
+      "total_negative": 3956,
+      "summary_total": 26887,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 413150,
+      "name": "Stardew Valley",
+      "snapshot_all_language_reviews": 886195,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:30+08:00",
+      "ok": true,
+      "chinese_reviews": 228026,
+      "total_positive": 222901,
+      "total_negative": 5125,
+      "summary_total": 228026,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 418370,
+      "name": "Resident Evil 7 Biohazard",
+      "snapshot_all_language_reviews": 97846,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:31+08:00",
+      "ok": true,
+      "chinese_reviews": 29806,
+      "total_positive": 28480,
+      "total_negative": 1326,
+      "summary_total": 29806,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 418460,
+      "name": "Rising Storm 2: Vietnam",
+      "snapshot_all_language_reviews": 57563,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:32+08:00",
+      "ok": true,
+      "chinese_reviews": 4438,
+      "total_positive": 3502,
+      "total_negative": 936,
+      "summary_total": 4438,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 420530,
+      "name": "OneShot",
+      "snapshot_all_language_reviews": 53704,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:33+08:00",
+      "ok": true,
+      "chinese_reviews": 6660,
+      "total_positive": 6546,
+      "total_negative": 114,
+      "summary_total": 6660,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 424840,
+      "name": "Little Nightmares",
+      "snapshot_all_language_reviews": 110196,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:34+08:00",
+      "ok": true,
+      "chinese_reviews": 23207,
+      "total_positive": 21770,
+      "total_negative": 1437,
+      "summary_total": 23207,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 427520,
+      "name": "Factorio",
+      "snapshot_all_language_reviews": 215209,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:35+08:00",
+      "ok": true,
+      "chinese_reviews": 15791,
+      "total_positive": 14966,
+      "total_negative": 825,
+      "summary_total": 15791,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 431240,
+      "name": "Golf With Your Friends",
+      "snapshot_all_language_reviews": 67080,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:36+08:00",
+      "ok": true,
+      "chinese_reviews": 922,
+      "total_positive": 711,
+      "total_negative": 211,
+      "summary_total": 922,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 431960,
+      "name": "Wallpaper Engine",
+      "snapshot_all_language_reviews": 894458,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:58:37+08:00",
+      "ok": true,
+      "chinese_reviews": 470141,
+      "total_positive": 456143,
+      "total_negative": 13998,
+      "summary_total": 470141,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 433340,
+      "name": "Slime Rancher",
+      "snapshot_all_language_reviews": 138097,
+      "attempts": 2,
+      "queried_at": "2026-11-13T16:59:01+08:00",
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='api.steampowered.com', port=443): Read timed out. (read timeout=20)"
+    },
+    {
+      "appid": 435150,
+      "name": "Divinity: Original Sin 2 - Definitive Edition",
+      "snapshot_all_language_reviews": 190124,
+      "attempts": 1,
+      "queried_at": "2026-11-13T16:59:21+08:00",
+      "ok": true,
+      "chinese_reviews": 52234,
+      "total_positive": 50284,
+      "total_negative": 1950,
+      "summary_total": 52234,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 438100,
+      "name": "VRChat",
+      "snapshot_all_language_reviews": 240355,
+      "attempts": 2,
+      "queried_at": "2026-11-13T16:59:45+08:00",
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='api.steampowered.com', port=443): Read timed out. (read timeout=20)"
+    },
+    {
+      "appid": 440,
+      "name": "Team Fortress 2",
+      "snapshot_all_language_reviews": 1161472,
+      "attempts": 2,
+      "queried_at": "2026-11-13T17:06:23+08:00",
+      "ok": true,
+      "chinese_reviews": 26009,
+      "diagnostic_retry": "Same query with default filter_offtopic_activity omitted; HTTP 200, total_matching=26009"
+    },
+    {
+      "appid": 440900,
+      "name": "Conan Exiles Enhanced",
+      "snapshot_all_language_reviews": 107465,
+      "attempts": 2,
+      "queried_at": "2026-11-13T17:00:41+08:00",
+      "ok": false,
+      "error": "ProxyError: HTTPSConnectionPool(host='api.steampowered.com', port=443): Max retries exceeded with url: /IUserReviewsService/GetAppReviews/v1/?input_json=%7B%22filter%22%3A+1%2C+%22languages%22%3A+%5B%22schinese%22%2C+%22tchinese%22%5D%2C+%22purchase_type%22%3A+1%2C+%22review_type%22%3A+0%2C+%22num_per_page%22%3A+1%2C+%22cursor%22%3A+%22%2A%22%2C+%22filter_offtopic_activity%22%3A+true%2C+%22appid%22%3A+440900%7D (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))"
+    },
+    {
+      "appid": 444090,
+      "name": "Paladins®",
+      "snapshot_all_language_reviews": 346404,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:01:01+08:00",
+      "ok": true,
+      "chinese_reviews": 1553,
+      "total_positive": 1178,
+      "total_negative": 375,
+      "summary_total": 1553,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 444200,
+      "name": "World of Tanks Blitz",
+      "snapshot_all_language_reviews": 148161,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:01:02+08:00",
+      "ok": true,
+      "chinese_reviews": 8649,
+      "total_positive": 5192,
+      "total_negative": 3457,
+      "summary_total": 8649,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 447040,
+      "name": "Watch_Dogs® 2",
+      "snapshot_all_language_reviews": 82379,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:01:03+08:00",
+      "ok": true,
+      "chinese_reviews": 39472,
+      "total_positive": 31301,
+      "total_negative": 8171,
+      "summary_total": 39472,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 454650,
+      "name": "DRAGON BALL XENOVERSE 2",
+      "snapshot_all_language_reviews": 52883,
+      "attempts": 2,
+      "queried_at": "2026-11-13T17:01:26+08:00",
+      "ok": false,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+    },
+    {
+      "appid": 457140,
+      "name": "Oxygen Not Included",
+      "snapshot_all_language_reviews": 128390,
+      "attempts": 2,
+      "queried_at": "2026-11-13T17:01:54+08:00",
+      "ok": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='api.steampowered.com', port=443): Read timed out. (read timeout=20)"
+    },
+    {
+      "appid": 460930,
+      "name": "Tom Clancy's Ghost Recon® Wildlands",
+      "snapshot_all_language_reviews": 96577,
+      "attempts": 2,
+      "queried_at": "2026-11-13T17:02:38+08:00",
+      "ok": false,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+    },
+    {
+      "appid": 460950,
+      "name": "Katana ZERO",
+      "snapshot_all_language_reviews": 71069,
+      "attempts": 2,
+      "queried_at": "2026-11-13T17:02:51+08:00",
+      "ok": false,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+    },
+    {
+      "appid": 466560,
+      "name": "Northgard: Definitive Edition",
+      "snapshot_all_language_reviews": 64695,
+      "attempts": 2,
+      "queried_at": "2026-11-13T17:03:04+08:00",
+      "ok": false,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+    },
+    {
+      "appid": 470220,
+      "name": "UNO",
+      "snapshot_all_language_reviews": 51518,
+      "attempts": 2,
+      "queried_at": "2026-11-13T17:03:17+08:00",
+      "ok": false,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+    },
+    {
+      "appid": 477160,
+      "name": "Human Fall Flat",
+      "snapshot_all_language_reviews": 213640,
+      "attempts": 2,
+      "queried_at": "2026-11-13T17:03:30+08:00",
+      "ok": false,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+    },
+    {
+      "appid": 48000,
+      "name": "LIMBO",
+      "snapshot_all_language_reviews": 57284,
+      "attempts": 2,
+      "queried_at": "2026-11-13T17:03:43+08:00",
+      "ok": false,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+    },
+    {
+      "appid": 480490,
+      "name": "Prey",
+      "snapshot_all_language_reviews": 51033,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:24+08:00",
+      "ok": true,
+      "chinese_reviews": 7681,
+      "total_positive": 6753,
+      "total_negative": 928,
+      "summary_total": 7681,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 489520,
+      "name": "Minion Masters",
+      "snapshot_all_language_reviews": 64905,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:25+08:00",
+      "ok": true,
+      "chinese_reviews": 14561,
+      "total_positive": 12903,
+      "total_negative": 1658,
+      "summary_total": 14561,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 489830,
+      "name": "The Elder Scrolls V: Skyrim Special Edition",
+      "snapshot_all_language_reviews": 337058,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:26+08:00",
+      "ok": true,
+      "chinese_reviews": 29152,
+      "total_positive": 25701,
+      "total_negative": 3451,
+      "summary_total": 29152,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 493520,
+      "name": "GTFO",
+      "snapshot_all_language_reviews": 62097,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:27+08:00",
+      "ok": true,
+      "chinese_reviews": 12988,
+      "total_positive": 10489,
+      "total_negative": 2499,
+      "summary_total": 12988,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 49520,
+      "name": "Borderlands 2",
+      "snapshot_all_language_reviews": 295218,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:28+08:00",
+      "ok": true,
+      "chinese_reviews": 32517,
+      "total_positive": 24727,
+      "total_negative": 7790,
+      "summary_total": 32517,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 495420,
+      "name": "State of Decay 2: Juggernaut Edition",
+      "snapshot_all_language_reviews": 62716,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:29+08:00",
+      "ok": true,
+      "chinese_reviews": 20463,
+      "total_positive": 15414,
+      "total_negative": 5049,
+      "summary_total": 20463,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 500,
+      "name": "Left 4 Dead",
+      "snapshot_all_language_reviews": 61894,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:30+08:00",
+      "ok": true,
+      "chinese_reviews": 4857,
+      "total_positive": 4645,
+      "total_negative": 212,
+      "summary_total": 4857,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 504230,
+      "name": "Celeste",
+      "snapshot_all_language_reviews": 120602,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:31+08:00",
+      "ok": true,
+      "chinese_reviews": 29394,
+      "total_positive": 28644,
+      "total_negative": 750,
+      "summary_total": 29394,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 504370,
+      "name": "Battlerite",
+      "snapshot_all_language_reviews": 59348,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:32+08:00",
+      "ok": true,
+      "chinese_reviews": 8933,
+      "total_positive": 7545,
+      "total_negative": 1388,
+      "summary_total": 8933,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 508440,
+      "name": "Totally Accurate Battle Simulator",
+      "snapshot_all_language_reviews": 135943,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:33+08:00",
+      "ok": true,
+      "chinese_reviews": 21399,
+      "total_positive": 20827,
+      "total_negative": 572,
+      "summary_total": 21399,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 513710,
+      "name": "SCUM",
+      "snapshot_all_language_reviews": 112115,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:34+08:00",
+      "ok": true,
+      "chinese_reviews": 28301,
+      "total_positive": 19293,
+      "total_negative": 9008,
+      "summary_total": 28301,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 516750,
+      "name": "My Summer Car",
+      "snapshot_all_language_reviews": 91394,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:35+08:00",
+      "ok": true,
+      "chinese_reviews": 571,
+      "total_positive": 513,
+      "total_negative": 58,
+      "summary_total": 571,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 518790,
+      "name": "theHunter: Call of the Wild™",
+      "snapshot_all_language_reviews": 177610,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:36+08:00",
+      "ok": true,
+      "chinese_reviews": 55566,
+      "total_positive": 47117,
+      "total_negative": 8449,
+      "summary_total": 55566,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 524220,
+      "name": "NieR:Automata™",
+      "snapshot_all_language_reviews": 140169,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:37+08:00",
+      "ok": true,
+      "chinese_reviews": 46643,
+      "total_positive": 37495,
+      "total_negative": 9147,
+      "summary_total": 46642,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 526870,
+      "name": "Satisfactory",
+      "snapshot_all_language_reviews": 232064,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:38+08:00",
+      "ok": true,
+      "chinese_reviews": 15165,
+      "total_positive": 14160,
+      "total_negative": 1005,
+      "summary_total": 15165,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 529340,
+      "name": "Victoria 3",
+      "snapshot_all_language_reviews": 52618,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:39+08:00",
+      "ok": true,
+      "chinese_reviews": 14540,
+      "total_positive": 9966,
+      "total_negative": 4574,
+      "summary_total": 14540,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 534380,
+      "name": "Dying Light 2 Stay Human: Reloaded Edition",
+      "snapshot_all_language_reviews": 194830,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:40+08:00",
+      "ok": true,
+      "chinese_reviews": 45947,
+      "total_positive": 32623,
+      "total_negative": 13324,
+      "summary_total": 45947,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 546560,
+      "name": "Half-Life: Alyx",
+      "snapshot_all_language_reviews": 97229,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:41+08:00",
+      "ok": true,
+      "chinese_reviews": 8066,
+      "total_positive": 7956,
+      "total_negative": 110,
+      "summary_total": 8066,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 548430,
+      "name": "Deep Rock Galactic",
+      "snapshot_all_language_reviews": 343000,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:42+08:00",
+      "ok": true,
+      "chinese_reviews": 40438,
+      "total_positive": 37978,
+      "total_negative": 2460,
+      "summary_total": 40438,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 550,
+      "name": "Left 4 Dead 2",
+      "snapshot_all_language_reviews": 963983,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:43+08:00",
+      "ok": true,
+      "chinese_reviews": 227573,
+      "total_positive": 220907,
+      "total_negative": 6666,
+      "summary_total": 227573,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 550650,
+      "name": "Black Squad",
+      "snapshot_all_language_reviews": 81714,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:44+08:00",
+      "ok": true,
+      "chinese_reviews": 6708,
+      "total_positive": 4506,
+      "total_negative": 2202,
+      "summary_total": 6708,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 552100,
+      "name": "Brick Rigs",
+      "snapshot_all_language_reviews": 50122,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:45+08:00",
+      "ok": true,
+      "chinese_reviews": 394,
+      "total_positive": 348,
+      "total_negative": 46,
+      "summary_total": 394,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 552500,
+      "name": "Warhammer: Vermintide 2",
+      "snapshot_all_language_reviews": 133723,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:46+08:00",
+      "ok": true,
+      "chinese_reviews": 32361,
+      "total_positive": 22681,
+      "total_negative": 9680,
+      "summary_total": 32361,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 552520,
+      "name": "Far Cry® 5",
+      "snapshot_all_language_reviews": 173477,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:47+08:00",
+      "ok": true,
+      "chinese_reviews": 26746,
+      "total_positive": 17859,
+      "total_negative": 8887,
+      "summary_total": 26746,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 552990,
+      "name": "World of Warships",
+      "snapshot_all_language_reviews": 146552,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:48+08:00",
+      "ok": true,
+      "chinese_reviews": 62443,
+      "total_positive": 40984,
+      "total_negative": 21459,
+      "summary_total": 62443,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 553850,
+      "name": "HELLDIVERS™ 2",
+      "snapshot_all_language_reviews": 1017635,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:49+08:00",
+      "ok": true,
+      "chinese_reviews": 132686,
+      "total_positive": 43053,
+      "total_negative": 89633,
+      "summary_total": 132686,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 570,
+      "name": "Dota 2",
+      "snapshot_all_language_reviews": 2498969,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:50+08:00",
+      "ok": true,
+      "chinese_reviews": 211716,
+      "total_positive": 166445,
+      "total_negative": 45269,
+      "summary_total": 211714,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 570940,
+      "name": "DARK SOULS™: REMASTERED",
+      "snapshot_all_language_reviews": 129299,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:51+08:00",
+      "ok": true,
+      "chinese_reviews": 22394,
+      "total_positive": 20055,
+      "total_negative": 2339,
+      "summary_total": 22394,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 573090,
+      "name": "Stormworks: Build and Rescue",
+      "snapshot_all_language_reviews": 52942,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:52+08:00",
+      "ok": true,
+      "chinese_reviews": 302,
+      "total_positive": 259,
+      "total_negative": 43,
+      "summary_total": 302,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 578080,
+      "name": "PUBG: BATTLEGROUNDS",
+      "snapshot_all_language_reviews": 2557944,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:53+08:00",
+      "ok": true,
+      "chinese_reviews": 1433245,
+      "total_positive": 730464,
+      "total_negative": 702781,
+      "summary_total": 1433245,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 581320,
+      "name": "Insurgency: Sandstorm",
+      "snapshot_all_language_reviews": 126918,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:54+08:00",
+      "ok": true,
+      "chinese_reviews": 18462,
+      "total_positive": 14933,
+      "total_negative": 3529,
+      "summary_total": 18462,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 582010,
+      "name": "Monster Hunter: World",
+      "snapshot_all_language_reviews": 493390,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:55+08:00",
+      "ok": true,
+      "chinese_reviews": 222113,
+      "total_positive": 188993,
+      "total_negative": 33120,
+      "summary_total": 222113,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 582160,
+      "name": "Assassin's Creed® Origins",
+      "snapshot_all_language_reviews": 113496,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:56+08:00",
+      "ok": true,
+      "chinese_reviews": 46138,
+      "total_positive": 39656,
+      "total_negative": 6482,
+      "summary_total": 46138,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 582660,
+      "name": "Black Desert",
+      "snapshot_all_language_reviews": 86919,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:57+08:00",
+      "ok": true,
+      "chinese_reviews": 2221,
+      "total_positive": 1354,
+      "total_negative": 867,
+      "summary_total": 2221,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 588430,
+      "name": "Fallout Shelter",
+      "snapshot_all_language_reviews": 74448,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:58+08:00",
+      "ok": true,
+      "chinese_reviews": 5299,
+      "total_positive": 4333,
+      "total_negative": 966,
+      "summary_total": 5299,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 588650,
+      "name": "Dead Cells",
+      "snapshot_all_language_reviews": 168464,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:06:59+08:00",
+      "ok": true,
+      "chinese_reviews": 68088,
+      "total_positive": 66168,
+      "total_negative": 1920,
+      "summary_total": 68088,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 594570,
+      "name": "Total War: WARHAMMER II",
+      "snapshot_all_language_reviews": 124252,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:00+08:00",
+      "ok": true,
+      "chinese_reviews": 19499,
+      "total_positive": 17797,
+      "total_negative": 1702,
+      "summary_total": 19499,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 594650,
+      "name": "Hunt: Showdown 1896",
+      "snapshot_all_language_reviews": 248220,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:01+08:00",
+      "ok": true,
+      "chinese_reviews": 48591,
+      "total_positive": 29690,
+      "total_negative": 18901,
+      "summary_total": 48591,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 601150,
+      "name": "Devil May Cry 5",
+      "snapshot_all_language_reviews": 146133,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:02+08:00",
+      "ok": true,
+      "chinese_reviews": 67755,
+      "total_positive": 65249,
+      "total_negative": 2506,
+      "summary_total": 67755,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 602960,
+      "name": "Barotrauma",
+      "snapshot_all_language_reviews": 75334,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:03+08:00",
+      "ok": true,
+      "chinese_reviews": 11901,
+      "total_positive": 10435,
+      "total_negative": 1466,
+      "summary_total": 11901,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 6060,
+      "name": "STAR WARS™ Battlefront II (Classic, 2005)",
+      "snapshot_all_language_reviews": 53287,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:04+08:00",
+      "ok": true,
+      "chinese_reviews": 252,
+      "total_positive": 228,
+      "total_negative": 24,
+      "summary_total": 252,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 613100,
+      "name": "House Flipper",
+      "snapshot_all_language_reviews": 95144,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:05+08:00",
+      "ok": true,
+      "chinese_reviews": 10737,
+      "total_positive": 9619,
+      "total_negative": 1118,
+      "summary_total": 10737,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 617290,
+      "name": "Remnant: From the Ashes",
+      "snapshot_all_language_reviews": 52842,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:06+08:00",
+      "ok": true,
+      "chinese_reviews": 11058,
+      "total_positive": 8473,
+      "total_negative": 2585,
+      "summary_total": 11058,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 620,
+      "name": "Portal 2",
+      "snapshot_all_language_reviews": 433510,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:07+08:00",
+      "ok": true,
+      "chinese_reviews": 36107,
+      "total_positive": 35481,
+      "total_negative": 626,
+      "summary_total": 36107,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 620980,
+      "name": "Beat Saber",
+      "snapshot_all_language_reviews": 74612,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:08+08:00",
+      "ok": true,
+      "chinese_reviews": 3730,
+      "total_positive": 3315,
+      "total_negative": 415,
+      "summary_total": 3730,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 621060,
+      "name": "PC Building Simulator",
+      "snapshot_all_language_reviews": 51655,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:09+08:00",
+      "ok": true,
+      "chinese_reviews": 8030,
+      "total_positive": 7120,
+      "total_negative": 910,
+      "summary_total": 8030,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 629730,
+      "name": "Blade and Sorcery",
+      "snapshot_all_language_reviews": 57485,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:10+08:00",
+      "ok": true,
+      "chinese_reviews": 835,
+      "total_positive": 764,
+      "total_negative": 71,
+      "summary_total": 835,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 632360,
+      "name": "Risk of Rain 2",
+      "snapshot_all_language_reviews": 313577,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:11+08:00",
+      "ok": true,
+      "chinese_reviews": 40098,
+      "total_positive": 35597,
+      "total_negative": 4501,
+      "summary_total": 40098,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 632470,
+      "name": "Disco Elysium - The Final Cut",
+      "snapshot_all_language_reviews": 111712,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:12+08:00",
+      "ok": true,
+      "chinese_reviews": 25513,
+      "total_positive": 23631,
+      "total_negative": 1882,
+      "summary_total": 25513,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 633230,
+      "name": "NARUTO TO BORUTO: SHINOBI STRIKER",
+      "snapshot_all_language_reviews": 56030,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:13+08:00",
+      "ok": true,
+      "chinese_reviews": 2805,
+      "total_positive": 1332,
+      "total_negative": 1473,
+      "summary_total": 2805,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 635260,
+      "name": "CarX Drift Racing Online",
+      "snapshot_all_language_reviews": 83416,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:14+08:00",
+      "ok": true,
+      "chinese_reviews": 1087,
+      "total_positive": 999,
+      "total_negative": 88,
+      "summary_total": 1087,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 636480,
+      "name": "Ravenfield",
+      "snapshot_all_language_reviews": 73605,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:15+08:00",
+      "ok": true,
+      "chinese_reviews": 13166,
+      "total_positive": 12418,
+      "total_negative": 748,
+      "summary_total": 13166,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 637650,
+      "name": "FINAL FANTASY XV WINDOWS EDITION",
+      "snapshot_all_language_reviews": 53688,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:16+08:00",
+      "ok": true,
+      "chinese_reviews": 18742,
+      "total_positive": 15131,
+      "total_negative": 3611,
+      "summary_total": 18742,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 645630,
+      "name": "Car Mechanic Simulator 2018",
+      "snapshot_all_language_reviews": 51521,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:17+08:00",
+      "ok": true,
+      "chinese_reviews": 2646,
+      "total_positive": 2235,
+      "total_negative": 411,
+      "summary_total": 2646,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 646570,
+      "name": "Slay the Spire",
+      "snapshot_all_language_reviews": 182277,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:18+08:00",
+      "ok": true,
+      "chinese_reviews": 87652,
+      "total_positive": 85589,
+      "total_negative": 2063,
+      "summary_total": 87652,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 646910,
+      "name": "The Crew™ 2",
+      "snapshot_all_language_reviews": 93865,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:19+08:00",
+      "ok": true,
+      "chinese_reviews": 13891,
+      "total_positive": 9552,
+      "total_negative": 4339,
+      "summary_total": 13891,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 648800,
+      "name": "Raft",
+      "snapshot_all_language_reviews": 346359,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:20+08:00",
+      "ok": true,
+      "chinese_reviews": 50160,
+      "total_positive": 43403,
+      "total_negative": 6757,
+      "summary_total": 50160,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 671860,
+      "name": "BattleBit Remastered",
+      "snapshot_all_language_reviews": 143124,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:21+08:00",
+      "ok": true,
+      "chinese_reviews": 6215,
+      "total_positive": 3844,
+      "total_negative": 2371,
+      "summary_total": 6215,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 674940,
+      "name": "Stick Fight: The Game",
+      "snapshot_all_language_reviews": 122658,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:22+08:00",
+      "ok": true,
+      "chinese_reviews": 10057,
+      "total_positive": 9103,
+      "total_negative": 954,
+      "summary_total": 10057,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 678950,
+      "name": "DRAGON BALL FighterZ",
+      "snapshot_all_language_reviews": 72976,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:23+08:00",
+      "ok": true,
+      "chinese_reviews": 7630,
+      "total_positive": 6441,
+      "total_negative": 1189,
+      "summary_total": 7630,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 683320,
+      "name": "GRIS",
+      "snapshot_all_language_reviews": 83448,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:24+08:00",
+      "ok": true,
+      "chinese_reviews": 28454,
+      "total_positive": 27443,
+      "total_negative": 1011,
+      "summary_total": 28454,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 686810,
+      "name": "Hell Let Loose",
+      "snapshot_all_language_reviews": 137677,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:25+08:00",
+      "ok": true,
+      "chinese_reviews": 16263,
+      "total_positive": 12291,
+      "total_negative": 3972,
+      "summary_total": 16263,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 70,
+      "name": "Half-Life",
+      "snapshot_all_language_reviews": 148221,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:26+08:00",
+      "ok": true,
+      "chinese_reviews": 5703,
+      "total_positive": 5325,
+      "total_negative": 378,
+      "summary_total": 5703,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 703080,
+      "name": "Planet Zoo",
+      "snapshot_all_language_reviews": 87849,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:27+08:00",
+      "ok": true,
+      "chinese_reviews": 14480,
+      "total_positive": 12641,
+      "total_negative": 1839,
+      "summary_total": 14480,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 714010,
+      "name": "Aimlabs",
+      "snapshot_all_language_reviews": 84332,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:28+08:00",
+      "ok": true,
+      "chinese_reviews": 20504,
+      "total_positive": 18277,
+      "total_negative": 2227,
+      "summary_total": 20504,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 728880,
+      "name": "Overcooked! 2",
+      "snapshot_all_language_reviews": 72801,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:29+08:00",
+      "ok": true,
+      "chinese_reviews": 43172,
+      "total_positive": 37263,
+      "total_negative": 5909,
+      "summary_total": 43172,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 730,
+      "name": "Counter-Strike 2",
+      "snapshot_all_language_reviews": 8815087,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:30+08:00",
+      "ok": true,
+      "chinese_reviews": 1466010,
+      "total_positive": 1299248,
+      "total_negative": 166762,
+      "summary_total": 1466010,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 739630,
+      "name": "Phasmophobia",
+      "snapshot_all_language_reviews": 768779,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:32+08:00",
+      "ok": true,
+      "chinese_reviews": 30633,
+      "total_positive": 27800,
+      "total_negative": 2833,
+      "summary_total": 30633,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 747660,
+      "name": "Five Nights at Freddy's: Security Breach",
+      "snapshot_all_language_reviews": 64859,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:33+08:00",
+      "ok": true,
+      "chinese_reviews": 503,
+      "total_positive": 412,
+      "total_negative": 91,
+      "summary_total": 503,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 750920,
+      "name": "Shadow of the Tomb Raider: Definitive Edition",
+      "snapshot_all_language_reviews": 79443,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:34+08:00",
+      "ok": true,
+      "chinese_reviews": 24738,
+      "total_positive": 19819,
+      "total_negative": 4919,
+      "summary_total": 24738,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 752590,
+      "name": "A Plague Tale: Innocence",
+      "snapshot_all_language_reviews": 63042,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:35+08:00",
+      "ok": true,
+      "chinese_reviews": 17963,
+      "total_positive": 16361,
+      "total_negative": 1602,
+      "summary_total": 17963,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 753640,
+      "name": "Outer Wilds",
+      "snapshot_all_language_reviews": 84488,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:36+08:00",
+      "ok": true,
+      "chinese_reviews": 18459,
+      "total_positive": 17952,
+      "total_negative": 507,
+      "summary_total": 18459,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 761890,
+      "name": "Albion Online",
+      "snapshot_all_language_reviews": 83074,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:37+08:00",
+      "ok": true,
+      "chinese_reviews": 8449,
+      "total_positive": 6171,
+      "total_negative": 2278,
+      "summary_total": 8449,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 766570,
+      "name": "Russian Fishing 4",
+      "snapshot_all_language_reviews": 73485,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:38+08:00",
+      "ok": true,
+      "chinese_reviews": 46051,
+      "total_positive": 16588,
+      "total_negative": 29463,
+      "summary_total": 46051,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 774171,
+      "name": "Muse Dash",
+      "snapshot_all_language_reviews": 119429,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:39+08:00",
+      "ok": true,
+      "chinese_reviews": 58407,
+      "total_positive": 51354,
+      "total_negative": 7053,
+      "summary_total": 58407,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 774361,
+      "name": "Blasphemous",
+      "snapshot_all_language_reviews": 51484,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:40+08:00",
+      "ok": true,
+      "chinese_reviews": 9667,
+      "total_positive": 7188,
+      "total_negative": 2479,
+      "summary_total": 9667,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 779340,
+      "name": "Total War: THREE KINGDOMS",
+      "snapshot_all_language_reviews": 103745,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:41+08:00",
+      "ok": true,
+      "chinese_reviews": 54796,
+      "total_positive": 43835,
+      "total_negative": 10961,
+      "summary_total": 54796,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 782330,
+      "name": "DOOM Eternal",
+      "snapshot_all_language_reviews": 206026,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:42+08:00",
+      "ok": true,
+      "chinese_reviews": 17192,
+      "total_positive": 15106,
+      "total_negative": 2086,
+      "summary_total": 17192,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 813780,
+      "name": "Age of Empires II: Definitive Edition",
+      "snapshot_all_language_reviews": 162462,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:43+08:00",
+      "ok": true,
+      "chinese_reviews": 30401,
+      "total_positive": 27902,
+      "total_negative": 2499,
+      "summary_total": 30401,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 814380,
+      "name": "Sekiro™: Shadows Die Twice - GOTY Edition",
+      "snapshot_all_language_reviews": 322234,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:44+08:00",
+      "ok": true,
+      "chinese_reviews": 179014,
+      "total_positive": 172552,
+      "total_negative": 6462,
+      "summary_total": 179014,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 815370,
+      "name": "Green Hell",
+      "snapshot_all_language_reviews": 80604,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:45+08:00",
+      "ok": true,
+      "chinese_reviews": 21918,
+      "total_positive": 17178,
+      "total_negative": 4740,
+      "summary_total": 21918,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 838350,
+      "name": "The Scroll of Taiwu : Beyond The Dome",
+      "snapshot_all_language_reviews": 60637,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:46+08:00",
+      "ok": true,
+      "chinese_reviews": 69208,
+      "total_positive": 45051,
+      "total_negative": 24157,
+      "summary_total": 69208,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 848450,
+      "name": "Subnautica: Below Zero",
+      "snapshot_all_language_reviews": 96660,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:47+08:00",
+      "ok": true,
+      "chinese_reviews": 8942,
+      "total_positive": 7735,
+      "total_negative": 1207,
+      "summary_total": 8942,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 851850,
+      "name": "DRAGON BALL Z: KAKAROT",
+      "snapshot_all_language_reviews": 54680,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:48+08:00",
+      "ok": true,
+      "chinese_reviews": 12355,
+      "total_positive": 11164,
+      "total_negative": 1191,
+      "summary_total": 12355,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 870780,
+      "name": "CONTROL Ultimate Edition",
+      "snapshot_all_language_reviews": 50448,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:49+08:00",
+      "ok": true,
+      "chinese_reviews": 12185,
+      "total_positive": 9963,
+      "total_negative": 2222,
+      "summary_total": 12185,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 880940,
+      "name": "Pummel Party",
+      "snapshot_all_language_reviews": 53814,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:50+08:00",
+      "ok": true,
+      "chinese_reviews": 14164,
+      "total_positive": 12621,
+      "total_negative": 1543,
+      "summary_total": 14164,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 881100,
+      "name": "Noita",
+      "snapshot_all_language_reviews": 78477,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:51+08:00",
+      "ok": true,
+      "chinese_reviews": 13721,
+      "total_positive": 12875,
+      "total_negative": 846,
+      "summary_total": 13721,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 883710,
+      "name": "Resident Evil 2",
+      "snapshot_all_language_reviews": 172857,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:52+08:00",
+      "ok": true,
+      "chinese_reviews": 51841,
+      "total_positive": 49833,
+      "total_negative": 2008,
+      "summary_total": 51841,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 8870,
+      "name": "BioShock Infinite",
+      "snapshot_all_language_reviews": 140682,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:53+08:00",
+      "ok": true,
+      "chinese_reviews": 21101,
+      "total_positive": 19616,
+      "total_negative": 1485,
+      "summary_total": 21101,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 892970,
+      "name": "Valheim",
+      "snapshot_all_language_reviews": 499828,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:54+08:00",
+      "ok": true,
+      "chinese_reviews": 26391,
+      "total_positive": 22141,
+      "total_negative": 4250,
+      "summary_total": 26391,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 8930,
+      "name": "Sid Meier's Civilization® V",
+      "snapshot_all_language_reviews": 204265,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:55+08:00",
+      "ok": true,
+      "chinese_reviews": 16870,
+      "total_positive": 15807,
+      "total_negative": 1063,
+      "summary_total": 16870,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 899770,
+      "name": "Last Epoch",
+      "snapshot_all_language_reviews": 110623,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:56+08:00",
+      "ok": true,
+      "chinese_reviews": 18538,
+      "total_positive": 10491,
+      "total_negative": 8047,
+      "summary_total": 18538,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 924970,
+      "name": "Back 4 Blood",
+      "snapshot_all_language_reviews": 68441,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:57+08:00",
+      "ok": true,
+      "chinese_reviews": 17779,
+      "total_positive": 10296,
+      "total_negative": 7483,
+      "summary_total": 17779,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 945360,
+      "name": "Among Us",
+      "snapshot_all_language_reviews": 700785,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:58+08:00",
+      "ok": true,
+      "chinese_reviews": 19023,
+      "total_positive": 16876,
+      "total_negative": 2147,
+      "summary_total": 19023,
+      "sample_languages": [
+        "tchinese"
+      ]
+    },
+    {
+      "appid": 949230,
+      "name": "Cities: Skylines II",
+      "snapshot_all_language_reviews": 73524,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:07:59+08:00",
+      "ok": true,
+      "chinese_reviews": 15540,
+      "total_positive": 7636,
+      "total_negative": 7904,
+      "summary_total": 15540,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 952060,
+      "name": "Resident Evil 3",
+      "snapshot_all_language_reviews": 91235,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:08:00+08:00",
+      "ok": true,
+      "chinese_reviews": 27868,
+      "total_positive": 21986,
+      "total_negative": 5882,
+      "summary_total": 27868,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 960090,
+      "name": "Bloons TD 6",
+      "snapshot_all_language_reviews": 353960,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:08:01+08:00",
+      "ok": true,
+      "chinese_reviews": 11459,
+      "total_positive": 10589,
+      "total_negative": 870,
+      "summary_total": 11459,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 962130,
+      "name": "Grounded",
+      "snapshot_all_language_reviews": 84517,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:08:02+08:00",
+      "ok": true,
+      "chinese_reviews": 16815,
+      "total_positive": 13450,
+      "total_negative": 3365,
+      "summary_total": 16815,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 976310,
+      "name": "Mortal Kombat 11",
+      "snapshot_all_language_reviews": 106281,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:08:03+08:00",
+      "ok": true,
+      "chinese_reviews": 14898,
+      "total_positive": 12586,
+      "total_negative": 2312,
+      "summary_total": 14898,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 976730,
+      "name": "Halo: The Master Chief Collection",
+      "snapshot_all_language_reviews": 242067,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:08:04+08:00",
+      "ok": true,
+      "chinese_reviews": 30699,
+      "total_positive": 27972,
+      "total_negative": 2727,
+      "summary_total": 30699,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 977950,
+      "name": "A Dance of Fire and Ice",
+      "snapshot_all_language_reviews": 73471,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:08:05+08:00",
+      "ok": true,
+      "chinese_reviews": 27771,
+      "total_positive": 26565,
+      "total_negative": 1206,
+      "summary_total": 27771,
+      "sample_languages": [
+        "schinese"
+      ]
+    },
+    {
+      "appid": 990080,
+      "name": "Hogwarts Legacy",
+      "snapshot_all_language_reviews": 321395,
+      "attempts": 1,
+      "queried_at": "2026-11-13T17:08:06+08:00",
+      "ok": true,
+      "chinese_reviews": 41243,
+      "total_positive": 33236,
+      "total_negative": 8007,
+      "summary_total": 41243,
+      "sample_languages": [
+        "schinese"
+      ]
+    }
+  ],
+  "summary": {
+    "succeeded": 370,
+    "failed": 17,
+    "pending": 0,
+    "chinese_reviews_sum": 16690004,
+    "zero_review_games": 0
+  },
+  "updated_at": "2026-11-13T17:08:07+08:00",
+  "stopped_early": false
+}

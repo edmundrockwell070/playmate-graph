@@ -111,7 +111,7 @@ CREATE EXTERNAL TABLE dwd_tag_rules (
 COMMENT '标签关联规则，用于解释"为什么这两个标签常一起出现"'
 PARTITIONED BY (dt STRING)
 ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
-STORED AS ORC
+STORED AS TEXTFILE
 LOCATION '/playmate/dwd/tag_rules';
 
 -- DWD-4 游戏相似度边（MR4 产出）
@@ -125,7 +125,7 @@ CREATE EXTERNAL TABLE dwd_game_similarity (
 COMMENT '游戏相似度边，每游戏 Top-K（默认 K=15）'
 PARTITIONED BY (dt STRING)
 ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
-STORED AS ORC
+STORED AS TEXTFILE
 LOCATION '/playmate/dwd/game_similarity';
 
 -- DWD-5 用户-游戏交互（真实 Steam API + 合成用户，需在字段中区分来源）

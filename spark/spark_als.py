@@ -54,6 +54,7 @@ def build_spark(app_name="PlayMate-ALS"):
     return (SparkSession.builder
             .appName(app_name)
             .config("spark.sql.shuffle.partitions", "16")
+            .config("spark.hadoop.fs.defaultFS", "file:///")
             .config("spark.driver.memory", "2g")
             .getOrCreate())
 

@@ -1,0 +1,11 @@
+interactions=31373
+users=800
+items=3411
+rank=8
+iter=2
+reg=0.1
+rmse=1.482670
+mae=1.179823
+precision@10=0.003133
+recall@10=0.004046
+ndcg@10=0.004424

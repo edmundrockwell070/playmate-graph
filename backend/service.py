@@ -26,6 +26,9 @@ from collections import Counter, defaultdict
 
 from data_source import get_source
 from catalog import GameCatalog
+from ranking_artifacts import RankingArtifacts
+from graph_communities import GraphCommunities
+from search_terms import game_query, normalize_text
 
 # 融合权重（由 spark/eval_ablation.py 的网格搜索定标，见 data/out/ablation.json）
 #
@@ -39,6 +42,10 @@ from catalog import GameCatalog
 ALPHA_CONTENT = 0.65
 BETA_GRAPH = 0.35
 GAMMA_QUALITY = 0.00
+
+# 个性化融合为新功能的演示权重，尚未用真实用户反馈校准。
+PERSONAL_WEIGHTS = {"als": 0.40, "content": 0.35,
+                    "graph": 0.20, "pagerank": 0.05}
 
 # 组队权重
 W_PREF = 0.40
@@ -55,6 +62,9 @@ class RecommendService:
             self.tag_df = self.tag_df()
         self.n_games = max(1, len(self.games))
         self.catalog = GameCatalog(self.games)
+        self.ranking = RankingArtifacts()
+        self.communities = GraphCommunities(
+            self.games, self.src.similar, self.ranking.pagerank)
 
     # ------------------------------------------------------------------
     # 基础工具
@@ -187,6 +197,110 @@ class RecommendService:
                 "weights": {"content": ALPHA_CONTENT, "graph": BETA_GRAPH,
                             "quality": GAMMA_QUALITY},
                 "path": self._graph_path(seed, results[:topk]),
+            },
+        }
+
+    def recommend_for_user(self, user_id, topk=10):
+        """Fuse Spark ALS candidates with preference, graph and PageRank signals."""
+        user_id = str(user_id)
+        library = self._user_library(user_id)
+        if not library:
+            return None
+
+        als_rows = self.ranking.als.get(user_id, [])
+        if not als_rows or not self.ranking.pagerank:
+            raise RuntimeError("Spark ALS 或 GraphFrames 排序结果尚未生成")
+
+        raw_als = {appid: score for _, appid, score in als_rows
+                   if appid in self.games}
+        if not raw_als:
+            raise RuntimeError("Spark ALS 候选游戏与当前游戏目录不匹配")
+        low, high = min(raw_als.values()), max(raw_als.values())
+        span = high - low
+        als_score = {appid: (score - low) / span if span > 0 else 1.0
+                     for appid, score in raw_als.items()}
+
+        tag_counts = Counter()
+        for appid in library:
+            tag_counts.update(set(self.games[appid]["tags_list"]))
+        preference = {tag: count * self._idf(tag)
+                      for tag, count in tag_counts.items()}
+        pref_norm = math.sqrt(sum(weight * weight
+                                  for weight in preference.values()))
+
+        graph_hits = {}
+        for played_id in library:
+            for appid, common, similarity in self.src.similar.get(played_id, []):
+                if appid in library or appid not in self.games:
+                    continue
+                if similarity > graph_hits.get(appid, (0, "", 0))[0]:
+                    graph_hits[appid] = (similarity, played_id, common)
+
+        results = []
+        for appid in (raw_als.keys() | graph_hits.keys()) - library:
+            game = self.games.get(appid)
+            if not game:
+                continue
+            tags = set(game["tags_list"])
+            tag_norm = math.sqrt(sum(self._idf(tag) ** 2 for tag in tags))
+            content = (sum(preference.get(tag, 0.0) * self._idf(tag)
+                           for tag in tags) / (pref_norm * tag_norm)
+                       if pref_norm and tag_norm else 0.0)
+            content = min(1.0, max(0.0, content))
+            graph, via_id, common = graph_hits.get(appid, (0.0, "", 0))
+            graph = min(1.0, max(0.0, graph))
+            signals = {
+                "als": als_score.get(appid, 0.0),
+                "content": content,
+                "graph": graph,
+                "pagerank": self.ranking.pagerank_score(appid),
+            }
+            total = sum(PERSONAL_WEIGHTS[name] * value
+                        for name, value in signals.items())
+            shared = sorted(tags & preference.keys(),
+                            key=lambda tag: -preference[tag])[:5]
+            reasons = []
+            if appid in raw_als:
+                reasons.append("Spark ALS 候选")
+            if shared:
+                reasons.append("偏好标签 " + "、".join(shared[:3]))
+            if via_id:
+                reasons.append("与你玩过的《" + self.games[via_id]["name"] + "》相似")
+            if signals["pagerank"] > 0.5:
+                reasons.append("图谱核心度较高")
+            results.append({
+                "appid": appid,
+                "name": game["name"],
+                "score": round(total, 4),
+                "signals": {name: round(value, 4)
+                            for name, value in signals.items()},
+                "als_raw": round(raw_als[appid], 4) if appid in raw_als else None,
+                "pagerank_raw": round(self.ranking.pagerank.get(appid, 0.0), 4),
+                "graph_via": via_id or None,
+                "common_tags": common,
+                "tags": game["tags_list"][:8],
+                "shared_tags": shared,
+                "positive_rate": game.get("positive_rate"),
+                "price_usd": game.get("price_usd"),
+                "release_year": game.get("release_year"),
+                "coop": game.get("coop", 0),
+                "multiplayer": game.get("multiplayer", 0),
+                "reason": "；".join(reasons),
+            })
+
+        results.sort(key=lambda item: (-item["score"], item["appid"]))
+        profile_tags = [tag for tag, _ in tag_counts.most_common(8)]
+        return {
+            "user_id": user_id,
+            "owned_games": len(library),
+            "profile_tags": profile_tags,
+            "candidate_count": len(results),
+            "items": results[:topk],
+            "explain": {
+                "weights": PERSONAL_WEIGHTS,
+                "als_users": len(self.ranking.als),
+                "pagerank_vertices": len(self.ranking.pagerank),
+                "note": "演示权重，尚未用真实用户反馈校准",
             },
         }
 
@@ -529,12 +643,12 @@ class RecommendService:
 
     def search(self, q, limit=20):
         """按名称/标签模糊搜索"""
-        q = (q or "").strip().lower()
+        q = game_query(q)
         if not q:
             return []
         hits = []
         for g in self.games.values():
-            name = g["name"].lower()
+            name = normalize_text(g["name"])
             if q in name:
                 # 前缀匹配优先
                 hits.append((0 if name.startswith(q) else 1, -len(name), g))

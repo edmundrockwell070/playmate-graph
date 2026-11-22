@@ -74,7 +74,7 @@ cat > "$HH/conf/hive-site.xml" <<'XML'
   </property>
   <property>
     <name>hive.exec.mode.local.auto</name>
-    <value>true</value>
+    <value>false</value>
   </property>
 
   <!-- 关掉 Hive 2+ 的严格模式，方便演示 -->

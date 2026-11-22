@@ -332,7 +332,7 @@ java_mr() {
   count_of j_clean
 
   # ---------- J2 共现 + 规则 ----------
-  hadoop fs -put -f "$HERE/tag_df.tsv" $HDFS_BASE/tag_df.tsv >/dev/null 2>&1 || true
+  hadoop fs -put -f "$HERE/tag_counts.tsv" $HDFS_BASE/tag_df.tsv
   log "J2 标签共现 -> $HDFS_BASE/j_cooc"
   hadoop fs -rm -r -f $HDFS_BASE/j_cooc >/dev/null 2>&1 || true
   java_run_job playmate.Job2TagCooccur \
@@ -348,6 +348,7 @@ java_mr() {
 
   # ---------- J4 相似度 + TopK ----------
   log "J4 相似度+TopK K=${TOPK:-15} -> $HDFS_BASE/j_sim / j_topk"
+  hadoop fs -put -f "$HERE/game_tagsize.tsv" $HDFS_BASE/game_tagsize.tsv
   hadoop fs -rm -r -f $HDFS_BASE/j_sim $HDFS_BASE/j_topk >/dev/null 2>&1 || true
   java_run_job playmate.Job4Similarity \
     $HDFS_BASE/j_postings $HDFS_BASE/j_sim $HDFS_BASE/j_topk \

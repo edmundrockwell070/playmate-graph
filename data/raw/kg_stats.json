@@ -1,0 +1,28 @@
+{
+  "games": 3758,
+  "nodes": 9334,
+  "edges": 165650,
+  "node_types": {
+    "Game": 3758,
+    "Developer": 2973,
+    "Publisher": 2144,
+    "Genre": 22,
+    "Tag": 426,
+    "Category": 8,
+    "Platform": 3
+  },
+  "relation_types": {
+    "developed_by": 4329,
+    "published_by": 4270,
+    "has_genre": 11148,
+    "has_tag": 72072,
+    "has_category": 9832,
+    "on_platform": 5459,
+    "co_occurs_with": 4134,
+    "similar_to": 54406
+  },
+  "tag_cooccurrence_pairs": 42726,
+  "avg_tags_per_game": 19.18,
+  "genres_covered": 22,
+  "tags_covered": 426
+}

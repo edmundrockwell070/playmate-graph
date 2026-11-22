@@ -1,5 +1,11 @@
 # Local Python environments and caches
 .venv/
+.venv-local/
+.nlp-env/
+.nlp-deps/
+.nlp-torch/
+.nlp-cache/
+models/
 venv/
 __pycache__/
 *.py[cod]
@@ -22,8 +28,20 @@ __pycache__/
 node_modules/
 *.log
 *.zip
+*.crc
+*.vhd
+*.vhdx
 hadoop/java/build/
 hadoop/java/target/
 hadoop/java/lib/
 .DS_Store
 Thumbs.db
+
+# Local review datasets, generated reports, and Spark runtime state
+data/reviews/
+docs/review-probe/*_sample.jsonl
+data/out/review_analysis/
+data/out/review_nlp/
+data/out/spark_trending/
+data/checkpoints/
+data/raw/.steam-expand-state.json
