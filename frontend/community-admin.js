@@ -100,10 +100,10 @@
     const box = $('reports-list');
     if (!reports.length) { box.innerHTML = '<div class="empty">当前筛选下没有举报。</div>'; return; }
     const reasons = {spam:'垃圾广告', abuse:'违规内容', harassment:'骚扰或仇恨', misinformation:'虚假信息', other:'其他'};
-    reports.forEach(report => {
+    box.innerHTML = reports.map(report => {
       const state = report.status === 'pending' ? '<span class="badge pending">待处理</span>' : report.status === 'dismissed' ? '<span class="badge">已驳回</span>' : '<span class="badge active">已处理</span>';
       const actions = report.status === 'pending' ? `
-        <button class="btn" type="button" data-report-action="dismiss" data-report-id="${report.id}">驳回举报</button>
+        <button class="btn" type="button" data-report-action="dismiss" data-report-id="${report.id}">举报无效</button>
         <button class="btn warn" type="button" data-report-action="hide" data-report-id="${report.id}">隐藏帖子并结案</button>
         <button class="btn danger" type="button" data-report-action="remove" data-report-id="${report.id}">移除帖子并结案</button>
         ${report.post_status !== 'published' ? `<button class="btn good" type="button" data-report-action="restore" data-report-id="${report.id}">恢复帖子并结案</button>` : ''}` : '';
