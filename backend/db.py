@@ -117,6 +117,35 @@ def _create_schema(conn: sqlite3.Connection) -> None:
         CREATE INDEX IF NOT EXISTS idx_community_comments_post
             ON community_comments(post_id, created_at);
 
+        CREATE TABLE IF NOT EXISTS friendships (
+            user_low INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            user_high INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            requested_by INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            status TEXT NOT NULL DEFAULT 'pending'
+                CHECK (status IN ('pending', 'accepted', 'declined')),
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            PRIMARY KEY(user_low, user_high),
+            CHECK (user_low < user_high)
+        );
+        CREATE INDEX IF NOT EXISTS idx_friendships_inbox
+            ON friendships(user_high, status, updated_at DESC);
+        CREATE INDEX IF NOT EXISTS idx_friendships_outbox
+            ON friendships(user_low, status, updated_at DESC);
+
+        CREATE TABLE IF NOT EXISTS direct_messages (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            sender_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            recipient_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            body TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            read_at TEXT
+        );
+        CREATE INDEX IF NOT EXISTS idx_direct_messages_pair_id
+            ON direct_messages(sender_id, recipient_id, id);
+        CREATE INDEX IF NOT EXISTS idx_direct_messages_recipient_read
+            ON direct_messages(recipient_id, read_at, id DESC);
+
         CREATE TABLE IF NOT EXISTS ai_sessions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,

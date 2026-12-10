@@ -30,8 +30,9 @@
         <button type="button" class="btn ghost" data-like="${post.id}" aria-pressed="${post.liked_by_me}">${post.liked_by_me ? '♥' : '♡'} ${post.like_count}</button>
         <button type="button" class="btn ghost" data-comments="${post.id}">评论 ${post.comment_count}</button>
         ${owner ? `<button type="button" class="btn ghost danger" data-delete="${post.id}">删除</button>` : ''}
-        ${owner ? '' : `<button type="button" class="btn ghost" data-report="${post.id}">举报</button>`}
+        ${owner ? '' : `<button type="button" class="btn ghost" data-friend-post="${post.author_id}">加好友</button><button type="button" class="btn ghost" data-report="${post.id}">举报</button>`}
       </div>
+      ${owner ? '' : `<div class="muted" data-friend-status="${post.author_id}" role="status" style="margin-top:6px"></div>`}
       <div class="community-comments" data-comments-panel="${post.id}" hidden></div>
       <form class="community-comments community-report-form" data-report-form="${post.id}" hidden>
         <div class="row"><select name="reason" aria-label="举报原因"><option value="spam">垃圾广告</option><option value="abuse">违规内容</option><option value="harassment">骚扰或仇恨</option><option value="misinformation">虚假信息</option><option value="other">其他</option></select></div>
@@ -122,6 +123,7 @@
     const comments = event.target.closest('[data-comments]');
     const report = event.target.closest('[data-report]');
     const remove = event.target.closest('[data-delete]');
+    const addFriend = event.target.closest('[data-friend-post]');
     const game = event.target.closest('[data-community-game]');
     try {
       if (like) {
@@ -136,6 +138,22 @@
         if (!confirm('确定删除这条帖子吗？')) return;
         await request(`/api/community/posts/${remove.dataset.delete}`, {method: 'DELETE'});
         await loadFeed(true);
+      } else if (addFriend) {
+        addFriend.disabled = true;
+        try {
+          const {data} = await request('/api/social/friend-requests', {
+            method: 'POST', body: JSON.stringify({user_id: Number(addFriend.dataset.friendPost)}),
+          });
+          const status = addFriend.closest('.community-post')?.querySelector('[data-friend-status]');
+          if (status) status.textContent = data.message;
+          addFriend.textContent = data.relationship === 'friend' ? '已是好友' : data.relationship === 'incoming' ? '查看好友申请' : '申请已发送';
+          addFriend.disabled = data.relationship !== 'incoming';
+          if (data.relationship === 'incoming') window.PMG_AUTH.openView('social');
+        } catch (error) {
+          const status = addFriend.closest('.community-post')?.querySelector('[data-friend-status]');
+          if (status) status.textContent = error.message.includes('401') ? '请先登录，再添加好友。' : error.message;
+          addFriend.disabled = false;
+        }
       } else if (game && typeof window.loadRec === 'function') {
         window.loadRec(game.dataset.communityGame);
         window.PMG_AUTH.openView('rec');
