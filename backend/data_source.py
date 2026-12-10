@@ -256,6 +256,8 @@ class HBaseSource:
         if appid in self.local.games:
             return self.local.games[appid]
         tags = _split(a.get("attr:tags", ""))
+        positive = _to_int(a.get("attr:positive"))
+        negative = _to_int(a.get("attr:negative"))
         return {
             "appid": appid,
             "name": a.get("info:name", ""),
@@ -270,9 +272,8 @@ class HBaseSource:
             "price_usd": _to_float(a.get("attr:price")),
             "is_free": 0, "metacritic": 0,
             "owners_low": -1, "owners_high": -1,
-            "positive": _to_int(a.get("attr:positive")),
-            "negative": _to_int(a.get("attr:negative")),
-            "review_total": 0, "positive_rate": None,
+            "positive": positive, "negative": negative,
+            "review_total": max(0, positive) + max(0, negative), "positive_rate": None,
             "ccu": 0, "avg_forever": 0, "dlc_count": 0,
             "coop": 0, "multiplayer": 0,
         }

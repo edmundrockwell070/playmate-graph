@@ -104,18 +104,19 @@ def aspect_analysis(rows,predictor,threshold=.8):
                 input_reviews=len(rows),candidate_clauses=len(entries),excluded=dict(excluded),axes=axes),entries
 
 
-def topic_analysis(rows,label):
+def topic_analysis(rows,label,*,topic_count_offset=0,assignments=None,segmenter=None):
     import jieba
     import numpy as np
     from sklearn.feature_extraction.text import CountVectorizer
     from sklearn.decomposition import LatentDirichletAllocation
     cache=ROOT/'.nlp-cache'; cache.mkdir(exist_ok=True)
     jieba.dt.tmp_dir=str(cache)
+    segment=jieba.lcut if segmenter is None else segmenter
     selected=[row for row in rows if row['voted_up'] is label and len(row['text'])>=10]
     base=dict(label='recommended' if label else 'not_recommended',eligible_reviews=len(selected),topics=[])
     if len(selected)<20: return dict(base,state='insufficient',message='该标签下合格评论少于20条，暂不建模。')
     def tokenize(text):
-        return [t for t in jieba.lcut(text.lower()) if 2<=len(t)<=18 and t not in STOP and re.fullmatch(r'[\u4e00-\u9fffA-Za-z]+',t)]
+        return [t for t in segment(text.lower()) if 2<=len(t)<=18 and t not in STOP and re.fullmatch(r'[\u4e00-\u9fffA-Za-z]+',t)]
     vectorizer=CountVectorizer(tokenizer=tokenize,token_pattern=None,min_df=2,max_df=.8,max_features=2500,binary=True)
     try: matrix=vectorizer.fit_transform([r['text'][:2000] for r in selected])
     except ValueError: return dict(base,state='insufficient',message='有效词汇不足，暂不建模。')
@@ -123,7 +124,8 @@ def topic_analysis(rows,label):
     documents=[r for r,keep in zip(selected,valid) if keep]
     matrix=matrix[valid]
     if len(documents)<20 or matrix.shape[1]<10: return dict(base,state='insufficient',message='有效文本或词汇不足，暂不建模。')
-    k=min(5,max(2,len(documents)//80),matrix.shape[1])
+    base_k=min(5,max(2,len(documents)//80))
+    k=min(max(2,base_k+topic_count_offset),matrix.shape[1],len(documents))
     model=LatentDirichletAllocation(n_components=k,max_iter=8,learning_method='batch',random_state=42,n_jobs=1)
     distribution=model.fit_transform(matrix)
     assignment=distribution.argmax(axis=1)
@@ -138,17 +140,24 @@ def topic_analysis(rows,label):
         for i in sorted(members,key=lambda i:-strength[i])[:3]:
             examples.append(dict(recommendationid=documents[i]['recommendationid'],text=documents[i]['text'][:240],topic_weight=round(float(strength[i]),4)))
         assigned+=len(members)
-        topics.append(dict(topic_id=index,title=' / '.join(keywords[:3]),keywords=keywords,count=len(members),share=len(members)/len(selected),examples=examples))
+        title=' / '.join(keywords[:3])
+        if assignments is not None:
+            assignments.update((documents[i]['recommendationid'],title) for i in members)
+        topics.append(dict(topic_id=index,title=title,keywords=keywords,count=len(members),share=len(members)/len(selected),examples=examples))
     return dict(base,state='complete',method='LDA',seed=42,requested_topics=k,modeled_reviews=len(documents),
                 assigned_reviews=assigned,unassigned_reviews=len(selected)-assigned,
                 topics=sorted(topics,key=lambda t:-t['count']))
 
 
-def load_rows(path,limit):
+def prepare_rows(lines, limit, expected_appid=None):
     by_id={}
-    for line in path.read_text(encoding='utf-8').split('\n'):
+    input_rows=0
+    for line in lines:
         if not line.strip(): continue
+        input_rows+=1
         row=json.loads(line)
+        if expected_appid is not None and str(row.get('appid')) != expected_appid:
+            raise ValueError(f'Unexpected AppID on row {input_rows} of game {expected_appid}')
         if row.get('language') not in ('schinese','tchinese'): continue
         text=clean_text(row.get('review',''))
         if not text: continue
@@ -159,7 +168,14 @@ def load_rows(path,limit):
         normalized=re.sub(r'\W+','',row['text']).casefold()
         if not normalized or normalized in seen: continue
         seen.add(normalized); rows.append(row)
-    return rows[:limit],dict(raw_unique_ids=len(by_id),unique_nonempty_texts=len(rows),analyzed_reviews=min(limit,len(rows)))
+    audit=dict(raw_unique_ids=len(by_id),unique_nonempty_texts=len(rows),analyzed_reviews=min(limit,len(rows)))
+    return rows[:limit],audit,input_rows
+
+
+def load_rows(path,limit):
+    with path.open(encoding='utf-8') as lines:
+        rows,audit,_=prepare_rows(lines,limit)
+    return rows,audit
 
 
 def main():

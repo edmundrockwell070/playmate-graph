@@ -3,6 +3,7 @@
 import csv
 from collections import Counter, defaultdict
 from pathlib import Path
+from search_terms import chinese_name, search_keys
 
 
 OUT_DIR = Path(__file__).resolve().parent.parent / "data" / "out" / "graph_analysis"
@@ -76,7 +77,9 @@ class GraphCommunities:
                 "top_tags": [tag for tag, _ in sorted(
                     tags.items(), key=lambda item: (-item[1], item[0]))[:4]],
                 "top_games": [self._game_info(appid) for appid in ids[:5]],
-                "search_games": [{"appid": appid, "name": games[appid]["name"]}
+                "search_games": [{"appid": appid, "name": games[appid]["name"],
+                                  "name_zh": chinese_name(appid),
+                                  "keys": search_keys(appid, games[appid]["name"])}
                                  for appid in ids],
             })
         self._summaries.sort(key=lambda row: (-row["size"], -row["internal_edges"], row["id"]))

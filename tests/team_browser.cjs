@@ -5,12 +5,14 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const python = path.join(root, '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
-const server = spawn(python, ['-B','-m','uvicorn','app:app','--app-dir','backend','--host','127.0.0.1','--port','8011'],
+const port = process.env.PLAYMATE_BROWSER_TEST_PORT || '18011';
+const capture = process.env.PLAYMATE_CAPTURE_PREVIEWS === '1';
+const server = spawn(python, ['-B','-m','uvicorn','app:app','--app-dir','backend','--host','127.0.0.1','--port',port],
   {cwd:root, windowsHide:true, env:{...process.env, DATA_MODE:'local'}});
 let logs = '';
 server.stderr.on('data', chunk=>logs+=chunk);
 server.stdout.on('data', chunk=>logs+=chunk);
-const base = 'http://127.0.0.1:8011';
+const base = 'http://127.0.0.1:' + port;
 let browser;
 (async()=>{
   let ready = false;
@@ -40,7 +42,7 @@ let browser;
   assert(names.length>0);
   assert(!(await page.locator('#catalog-out .list').textContent()).includes('价格未知'));
   await page.evaluate(()=>window.scrollTo(0,0));
-  await page.screenshot({path:path.join(root,'docs/catalog-preview.png'),fullPage:true,animations:'disabled'});
+  if(capture) await page.screenshot({path:path.join(root,'docs/catalog-preview.png'),fullPage:true,animations:'disabled'});
   await page.setViewportSize({width:390,height:844});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
   await page.setViewportSize({width:1360,height:1000});
@@ -83,20 +85,30 @@ let browser;
   await page.locator('[data-example="0"]').click();
   await page.waitForSelector('#team-out .item');
   assert.equal(await page.locator('#team-picked button').count(),2);
-  await page.locator('#team-strategy').selectOption('least_misery');
+  assert.equal(await page.locator('#team-out .score i').first().textContent(),'最低个人偏好');
+  await page.locator('#team-strategy').selectOption('average');
   assert.equal(await page.locator('#team-out .item').count(),0);
   await page.locator('#team-submit').click();
   await page.waitForSelector('#team-out .item');
-  assert.equal(await page.locator('#team-out .score i').first().textContent(),'最低个人偏好');
+  assert.equal(await page.locator('#team-out .score i').first().textContent(),'团队平均偏好');
+  assert(await page.locator('#team-out [aria-label="队伍的共同偏好"] .chip').count()>0);
+  await page.locator('#team-ownership').selectOption('none');
+  await page.locator('#team-submit').click();
+  await page.waitForSelector('#team-out .item');
+  assert((await page.locator('#team-out .item').first().textContent()).includes('0/2 人已拥有'));
+  assert((await page.locator('#team-out .team-members').first().textContent()).includes('未拥有'));
   await page.evaluate(()=>window.scrollTo(0,0));
-  await page.screenshot({path:path.join(root,'docs/team-preview.png'),fullPage:true,animations:'disabled'});
+  if(capture) await page.screenshot({path:path.join(root,'docs/team-preview.png'),fullPage:true,animations:'disabled'});
   await page.setViewportSize({width:390,height:844});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth));
   // Empty responses and recoverable request failures must be visible.
-  await page.route('**/api/recommend/team?**',route=>route.fulfill({json:{ok:true,data:{common_games:0,candidate_count:0,items:[],user_ids:['a','b'],strategy:'least_misery'}}}));
+  await page.route('**/api/recommend/team?**',route=>route.fulfill({json:{ok:true,data:{
+    common_games:0,candidate_count:0,items:[],user_ids:['a','b'],strategy:'average',
+    profile_count:2,team_tags:[],ownership:'none',
+  }}}));
   await page.locator('#team-submit').click();
   await page.waitForSelector('#team-out .empty');
-  assert((await page.locator('#team-out').textContent()).includes('没有共同'));
+  assert((await page.locator('#team-out').textContent()).includes('换一个筛选条件'));
   await page.unroute('**/api/recommend/team?**');
   await page.route('**/api/recommend/team?**',route=>route.fulfill({status:503,json:{detail:'测试暂时不可用'}}));
   await page.locator('#team-submit').click();
@@ -109,7 +121,7 @@ let browser;
   assert(await page.locator('#team-submit').isDisabled());
   assert.equal(await page.locator('#team-out .item').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('PASS: player search, selection cap, presets, strategies, empty/error recovery, mobile layout, regression-free JS');
+  console.log('PASS: team preferences, ownership filtering, empty/error recovery, mobile layout, regression-free JS');
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{
   if(browser) await browser.close();
   server.kill();

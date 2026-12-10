@@ -42,6 +42,13 @@ data/reviews/
 docs/review-probe/*_sample.jsonl
 data/out/review_analysis/
 data/out/review_nlp/
+data/out/review_spark/
 data/out/spark_trending/
+data/out/steam_trending/
 data/checkpoints/
 data/raw/.steam-expand-state.json
+data/app.db
+data/app.db-shm
+data/app.db-wal
+data/rag_index.db*
+data/.jwt_secret

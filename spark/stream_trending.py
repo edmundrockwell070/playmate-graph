@@ -1,161 +1,194 @@
-"""Spark 3.5 Structured Streaming demo for synthetic game activity.
-
-The file source is replayable; Spark owns the event-time window state and
-checkpoint. Only the bounded Top 50 snapshot is published to the website.
-"""
+"""Rank completed Steam polls and build player-count histories with Spark."""
 
 import argparse
-from datetime import datetime, timezone
 import json
-import os
 from pathlib import Path
 import sys
 import time
+
+from pyspark.sql import SparkSession, Window, functions as F, types as T
 
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / "backend"))
 
 from data_source import LocalSource
-from pyspark import StorageLevel
-from pyspark.sql import SparkSession, functions as F, types as T
+from spark_trending import DATA_KIND, DEFAULT_ROOT, ENGINE, HISTORY_ROUNDS, SOURCE, publish_json, utc_at
 
-DEFAULT_ROOT = PROJECT / "data" / "out" / "spark_trending"
 SCHEMA = T.StructType([
-    T.StructField("event_epoch", T.LongType(), False),
-    T.StructField("appid", T.StringType(), False),
-    T.StructField("simulated_views", T.LongType(), False),
-    T.StructField("simulated_wishlists", T.LongType(), False),
-    T.StructField("simulated_plays", T.LongType(), False),
+    T.StructField("source", T.StringType(), False),
+    T.StructField("batch_epoch", T.LongType(), False),
+    T.StructField("scope", T.StringType(), False),
+    T.StructField("interval_seconds", T.IntegerType(), False),
+    T.StructField("scheduled_games", T.IntegerType(), False),
+    T.StructField("samples", T.ArrayType(T.StructType([
+        T.StructField("appid", T.StringType(), False),
+        T.StructField("players", T.LongType(), False),
+        T.StructField("observed_at", T.LongType(), False),
+    ])), False),
 ])
 
 
-def read_previous(path):
-    try:
-        with path.open("r", encoding="utf-8") as stream:
-            result = json.load(stream)
-        return result if result.get("engine") == "spark_structured_streaming" else {}
-    except (FileNotFoundError, json.JSONDecodeError, OSError):
-        return {}
+def recent_files(directory, latest):
+    files = []
+    for path in directory.glob("players-*.jsonl"):
+        stamp = path.stem.removeprefix("players-")
+        if stamp.isascii() and stamp.isdigit() and int(stamp) <= latest:
+            files.append((int(stamp), str(path)))
+    return [path for _, path in sorted(files)[-HISTORY_ROUNDS:]]
 
 
-def publish_snapshot(path, snapshot):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
-    try:
-        with temporary.open("w", encoding="utf-8") as stream:
-            json.dump(snapshot, stream, ensure_ascii=False, separators=(",", ":"))
-        os.replace(temporary, path)
-    finally:
-        temporary.unlink(missing_ok=True)
+def poll_stats(row):
+    return {"checked_at": utc_at(row.batch_epoch / 1000),
+            "scheduled_games": row.scheduled_games, "covered_games": row.covered,
+            "failed_games": row.scheduled_games - row.covered}
 
 
-def make_publisher(output, game_info):
-    """Return a foreachBatch callback; all counts passed here came from Spark."""
-    def publish(batch_df, batch_id):
-        batch_df.persist(StorageLevel.MEMORY_AND_DISK)
+def previous_complete_epoch(directory, before, scope):
+    """Recover an old complete round when starting without a saved board."""
+    for path in sorted(directory.glob("players-*.jsonl"), reverse=True):
         try:
-            newest_end_epoch = batch_df.select(
-                F.max(F.unix_seconds(F.col("window.end")))).first()[0]
-            if newest_end_epoch is None:
-                return
-            # A tick at T contributes to windows ending T+5 through T+60.
-            # The window ending T+5 represents the latest 60-second history.
-            target_end_epoch = newest_end_epoch - 55
-            window_df = batch_df.where(
-                F.col("window.end") == F.timestamp_seconds(F.lit(target_end_epoch)))
-            totals = window_df.agg(
-                F.count("appid").alias("games"),
-                F.sum("simulated_views").alias("views"),
-                F.sum("simulated_wishlists").alias("wishlists"),
-                F.sum("simulated_plays").alias("plays"),
-            ).first()
-            if not totals["games"]:
-                return
-            rows = (window_df
-                    .withColumn("heat", F.col("simulated_views")
-                                + 3 * F.col("simulated_wishlists")
-                                + 5 * F.col("simulated_plays"))
-                    .orderBy(F.desc("heat"), F.asc("appid"))
-                    .limit(50).collect())
-            as_of = datetime.fromtimestamp(target_end_epoch, timezone.utc).isoformat()
-            previous = read_previous(output)
-            if previous.get("as_of", "") >= as_of:
-                return  # Replayed or older micro-batch: keep the published result.
-            previous_items = {item["appid"]: item for item in previous.get("items", [])}
-            items = []
-            for rank, row in enumerate(rows, 1):
-                info = game_info.get(row["appid"], {})
-                old = previous_items.get(row["appid"], {})
-                old_rank = old.get("rank")
-                heat = int(row["heat"])
-                items.append({
-                    "rank": rank,
-                    "previous_rank": old_rank,
-                    "rank_change": old_rank - rank if old_rank else 0,
-                    "appid": row["appid"],
-                    "name": info.get("name", row["appid"]),
-                    "baseline_ccu": int(info.get("ccu") or 0),
-                    "heat": heat,
-                    "simulated_views": int(row["simulated_views"]),
-                    "simulated_wishlists": int(row["simulated_wishlists"]),
-                    "simulated_plays": int(row["simulated_plays"]),
-                    "trend": (old.get("trend", []) + [heat])[-12:],
-                })
-            snapshot = {
-                "simulation": True,
-                "engine": "spark_structured_streaming",
-                "as_of": as_of,
-                "published_at": datetime.now(timezone.utc).isoformat(),
-                "spark_batch_id": batch_id,
-                "tick_seconds": 10,
-                "event_tick_seconds": 5,
-                "window_seconds": 60,
-                "watermark_seconds": 15,
-                "covered_games": int(totals["games"]),
-                "simulated_events": int(totals["views"] or 0)
-                                    + int(totals["wishlists"] or 0)
-                                    + int(totals["plays"] or 0),
-                "score_weights": {"view": 1, "wishlist": 3, "play": 5},
-                "items": items,
-            }
-            publish_snapshot(output, snapshot)
-            lag = round(time.time() - target_end_epoch, 1)
-            print(f"[spark-trending] batch={batch_id} window_end={as_of} "
-                  f"games={totals['games']} lag={lag}s", flush=True)
-        finally:
-            batch_df.unpersist()
+            epoch = int(path.stem.removeprefix("players-"))
+            if epoch >= before:
+                continue
+            poll = json.loads(path.read_text(encoding="utf-8"))
+            if (poll["source"] == SOURCE and poll["scope"] == scope
+                    and len(poll["samples"]) == poll["scheduled_games"] > 0):
+                return epoch
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return None
 
+
+def make_publisher(spark, directory, output, mirror, names):
+    searched_scopes = set()
+    def read_history(end):
+        history = spark.read.schema(SCHEMA).json(recent_files(directory, end))
+        meta = (history.where(F.col("source") == SOURCE)
+                .select("batch_epoch", "scope", "interval_seconds", "scheduled_games",
+                        F.size("samples").alias("covered"))
+                .orderBy(F.desc("batch_epoch")).collect())
+        return history, meta
+
+    def publish(batch_df, batch_id):
+        latest = batch_df.where(F.col("source") == SOURCE).agg(F.max("batch_epoch")).first()[0]
+        if latest is None:
+            return
+        previous_snapshot = {}
+        try:
+            previous_snapshot = json.loads(output.read_text(encoding="utf-8"))
+            if (isinstance(previous_snapshot, dict) and previous_snapshot.get("source") == SOURCE
+                    and previous_snapshot["latest_poll_id"] > latest):
+                return
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+        history, meta = read_history(latest)
+        if not meta or meta[0].batch_epoch != latest:
+            raise RuntimeError("Completed Steam poll is missing from its replay directory.")
+        attempt = meta[0]
+        successful = [row for row in meta if row.scope == attempt.scope and row.covered > 0]
+        complete = [row for row in successful if row.covered == row.scheduled_games]
+        prior = previous_snapshot if isinstance(previous_snapshot, dict) else {}
+        keep_complete = (
+            prior.get("scope") == attempt.scope and prior.get("source") == SOURCE
+            and (prior.get("coverage") or {}).get("failed_games") == 0
+            and prior.get("display_poll_id") is not None
+            and (not complete or prior["display_poll_id"] == complete[0].batch_epoch)
+        )
+        if not complete and not keep_complete and attempt.scope not in searched_scopes:
+            searched_scopes.add(attempt.scope)
+            earlier_epoch = previous_complete_epoch(directory, meta[-1].batch_epoch, attempt.scope)
+            if earlier_epoch is not None:
+                _, earlier = read_history(earlier_epoch)
+                complete = [earlier[0]]
+        # Keep one coherent board per monitoring scope through an upstream outage.
+        current = None if keep_complete else (complete or successful or [None])[0]
+        items = []
+        if current is not None:
+            if current.batch_epoch != latest:
+                history, earlier = read_history(current.batch_epoch)
+                complete = [row for row in earlier if row.scope == current.scope
+                            and row.covered == row.scheduled_games and row.covered > 0]
+            # Comparing incomplete rounds would turn missing games into artificial rank gains.
+            previous = complete[1] if len(complete) > 1 and current == complete[0] else None
+            epochs = [current.batch_epoch]
+            if previous is not None:
+                epochs.append(previous.batch_epoch)
+            points = (history.where((F.col("source") == SOURCE) & (F.col("scope") == attempt.scope)
+                                    & (F.col("batch_epoch") <= current.batch_epoch))
+                      .select("batch_epoch", F.explode("samples").alias("sample"))
+                      .select("batch_epoch", "sample.*"))
+            ranks = (points.where(F.col("batch_epoch").isin(epochs))
+                     .withColumn("rank", F.row_number().over(
+                         Window.partitionBy("batch_epoch")
+                         .orderBy(F.desc("players"), F.col("appid").cast("long"))))
+                     .where((F.col("batch_epoch") != current.batch_epoch) | (F.col("rank") <= 50))
+                     .collect())
+            old_ranks = {row.appid: row.rank for row in ranks if row.batch_epoch != current.batch_epoch}
+            leaders = sorted((row for row in ranks if row.batch_epoch == current.batch_epoch),
+                             key=lambda row: row.rank)
+            histories = {
+                row.appid: [{"at": utc_at(point.observed_at), "players": point.players}
+                            for point in row.trend]
+                for row in (
+                    points.where(F.col("appid").isin([row.appid for row in leaders]))
+                    .groupBy("appid").agg(F.sort_array(F.collect_list(
+                        F.struct("batch_epoch", "observed_at", "players"))).alias("trend")).collect())
+            }
+            for row in leaders:
+                old_rank = old_ranks.get(row.appid)
+                items.append({"rank": row.rank, "previous_rank": old_rank,
+                              "rank_change": old_rank - row.rank if old_rank is not None else None,
+                              "appid": row.appid, "name": names.get(row.appid, f"Steam AppID {row.appid}"),
+                              "catalog_game": row.appid in names,
+                              "players": row.players, "observed_at": utc_at(row.observed_at),
+                              "trend": histories[row.appid]})
+
+        if keep_complete:
+            displayed, as_of, coverage, items = (
+                prior["display_poll_id"], prior["as_of"], prior["coverage"], prior["items"])
+        elif current is not None:
+            displayed, as_of, coverage = (
+                current.batch_epoch, utc_at(current.batch_epoch / 1000), poll_stats(current))
+        else:
+            displayed = as_of = coverage = None
+        snapshot = {
+            "schema_version": 1, "source": SOURCE, "data_kind": DATA_KIND, "engine": ENGINE,
+            "as_of": as_of, "scope": attempt.scope, "display_poll_id": displayed,
+            "latest_attempt": poll_stats(attempt),
+            "coverage": coverage,
+            "latest_poll_id": latest, "interval_seconds": attempt.interval_seconds,
+            "spark_batch_id": batch_id, "items": items,
+        }
+        if mirror is not None and mirror != output:
+            publish_json(mirror, snapshot)
+        publish_json(output, snapshot)
+        print(f"[spark-steam] poll={latest} covered={attempt.covered}/{attempt.scheduled_games} "
+              f"latency={time.time() - latest / 1000:.1f}s", flush=True)
     return publish
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Compute the simulated heat board with Spark")
+    parser = argparse.ArgumentParser(description="Compute the Steam online board with Structured Streaming")
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
+    parser.add_argument("--publish-to", type=Path)
     args = parser.parse_args()
     root = args.root.resolve()
-    (root / "events").mkdir(parents=True, exist_ok=True)
-    game_info = LocalSource().games
-    spark = (SparkSession.builder.appName("PlayMate Simulated Trend Stream")
-             .master("local[2]")
+    directory = root / "polls"
+    directory.mkdir(parents=True, exist_ok=True)
+    names = {appid: game.get("name") or appid for appid, game in LocalSource().games.items()}
+    spark = (SparkSession.builder.appName("PlayMate Steam Player Counts")
              .config("spark.sql.shuffle.partitions", "2")
              .config("spark.sql.session.timeZone", "UTC")
+             .config("spark.hadoop.fs.defaultFS", "file:///")
              .getOrCreate())
     spark.sparkContext.setLogLevel("WARN")
-    stream = (spark.readStream.schema(SCHEMA)
-              .option("maxFilesPerTrigger", 4)
-              .json(str(root / "events"))
-              .withColumn("event_time", F.timestamp_seconds("event_epoch"))
-              .withWatermark("event_time", "15 seconds"))
-    windows = (stream.groupBy(F.window("event_time", "60 seconds", "5 seconds"), "appid")
-               .agg(F.sum("simulated_views").alias("simulated_views"),
-                    F.sum("simulated_wishlists").alias("simulated_wishlists"),
-                    F.sum("simulated_plays").alias("simulated_plays")))
-    print(f"[spark-trending] source={root / 'events'} checkpoint={root / 'checkpoint'}", flush=True)
-    query = (windows.writeStream.outputMode("update")
-             .foreachBatch(make_publisher(root / "latest.json", game_info))
+    source = (spark.readStream.schema(SCHEMA).option("maxFilesPerTrigger", 10)
+              .json(str(directory)))
+    mirror = args.publish_to.resolve() if args.publish_to is not None else None
+    query = (source.writeStream.outputMode("append")
+             .foreachBatch(make_publisher(spark, directory, root / "latest.json", mirror, names))
              .option("checkpointLocation", str(root / "checkpoint"))
-             .trigger(processingTime="10 seconds")
-             .start())
+             .trigger(processingTime="10 seconds").start())
     try:
         query.awaitTermination()
     finally:

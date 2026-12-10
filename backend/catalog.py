@@ -3,7 +3,7 @@ from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 import math
 
-from search_terms import game_query, normalize_text
+from search_terms import chinese_name, match_rank, normalize_text, search_keys
 
 
 def price_of(game):
@@ -76,9 +76,10 @@ class GameCatalog:
                 (price_mode == 'free' and self.prices[gid] == 0) or
                 (price_mode == 'paid' and self.prices[gid] is not None and self.prices[gid] > 0) or
                 (price_mode == 'unknown' and self.prices[gid] is None))}
-        q = game_query(q)
-        if q:
-            ids = {gid for gid in ids if q in normalize_text(self.games[gid]['name'])}
+        words = normalize_text(q).split()
+        if words:
+            ids = {gid for gid in ids
+                   if match_rank(words, search_keys(gid, self.games[gid]['name'])) is not None}
         rows = [self.games[gid] for gid in ids]
         if sort.startswith('price_'):
             rows.sort(key=lambda g: (self.prices[g['appid']] is None,
@@ -92,7 +93,8 @@ class GameCatalog:
         items = []
         for game in rows[(page-1)*page_size:page*page_size]:
             item = {k: game.get(k) for k in ('appid', 'name', 'positive_rate', 'review_total', 'coop', 'multiplayer')}
-            item.update(price_usd=self.prices[game['appid']], genres=game['genres_list'], tags=game['tags_list'][:6])
+            item.update(name_zh=chinese_name(game['appid']), price_usd=self.prices[game['appid']],
+                        genres=game['genres_list'], tags=game['tags_list'][:6])
             items.append(item)
         return {'items': items, 'total': len(rows), 'page': page,
                 'pages': math.ceil(len(rows)/page_size), 'page_size': page_size,

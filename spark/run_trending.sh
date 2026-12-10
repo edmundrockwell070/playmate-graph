@@ -1,82 +1,84 @@
 #!/usr/bin/env bash
-# Optional Spark demo. The regular website does not depend on this process.
 set -euo pipefail
 
+project="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$project"
 source /home/lab/pmgvenv/bin/activate
 export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 export PYSPARK_PYTHON=/home/lab/pmgvenv/bin/python
 export SPARK_LOCAL_IP=127.0.0.1
-cd /home/lab/playmate
 
-batches="${1:-120}"
-spark_pid=""
-producer_pid=""
-root=/home/lab/playmate/data/out/spark_trending
+root="${TRENDING_STEAM_ROOT:-$project/data/out/steam_trending}"
 mkdir -p "$root"
 exec 9>"$root/run.lock"
 if ! flock -n 9; then
-  echo "Spark trending demo is already running. Keep the existing window open." >&2
+  echo "A Steam player-count job is already running for this output directory." >&2
   exit 1
 fi
+
+spark_pid=""
+producer_pid=""
 cleanup() {
-  if [[ -n "$producer_pid" ]]; then
-    kill -TERM "$producer_pid" 2>/dev/null || true
-    wait "$producer_pid" 2>/dev/null || true
-  fi
-  if [[ -n "$spark_pid" ]]; then
-    kill -TERM "$spark_pid" 2>/dev/null || true
-    wait "$spark_pid" 2>/dev/null || true
-  fi
+  for pid in "$producer_pid" "$spark_pid"; do
+    if [[ -n "$pid" ]]; then
+      kill -TERM "$pid" 2>/dev/null || true
+    fi
+  done
+  wait || true
 }
-trap cleanup EXIT INT TERM
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
-echo "Starting optional Spark Structured Streaming demo (synthetic events only)..."
+spark_args=(--root "$root")
+if [[ -n "${TRENDING_STEAM_PUBLISH_TO:-}" ]]; then
+  spark_args+=(--publish-to "$TRENDING_STEAM_PUBLISH_TO")
+fi
+if [[ "${1:-}" =~ ^[0-9]+$ ]]; then
+  # Compatibility with the old positional batch count.
+  set -- --batches "$@"
+fi
 spark-submit --master 'local[2]' --driver-memory 1g \
-  spark/stream_trending.py 9>&- &
+  spark/stream_trending.py "${spark_args[@]}" 9>&- &
 spark_pid=$!
-
-python spark/trend_event_producer.py --batches "$batches" 9>&- &
+python -B spark/trend_event_producer.py --root "$root" "$@" 9>&- &
 producer_pid=$!
-wait -n "$spark_pid" "$producer_pid"
+
+if ! wait -n "$spark_pid" "$producer_pid"; then
+  echo "The Steam collector or Spark job stopped with an error." >&2
+  exit 1
+fi
 if kill -0 "$producer_pid" 2>/dev/null; then
-  echo "Spark job stopped before the event producer completed. Check the output above." >&2
+  echo "Spark exited before the Steam collector finished." >&2
   exit 1
 fi
 producer_pid=""
-expected_epoch=$(python - "$root/events" <<'PY'
+expected_epoch=$(python - "$root/polls" <<'PY'
 from pathlib import Path
 import sys
-latest = max(Path(sys.argv[1]).glob("tick-*.jsonl"))
-print(int(latest.stem.split("-")[1]) * 5 + 5)
+paths = Path(sys.argv[1]).glob("players-*.jsonl")
+print(max(int(path.stem.removeprefix("players-")) for path in paths))
 PY
 )
-echo "Producer finished; waiting for Spark to publish the last window..."
-published=false
-for i in $(seq 1 45); do
+for _ in $(seq 1 45); do
   if ! kill -0 "$spark_pid" 2>/dev/null; then
-    echo "Spark job exited before the final batch was published." >&2
-    exit 1
+    break
   fi
   if python - "$root/latest.json" "$expected_epoch" <<'PY'
-from datetime import datetime
 import json
 from pathlib import Path
 import sys
 try:
-    result = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    actual = int(datetime.fromisoformat(result["as_of"]).timestamp())
-    sys.exit(0 if actual >= int(sys.argv[2]) else 1)
-except (FileNotFoundError, ValueError, KeyError, json.JSONDecodeError):
+    snapshot = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    sys.exit(0 if snapshot["latest_poll_id"] >= int(sys.argv[2]) else 1)
+except (OSError, ValueError, KeyError):
     sys.exit(1)
 PY
   then
-    published=true
-    break
+    echo "Spark published the final Steam poll."
+    exit 0
   fi
   sleep 2
 done
-if [[ "$published" != true ]]; then
-  echo "Spark did not publish the final window within 90 seconds." >&2
-  exit 1
-fi
-echo "Demo finished. The regular simulated leaderboard remains available."
+echo "Spark did not publish the final Steam poll." >&2
+exit 1

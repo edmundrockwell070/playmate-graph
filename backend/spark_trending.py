@@ -1,38 +1,77 @@
-"""Read the optional Spark-produced simulated leaderboard snapshot."""
+"""Read and publish the Steam player leaderboard produced by Spark."""
 
 from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import time
 
-DEFAULT_SNAPSHOT = (Path(__file__).resolve().parents[1] / "data" / "out"
-                    / "spark_trending" / "latest.json")
-MAX_AGE_SECONDS = 90
+DEFAULT_ROOT = Path(__file__).resolve().parents[1] / "data/out/steam_trending"
+SOURCE = "steam_web_api"
+DATA_KIND = "steam_current_players"
+ENGINE = "spark_structured_streaming"
+HISTORY_ROUNDS = 12
 
 
 class SparkTrendUnavailable(Exception):
     pass
 
 
-def read_spark_trending(limit=20, now=None, path=None):
-    path = Path(path or os.environ.get("TRENDING_SPARK_SNAPSHOT") or DEFAULT_SNAPSHOT)
+def utc_at(seconds):
+    return datetime.fromtimestamp(seconds, timezone.utc).isoformat(timespec="seconds")
+
+
+def publish_json(path, payload):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
     try:
-        with path.open("r", encoding="utf-8") as stream:
-            snapshot = json.load(stream)
-        if snapshot.get("simulation") is not True or snapshot.get("engine") != "spark_structured_streaming":
-            raise ValueError("snapshot source marker is invalid")
-        as_of = datetime.fromisoformat(snapshot["as_of"])
-        if as_of.tzinfo is None:
-            raise ValueError("snapshot timestamp has no timezone")
-        age = ((now or datetime.now(timezone.utc)) - as_of).total_seconds()
-        if age > MAX_AGE_SECONDS or age < -15:
-            raise SparkTrendUnavailable("Spark 流式结果已过期，请重新启动独立的 Spark 演示脚本")
-        if not isinstance(snapshot.get("items"), list):
-            raise ValueError("snapshot has no items")
-        snapshot["items"] = snapshot["items"][:limit]
-        snapshot["age_seconds"] = round(max(0, age), 1)
-        return snapshot
-    except (FileNotFoundError, OSError):
-        raise SparkTrendUnavailable("Spark 流式作业尚未产出榜单，请启动 D 盘的「启动 Spark 热度榜.cmd」") from None
-    except (json.JSONDecodeError, KeyError, TypeError, ValueError):
-        raise SparkTrendUnavailable("Spark 榜单文件无效，请检查独立的 Spark 演示窗口") from None
+        with temporary.open("w", encoding="utf-8", newline="\n") as stream:
+            json.dump(payload, stream, ensure_ascii=False, separators=(",", ":"))
+            stream.write("\n")
+        for attempt in range(5):
+            try:
+                os.replace(temporary, path)
+                break
+            except PermissionError:
+                if attempt == 4:
+                    raise
+                time.sleep(0.1 * (attempt + 1))
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def read_spark_trending(limit=20, now=None, path=None):
+    path = Path(path or os.environ.get("TRENDING_SPARK_SNAPSHOT") or DEFAULT_ROOT / "latest.json")
+    try:
+        snapshot = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        raise SparkTrendUnavailable("Steam 在线榜尚未收到采集结果，请启动 Steam 榜单采集任务。") from None
+    except (OSError, ValueError):
+        raise SparkTrendUnavailable("暂时无法读取 Steam 在线榜，请检查 Spark 作业。") from None
+
+    try:
+        if (snapshot["source"] != SOURCE or snapshot["data_kind"] != DATA_KIND
+                or snapshot["engine"] != ENGINE or snapshot["schema_version"] != 1
+                or not isinstance(snapshot["items"], list)):
+            raise ValueError("unexpected snapshot")
+        interval = int(snapshot["interval_seconds"])
+        if interval < 60:
+            raise ValueError("invalid polling interval")
+        as_of = snapshot["as_of"]
+        if as_of is None:
+            if snapshot["items"]:
+                raise ValueError("undated results")
+            age = None
+        else:
+            stamp = datetime.fromisoformat(as_of)
+            age = ((now or datetime.now(timezone.utc)) - stamp).total_seconds()
+            if age < -15:
+                raise ValueError("future snapshot")
+        latest = snapshot["latest_attempt"]
+        stale = (age is None or age > 2 * interval
+                 or latest["covered_games"] == 0)
+    except (KeyError, TypeError, ValueError):
+        raise SparkTrendUnavailable("Steam 在线榜文件无效，请检查 Spark 作业版本。") from None
+
+    return {**snapshot, "items": snapshot["items"][:limit], "stale": stale,
+            "age_seconds": None if age is None else round(max(0, age), 1)}

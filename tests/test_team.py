@@ -28,31 +28,68 @@ class TeamRankingTests(unittest.TestCase):
             libs[uid] = {'specialist', 'balanced', 'solo'}
             for n in range(20):
                 gid = f'extra-{i}-{n}'
-                game(gid, ['a' if i < 2 else 'b'])
+                game(gid, ['a' if i < 2 else 'b'], multiplayer=0)
                 libs[uid].add(gid)
+        game('one-owner', ['a', 'd'])
+        libs[self.ids[0]].add('one-owner')
+        game('two-owners', ['b'])
+        for uid in self.ids[:2]:
+            libs[uid].add('two-owners')
+        game('new-to-team', ['a', 'b'])
+        game('unrelated', ['unrelated-tag'])
         game('unshared', ['a'])
         libs['synthetic-empty'] = {'unshared'}
+        libs['synthetic-no-profile'] = set()
+        libs['synthetic-no-profile-2'] = set()
         self.svc.src = SimpleNamespace(users=lambda: list(libs), user_games=libs)
         self.svc.tag_df = {}
         self.svc.n_games = len(self.svc.games)
 
-    def test_intersection_and_multiplayer_filter(self):
-        r = self.svc.recommend_for_team(self.ids)
+    def test_catalog_search_includes_every_ownership_count(self):
+        r = self.svc.recommend_for_team(self.ids, 'least_misery')
         self.assertEqual(r['common_games'], 3)
-        self.assertEqual({x['appid'] for x in r['items']}, {'specialist', 'balanced'})
+        by_game = {x['appid']: x for x in r['items']}
+        self.assertEqual(
+            {gid: by_game[gid]['owner_count'] for gid in ('new-to-team','one-owner','two-owners','balanced')},
+            {'new-to-team':0,'one-owner':1,'two-owners':2,'balanced':3})
+        self.assertEqual([m['user_id'] for m in by_game['two-owners']['members'] if m['owned']], self.ids[:2])
+        self.assertEqual(r['items'][0]['appid'], 'new-to-team')
+        self.assertEqual(set(by_game['new-to-team']['team_tags']), {'a', 'b'})
+        self.assertNotIn('unrelated', by_game)
+        self.assertNotIn('solo', by_game)
+        self.assertFalse(any(gid.startswith('extra-') for gid in by_game))
+
+    def test_ownership_filter_is_optional_and_exact(self):
+        for scope, expected in [('partial', {1,2}), ('all_owned', {3}), ('none', {0})]:
+            with self.subTest(scope=scope):
+                r = self.svc.recommend_for_team(self.ids, ownership=scope)
+                self.assertEqual({x['owner_count'] for x in r['items']}, expected)
 
     def test_strategies_change_ranking(self):
-        average = self.svc.recommend_for_team(self.ids, 'average')
-        fair = self.svc.recommend_for_team(self.ids, 'least_misery')
+        average = self.svc.recommend_for_team(self.ids, 'average', ownership='all_owned')
+        fair = self.svc.recommend_for_team(self.ids, 'least_misery', ownership='all_owned')
         self.assertEqual(average['items'][0]['appid'], 'specialist')
         self.assertEqual(fair['items'][0]['appid'], 'balanced')
         for item in fair['items']:
             self.assertEqual(item['score'], min(x['score'] for x in item['members']))
 
-    def test_no_overlap(self):
+    def test_no_common_owned_games_can_still_produce_recommendations(self):
         r = self.svc.recommend_for_team([self.ids[0], 'synthetic-empty'])
-        self.assertEqual(r['items'], [])
-        self.assertEqual(r['candidate_count'], 0)
+        self.assertEqual(r['common_games'], 0)
+        items = {x['appid']: x for x in r['items']}
+        self.assertEqual(items['unshared']['owner_count'], 1)
+        self.assertEqual(items['new-to-team']['owner_count'], 0)
+
+    def test_unknown_preferences_do_not_count_as_dislike(self):
+        r = self.svc.recommend_for_team([self.ids[0], 'synthetic-no-profile'], 'least_misery')
+        self.assertEqual(r['profile_count'], 1)
+        self.assertEqual(r['team_tags'], [])
+        for item in r['items']:
+            members = {member['user_id']: member for member in item['members']}
+            self.assertIsNone(members['synthetic-no-profile']['score'])
+            self.assertEqual(item['min_score'], members[self.ids[0]]['score'])
+        empty = self.svc.recommend_for_team(['synthetic-no-profile', 'synthetic-no-profile-2'])
+        self.assertEqual(empty['items'], [])
 
     def test_invalid_selection(self):
         for ids in [[], self.ids[:1], [self.ids[0]] * 2, self.ids * 2]:
@@ -71,8 +108,8 @@ class TeamRankingTests(unittest.TestCase):
         libs = self.svc.src.user_games
         self.svc.src.user_games = lambda uid: libs[uid]
         result = self.svc.recommend_for_team(self.ids)
-        item = next(x for x in result['items'] if x['appid'] == 'balanced')
-        self.assertEqual(item['score'], 0)
+        self.assertNotIn('balanced', [x['appid'] for x in result['items']])
+        self.assertTrue(result['items'])
 
 
 class TeamApiTests(unittest.TestCase):
@@ -94,9 +131,19 @@ class TeamApiTests(unittest.TestCase):
                 svc = get_service()
                 for item in d['items']:
                     self.assertTrue(item['coop'] or item['multiplayer'])
-                    self.assertTrue(all(item['appid'] in svc._user_library(uid)
-                                        for uid in example['user_ids']))
                     self.assertEqual(len(item['members']), len(example['user_ids']))
+                    for member in item['members']:
+                        self.assertEqual(member['owned'], item['appid'] in svc._user_library(member['user_id']))
+                    self.assertEqual(item['owner_count'], sum(member['owned'] for member in item['members']))
+
+    def test_search_catalog_for_titles_nobody_owns(self):
+        ids = ','.join(self.players['examples'][1]['user_ids'])
+        r = self.client.get('/api/recommend/team', params={'user_ids': ids, 'ownership': 'none'})
+        self.assertEqual(r.status_code, 200)
+        data = r.json()['data']
+        self.assertTrue(data['team_tags'])
+        self.assertTrue(data['items'])
+        self.assertTrue(all(item['owner_count'] == 0 for item in data['items']))
 
     def test_api_validation(self):
         ids = ','.join(self.players['examples'][0]['user_ids'])
@@ -104,6 +151,7 @@ class TeamApiTests(unittest.TestCase):
                  ({'user_ids': 'synthetic-u00000,synthetic-u00000'}, 400),
                  ({'user_ids': 'synthetic-u00000,synthetic-missing'}, 404),
                  ({'user_ids': ids, 'strategy': 'wrong'}, 422),
+                 ({'user_ids': ids, 'ownership': 'wrong'}, 422),
                  ({'user_ids': ids, 'topk': 51}, 422),
                  ({'user_ids': ids + ','}, 404)]
         for params, code in cases:

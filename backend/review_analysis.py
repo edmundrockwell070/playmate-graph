@@ -1,5 +1,6 @@
 """Read offline, aggregated review analysis without exposing author identities."""
 import json
+from functools import lru_cache
 from pathlib import Path
 from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import BaseModel, Field
@@ -27,6 +28,58 @@ class CollectRequest(BaseModel):
     appid: str = Field(min_length=1, max_length=10, pattern=r'^[0-9]+$')
 
 
+@router.get('/api/review-analysis/batch/{appid}')
+def batch_review_analysis(appid: str):
+    if not appid.isascii() or not appid.isdigit() or len(appid) > 10:
+        raise HTTPException(400, '无效的游戏编号')
+    path = SNAPSHOT.parent.parent / 'review_spark' / 'summary.json'
+    try:
+        snapshot = json.loads(path.read_text(encoding='utf-8'))
+        if snapshot['schema_version'] != 1:
+            raise ValueError('Unsupported batch snapshot')
+        game = snapshot['games'].get(appid)
+        data = {field: snapshot[field] for field in ('run', 'generated_at', 'totals', 'aspects')}
+    except FileNotFoundError:
+        raise HTTPException(404, 'Spark 批量分析结果尚未生成') from None
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        raise HTTPException(503, 'Spark 批量分析结果暂不可用') from None
+    if game is None:
+        raise HTTPException(404, '该游戏未纳入此批样本')
+    return {'ok': True, 'data': dict(data, game=game)}
+
+
+@lru_cache(maxsize=1)
+def _read_published_topics(path, _revision):
+    snapshot = json.loads(path.read_text(encoding='utf-8'))
+    run = snapshot['run']
+    check = snapshot['comparison']['published_snapshot']
+    games = len(snapshot['games'])
+    if (snapshot['schema_version'] != 1 or run['execution'] != 'spark_workers'
+            or not games or run['games'] != games
+            or check['matched_games'] != games or check['total_games'] != games
+            or check['matched_groups'] != 2 * games or check['total_groups'] != 2 * games
+            or check['mismatched_groups'] or check['mismatched_review_counts']):
+        raise ValueError('Unverified Spark topic snapshot')
+    return snapshot
+
+
+def _spark_topics(appid, analyzed_reviews):
+    path = SNAPSHOT.parent.parent / 'review_spark' / 'topics.json'
+    try:
+        stat = path.stat()
+        snapshot = _read_published_topics(path, (stat.st_mtime_ns, stat.st_size))
+        game = snapshot['games'].get(appid)
+        if game is not None and game['analyzed_reviews'] == analyzed_reviews:
+            return game['topics'], {
+                'engine': 'spark',
+                'games': snapshot['run']['games'],
+                'generated_at': snapshot['generated_at'],
+            }
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+    return None
+
+
 @router.get('/api/review-analysis/nlp/{appid}')
 def advanced_review_analysis(appid: str):
     if not appid.isascii() or not appid.isdigit() or len(appid)>10:
@@ -38,6 +91,9 @@ def advanced_review_analysis(appid: str):
         raise HTTPException(404, '该游戏暂未运行 ABSA 和主题建模，基础分析仍可使用') from None
     except (OSError,ValueError):
         raise HTTPException(503, '增强分析结果暂时不可用') from None
+    topics = _spark_topics(appid, data.get('audit', {}).get('analyzed_reviews'))
+    if topics is not None:
+        data['topics'], data['topics_source'] = topics
     return {'ok':True,'data':data}
 
 

@@ -3,7 +3,23 @@
 <style>
 :root{color-scheme:dark;font-family:system-ui,"Microsoft YaHei",sans-serif;background:#0b1220;color:#e8edf7}body{max-width:1160px;margin:auto;padding:30px 22px}a{color:#79acff}h1{font-size:28px;margin-bottom:8px}h2{font-size:18px}p{line-height:1.8}.muted{color:#a4b4cf;font-size:14px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card,section{background:#142036;border:1px solid #293a57;border-radius:14px;padding:20px;margin:18px 0}.card{margin:0}.card b{display:block;font-size:26px;color:#46d9ba;margin-bottom:8px}select{background:#0b1220;color:#e8edf7;padding:10px;border:1px solid #49658e;border-radius:8px;font:inherit;max-width:100%}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #293a57;white-space:nowrap}th{color:#a4b4cf;font-weight:500}.bar{height:9px;background:#293a57;border-radius:8px;overflow:hidden;min-width:90px}.bar span{display:block;background:#46d9ba;height:100%}.error{color:#ff9ca5}button{background:#285fc2;color:white;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}@media(max-width:650px){.cards{grid-template-columns:repeat(2,1fr)}body{padding:20px 14px}h1{font-size:24px}}
 .reason-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.reason-item{padding:14px 0;border-bottom:1px solid #293a57;overflow-wrap:anywhere}.reason-item strong{display:block;margin-bottom:8px}.reason-item summary{cursor:pointer;color:#79acff;margin-top:10px}blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #46d9ba;background:#0b1220;white-space:pre-wrap;overflow-wrap:anywhere}.bad-reasons blockquote{border-color:#ff9ca5}@media(max-width:650px){.reason-grid{grid-template-columns:1fr}}
-</style><script defer src="/static/review-nlp.js"></script></head><body>
+#review-overview-text{line-height:1.9;overflow-wrap:anywhere}#review-overview details summary{color:#79acff;cursor:pointer}#review-overview blockquote{margin-bottom:4px}
+.sentiment-comparison{display:grid;gap:10px;margin:16px 0}
+.sentiment-axis{min-width:0;background:#101a2d;border:1px solid #293a57;border-radius:10px;padding:12px 14px}
+.sentiment-axis summary{display:block;position:relative;cursor:pointer;padding-inline-end:22px;list-style:none}
+.sentiment-axis summary::-webkit-details-marker{display:none}
+.sentiment-axis summary::after{content:'＋';position:absolute;inset-inline-end:0;top:0;color:#a4b4cf}
+.sentiment-axis[open] summary::after{content:'−'}
+.sentiment-axis-heading,.sentiment-axis-values{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+.sentiment-axis-sample{font-size:13px;color:#a4b4cf}
+.sentiment-axis-values{font-size:14px}
+.sentiment-positive{color:#68e2c9}.sentiment-negative{color:#ffadba}
+.sentiment-track{display:flex;height:10px;margin:8px 0;border-radius:8px;overflow:hidden;background:#293a57}
+.sentiment-track-positive{background:#46d9ba}.sentiment-track-negative{background:#f38a9b}
+.sentiment-axis-other{display:block;margin-top:6px;font-size:13px}
+.sentiment-evidence{margin-top:12px;padding-top:10px;border-top:1px solid #293a57}
+.sentiment-evidence p{margin:6px 0}
+</style><script defer src="/static/review-overview.js?v=selected-game-1"></script><script defer src="/static/review-nlp.js?v=selected-game-1"></script><script defer src="/static/review-spark.js?v=selected-game-1"></script><script defer src="/static/review-on-demand.js?v=selected-game-1"></script></head><body>
 <a href="/">← 返回玩伴图谱</a><h1>中文评价分析</h1><p class="muted">从真实评论样本观察玩家推荐倾向、各方面口碑和讨论话题。</p>
 <section aria-labelledby="search-title"><h2 id="search-title">搜索游戏，获取评价分析</h2>
 <form id="review-search"><label for="review-query">游戏名或 Steam AppID</label><div class="search-controls"><input id="review-query" maxlength="100" placeholder="例如：星露谷物语 / Stardew Valley" required><button type="submit" id="search-submit">搜索游戏</button><button type="button" id="search-steam">在 Steam 中搜索</button></div></form>
@@ -16,34 +32,81 @@
 <section><h2>采样范围与口径</h2><p id="scope"></p><p class="muted" id="method"></p><p class="muted" id="quality-policy"></p><p class="muted" id="stamp"></p></section>
 <section><label for="game">选择游戏　</label><select id="game"></select><p id="sample-info" class="muted"></p>
 <div class="cards" id="game-metrics"></div></section>
+<section id="review-overview" aria-labelledby="review-overview-title" hidden>
+<h2 id="review-overview-title">口碑总结</h2>
+<p id="review-overview-text"></p>
+<details id="review-overview-evidence" class="muted">
+  <summary>查看总结依据</summary>
+  <p>总结仅反映当前评论样本。一个方面至少有 5 条明确正负评价，且同一方向达到 60%，才写入方面倾向。具体反馈综合推荐和不推荐评论，至少需要 3 条评论提及。</p>
+  <div id="review-overview-examples"></div>
+</details>
+</section>
+<section id="spark-review" aria-labelledby="spark-review-title" hidden>
+<h2 id="spark-review-title">Steam 中文评论批量分析</h2>
+<p id="spark-review-scope"></p><p id="spark-review-game"></p>
+<div class="scroll"><table><thead><tr><th>明确评价方面</th><th>推荐评论</th><th>不推荐评论</th><th>无推荐标签</th></tr></thead><tbody id="spark-review-aspects"></tbody></table></div>
+<p class="muted">同一条评论在同一方面只计一次。每列占比以该推荐分组的去重评论总数为分母。推荐标签来自整条 Steam 评论，方面情感见下方的模型分析。</p>
+<details><summary>查看批处理记录</summary><p id="spark-review-run"></p></details>
+</section>
 <section id="reason-section"><h2>为什么给好评或差评？</h2><p class="muted" id="reason-method"></p><p class="muted">以下是评论中明确表达的优点或问题，作为评价原因的候选依据。每条评论在同一原因下只计一次；占比以该推荐标签下的非空、文本去重后的中文评论为分母，不是全体玩家比例。短句有明确方面时也会参与。</p><p id="reason-coverage"></p><div class="reason-grid"><div><h3>好评中提到的优点</h3><div id="good-reasons"></div></div><div class="bad-reasons"><h3>差评中提到的问题</h3><div id="bad-reasons"></div></div></div><details><summary>查看混合态度：好评里的不满、差评里的优点</summary><p class="muted">推荐标签与具体方面的态度可能不同，以下内容不归入同标签的主原因榜。</p><div id="mixed-reasons"></div></details></section>
 <section><h2>玩家在讨论什么</h2><p class="muted">规则词典识别涉及的方面，不判断该方面的正负情感。下表“推荐/不推荐”是整条评论的 Steam 标签；一条评论可涉及多个方面。占比以合格且文本不重复的评论数为分母。</p><div class="scroll"><table><thead><tr><th>话题</th><th>涉及评论数</th><th>占合格文本</th><th>推荐标签</th><th>不推荐标签</th></tr></thead><tbody id="topics"></tbody></table></div></section>
 <section><h2>文本质量</h2><p class="muted">短评仍计入推荐比例；空文本、过短或低信息文本不参与话题统计。质量标记可重叠。</p><div id="quality"></div></section>
 </div><script>
 'use strict';
-const $=id=>document.getElementById(id);let report;
+const $=id=>document.getElementById(id);
+let report, reviewRequest=0;
 const pct=x=>x===null?'—':(100*x).toFixed(1)+'%';
 function element(tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el}
 function metrics(id,items){const parent=$(id);parent.replaceChildren();for(const [label,value] of items){const c=element('div');c.className='card';c.append(element('b',value),element('span',label));parent.append(c)}}
 function row(parent,values){const tr=element('tr');for(const value of values)tr.append(element('td',value));parent.append(tr);return tr}
 function reasonList(id,items,mixed=false){const parent=$(id);parent.replaceChildren();if(!items.length){parent.append(element('p','暂未识别到明确原因，不能据此认定没有优点或问题。'));return}for(const item of items){const box=element('div');box.className='reason-item';box.append(element('strong',item.reason),element('span',`${item.count} 条评论 · 占该标签去重非空评论的 ${pct(item.share)}`));if(mixed)box.append(element('p',`${item.label==='recommended'?'好评':'差评'}中的${item.polarity==='positive'?'赞扬':'批评'}`));const details=element('details');details.append(element('summary',`查看原文证据（${item.examples.length} 条示例）`));for(const example of item.examples){details.append(element('blockquote',example.evidence),element('small','评论编号 '+example.recommendationid))}box.append(details);parent.append(box)}}
 function renderReasons(g){const reasons=g.reasons;const section=$('reason-section');section.hidden=!reasons;if(!reasons)return;const c=reasons.coverage,items=reasons.items;$('reason-method').textContent=report.reason_method;$('reason-coverage').textContent=`明确识别到至少一项态度：好评 ${c.recommended_identified||0}/${c.recommended_eligible||0} 条，差评 ${c.not_recommended_identified||0}/${c.not_recommended_eligible||0} 条；尚未识别：好评 ${c.recommended_unresolved||0} 条、差评 ${c.not_recommended_unresolved||0} 条。${c.mixed_reviews||0} 条评论同时表达优点和问题。规则覆盖有限，未识别评论保留待分析。`;reasonList('good-reasons',items.filter(x=>x.label==='recommended'&&x.polarity==='positive'));reasonList('bad-reasons',items.filter(x=>x.label==='not_recommended'&&x.polarity==='negative'));reasonList('mixed-reasons',items.filter(x=>x.label==='recommended'&&x.polarity==='negative'||x.label==='not_recommended'&&x.polarity==='positive'),true)}
-function render(){const g=report.games.find(x=>x.appid===$('game').value);if(!g)return;
+function render(){const g=report.games.find(x=>String(x.appid)===$('game').value);
+window.renderReviewOverview?.(g);
+if(!g)return;
 renderReasons(g);
-if(window.renderAdvancedReview)window.renderAdvancedReview(g.appid);
+window.renderAdvancedReview?.(g);
+window.renderSparkReview?.(g);
 const labels=g.labels, q=g.quality, n=(labels.recommended||0)+(labels.not_recommended||0);
 metrics('game-metrics',[['采集样本',g.sample_rows],['有效推荐标签',n],['样本推荐比例',pct(g.sample_recommendation_rate)],['合格去重文本',q.unique_eligible_texts||0]]);
 $('sample-info').textContent=`${g.name} · AppID ${g.appid} · 推荐比例仅描述本次样本，不能代替游戏全历史好评率。`;
 $('topics').replaceChildren();for(const t of g.topics)row($('topics'),[t.topic,t.mentions||0,pct(q.unique_eligible_texts?(t.mentions||0)/q.unique_eligible_texts:null),t.recommended||0,t.not_recommended||0]);
 $('quality').replaceChildren();for(const [key,label] of Object.entries({empty:'空文本',short:'少于10个有效字符',low_diversity:'字符重复度高',duplicate_text:'相同文本重复',other_language:'非中文语言标记',invalid_timestamp:'无效发布时间'}))$('quality').append(element('p',`${label}：${q[key]||0} 条`));
 }
-function showReport(data,selected){report=data;
+function beginReview(message=''){
+  $('content').hidden=true;
+  $('retry').hidden=true;
+  $('status').className='';
+  $('status').textContent=message;
+  return ++reviewRequest;
+}
+function showReport(data, selected){
+if(selected!==undefined&&!data.games.some(g=>String(g.appid)===String(selected)))throw new Error('当前报告没有所选游戏的分析');
+if(!data.games.length)throw new Error('暂无可查看的评论分析');
+report=data;
 metrics('metrics',[['输入记录',report.audit.input_rows],['重复评论ID',report.audit.duplicate_ids||0],['去重评论',report.audit.unique_reviews],['覆盖游戏',report.games.length]]);
 $('scope').textContent=report.sampling;$('method').textContent=report.topic_method;$('quality-policy').textContent=report.text_policy;$('stamp').textContent='分析生成时间：'+new Date(report.generated_at).toLocaleString('zh-CN')+'；合并 '+report.sources.length+' 个样本文件。'+(report.languages?'简体 '+(report.languages.schinese||0)+' 条，繁体 '+(report.languages.tchinese||0)+' 条。':'');
-$('game').replaceChildren();for(const g of report.games){const option=element('option',g.name);option.value=g.appid;$('game').append(option)}if(selected&&report.games.some(g=>g.appid===selected))$('game').value=selected;render();$('content').hidden=false;$('status').textContent='已加载真实样本分析';$('status').className='muted';$('retry').hidden=true;
+$('game').replaceChildren();for(const g of report.games){const option=element('option',g.name);option.value=g.appid;$('game').append(option)}if(selected!==undefined)$('game').value=String(selected);
+window.updateReviewShortcuts?.(selected===undefined?report.games:[]);
+render();$('content').hidden=false;$('status').textContent='已加载真实样本分析';$('status').className='muted';$('retry').hidden=true;
 }
-async function load(){try{$('status').textContent='正在加载分析结果…';$('retry').hidden=true;const response=await fetch('/api/review-analysis');const payload=await response.json();if(!response.ok)throw new Error(payload.detail||'加载失败');showReport(payload.data);
-}catch(error){$('content').hidden=true;$('status').textContent='暂时无法加载：'+error.message;$('status').className='error';$('retry').hidden=false}}
-$('game').addEventListener('change',render);$('retry').addEventListener('click',load);const initialLoad=load();
-</script><script src="/static/review-on-demand.js"></script>
+async function load(){
+  const token=beginReview('正在加载分析结果…');
+  try{
+    const response=await fetch('/api/review-analysis');
+    if(token!==reviewRequest)return;
+    const payload=await response.json();
+    if(token!==reviewRequest)return;
+    if(!response.ok)throw new Error(payload.detail||'加载失败');
+    showReport(payload.data);
+  }catch(error){
+    if(token!==reviewRequest)return;
+    $('status').textContent='暂时无法加载：'+error.message;
+    $('status').className='error';
+    $('retry').hidden=false;
+  }
+}
+$('game').addEventListener('change',render);
+$('retry').addEventListener('click',load);
+</script>
 <style>.search-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.search-controls input{flex:1;min-width:180px;padding:12px;border:1px solid #49658e;border-radius:8px;background:#0b1220;color:#e8edf7;font:inherit}.search-hit{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #293a57}.search-hit small{display:block;margin-top:6px;color:#a4b4cf}button:disabled{opacity:.55;cursor:wait}progress{width:100%;height:18px;accent-color:#46d9ba}#show-catalog{margin-top:16px;background:#293a57}#collection-panel{margin-top:20px}</style></body></html>

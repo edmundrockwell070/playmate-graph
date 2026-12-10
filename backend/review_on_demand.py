@@ -13,6 +13,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, ProxyHandler, build_opener
+from search_terms import chinese_name, match_rank, normalize_text, search_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'hadoop'))
@@ -149,10 +150,11 @@ class ReviewJobs:
 
     def search(self, query, local_hits, online=False):
         query = query.strip()
+        words = normalize_text(query).split()
         hits = {str(g['appid']): {'appid': str(g['appid']), 'name': g['name']} for g in local_hits}
         with self.lock:
             for aid, game in self.discovered.items():
-                if query.casefold() in game['name'].casefold() or query == aid:
+                if query == aid or match_rank(words, search_keys(aid, game['name'])) is not None:
                     hits.setdefault(aid, dict(game))
         warning = None
         if online or not hits:
@@ -190,7 +192,8 @@ class ReviewJobs:
         ready = {str(g['appid']) for g in report.get('games', [])}
         items = []
         for aid, item in list(hits.items())[:20]:
-            items.append({**item, 'has_analysis': aid in ready or (self.outputs / (aid + '.json')).exists()})
+            items.append({**item, 'name_zh': chinese_name(aid),
+                          'has_analysis': aid in ready or (self.outputs / (aid + '.json')).exists()})
         return {'items': items, 'warning': warning}
 
     def status(self, appid):

@@ -1,6 +1,6 @@
 # 玩伴图谱 · PlayMate Graph
 
-玩伴图谱是「大数据软件开发实践」课程项目。它用 Steam 游戏数据构建知识图谱，支持找游戏、找搭子、为多人选联机游戏，以及查看中文评论在不同方面的反馈。
+玩伴图谱是「大数据软件开发实践」课程项目。项目以 Steam 中文评论分析为重点，用 Spark 批量处理固定评论样本，展示玩法、优化等方面的反馈和原文依据。游戏知识图谱另支持找游戏、找搭子和为多人选联机游戏。
 
 本目录是项目源码和离线产物的统一入口。Windows 直接读取这里的数据，WSL 完整模式启动时会从这里同步代码和展示所需的产物。移植所需的 WSL 安装镜像和离线依赖另放在同级安装目录。
 
@@ -8,26 +8,30 @@
 
 | 功能 | 页面行为和计算依据 |
 | --- | --- |
+| 中文评价分析 | Spark 批量清洗简繁中文评论，按游戏、评价方面和 Steam 推荐标签汇总。页面也展示原文证据、方面情感和 LDA 主题，可为其他游戏按需采集最多 300 条近期中文评论。 |
 | 找游戏 | 按名称、类型、USD 预算、免费或付费、是否联机筛选。结果支持排序、分页及全量匹配统计。目录价格为采集时的快照。 |
 | 相似游戏与标签推荐 | 选一款游戏或输入偏好标签。相似推荐融合 IDF 加权 Jaccard 和 MapReduce 预计算邻居，展示共享标签与推荐理由。 |
-| 按玩家历史推荐 | 使用 Spark MLlib ALS 候选与图谱邻居召回，排除已玩游戏，再融合 ALS 分数、标签偏好、相似度和 PageRank。页面展示各项分数。 |
-| 找搭子和一起玩什么 | 按口味、共同联机游戏和活跃度找搭子；也可选 2–4 人，从共同游戏库里推荐联机游戏，支持按平均偏好或最低成员偏好排序。 |
+| 按玩家历史推荐 | 输入 SteamID64 或个人主页链接，排除已拥有游戏，按标签偏好（52%）、图谱相似度（28%）和采集时的评论热度（20%）排序。评论数按对数计分，5 万条封顶。另可查看合成玩家的 Spark ALS 与 PageRank 演示。 |
+| 找搭子和一起玩什么 | 按口味、共同联机游戏和活跃度找搭子；也可选 2–4 人，从整个目录推荐符合队伍口味的联机游戏，并查看各成员已拥有的游戏。 |
 | 图谱社区 | 浏览游戏相似关系和 GraphFrames 标签传播发现的社区。可以旋转、缩放图谱并查看游戏详情。 |
-| 模拟实时热度榜 | 单机榜支持直接演示。完整模式可另启 Spark Structured Streaming，按 60 秒窗口、5 秒滑动聚合模拟浏览、收藏、开玩事件。 |
-| 中文评价与商店详情 | 可看原文、评价原因、六方面情感和 LDA 主题。已有分析直接展示；其他游戏可按需采集最多 300 条近期中文评论。详情另提供 Steam 评论及 Epic 地区价格等网络查询入口。 |
+| Steam 在线人数榜 | 定时从 Steam 获取在线人数，Spark Structured Streaming 按最新一轮人数排行，并展示最近 12 轮内的采样趋势。 |
+| 商店详情 | 查看 Steam 玩家评论，或打开游戏的 Steam 商店页。 |
 
-Steam 游戏、评论和目录价格来自实际采集。玩家画像、游玩交互和热度事件用于模拟演示。Epic 文字评价来源标注为 EGData 社区或 OpenCritic 媒体短评。
+Steam 游戏、评论、目录价格和榜单在线人数来自实际采集。组队演示使用合成玩家画像和游玩交互。
 
 ## 数据与实验结果
 
+- **中文评论**于 2026 年 11 月 22 日验收固定样本。500 款游戏各 2,000 条简繁中文评论，共 1,000,000 条。Spark 批处理复用已有清洗与方面规则，输出 Parquet 明细和网页统计快照。已有情感模型与 LDA 结果使用 816,524 条清洗后的评论，包含 150,214 个候选证据片段。结果覆盖玩法操作、剧情叙事、画面美术、优化稳定性、服务器联机、付费性价比六个方面。见 [Spark 评论批处理](docs/Spark评论批处理.md)。
+- **LDA 主题**在 Spark `local[4]` 全量复现后接入网页。500 款游戏的 1,000 个主题分组与原有输出严格一致，网页仍从原有快照读取方面情感。见 [全量耗时与一致性](docs/实验与评估报告.md#81-steam-中文评论-lda-全量耗时与一致性)。
 - **游戏图谱**有 3,758 款游戏、426 个标签、9,334 个节点和 165,650 条边。MapReduce 另外生成 20,815 条 Top-K 游戏相似边，供网站查询。
-- **中文评论**于 2026 年 11 月 22 日验收固定样本。500 款游戏各 2,000 条简繁中文评论，共 1,000,000 条。清洗去重后，NLP 分析实际使用 816,524 条，产出 150,214 个候选证据片段。结果覆盖玩法操作、剧情叙事、画面美术、优化稳定性、服务器联机、付费性价比六个方面。
 - **推荐实验**中，内容与图谱融合的 NDCG@10 为 0.1668，相比纯内容的 0.1602 有提升。同一份报告中的本地 NumPy ALS 记录为 0.1814。网站使用的 Spark ALS 产物来自另一份实验输入和划分，对应 NDCG@10 为 0.0244。两次 ALS 指标应分别解读。
 - **评估边界**是，推荐实验使用合成玩家数据，中文评论样本不能代表全历史评价，方面情感模型尚无独立、人工标注的真实游戏评论集验证准确率。
 
 原始口径和产物见 [Steam 数据集](docs/Steam数据集说明.md)、[实验与评估报告](docs/实验与评估报告.md)、[Spark ALS 指标](data/out/als_spark_prod.tsv.metrics.txt)、[500 款样本清单](docs/review-counts/2026-11-22/selection-500-2000.json)和 [NLP 验收](docs/review-counts/2026-11-22/nlp-verification.json)。
 
 ## 启动与验证
+
+真实账号推荐需要服务端配置 `STEAM_API_KEY`，可通过环境变量或项目根目录的本地 `.env` 提供。Windows 启动脚本也可读取项目上一级工作目录的 `.env`。访问者只需填写账号并公开个人资料和游戏详情。支持 `steamcommunity.com/profiles/数字ID` 和 `steamcommunity.com/id/自定义名` 两种个人主页。时长不可用时，按目录中匹配到的已拥有游戏计算偏好。
 
 ### Windows 本地预览
 
@@ -40,6 +44,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\deploy\start-local.ps1
 ```
 
 打开 [首页](http://127.0.0.1:8010/)和 [中文评价分析](http://127.0.0.1:8010/static/review-analysis.html)。使用 API 可访问 [Swagger 文档](http://127.0.0.1:8010/docs)。本地模式直接读取 `data/out/`，无需启动 Hadoop 或重跑 Spark。端口占用时可以向脚本传入 `-Port 8012`。
+
+按 `Ctrl+C` 或关闭启动网站的终端即可停止本地服务；再次运行启动脚本就能重新打开。关闭浏览器标签页只会关闭页面。
 
 Linux/macOS 可以安装相同依赖后，在项目根目录运行：
 
@@ -59,11 +65,15 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\deploy\start-full.ps1
 
 脚本同步代码和展示文件、等待 HBase 就绪，再启动 [完整网站](http://127.0.0.1:8011/)。访问 [健康检查](http://127.0.0.1:8011/api/health)，确认 `meta.data_mode` 是 `hbase`，且目录加载了 3,758 款游戏。HBase 提供节点和关系查询，清洗字段、交互记录和 Spark 结果仍从离线文件读取。
 
-Spark 热度榜需另开终端运行，然后在完整网站选择「Spark 流式计算」。以下命令生成 120 批模拟事件，约运行 10 分钟。
+Steam 在线人数榜需另开终端运行采集任务。默认每 5 分钟查询目录中历史在线人数靠前的 30 款游戏，实际排名和趋势只用 Steam 当轮返回的数据。第一次成功采集就能排名，至少两次才有趋势。Windows 本地预览（8010）与 WSL 完整模式（8011）读取同一份 Spark 结果。
 
 ```powershell
-wsl.exe -d PlayMate-Ubuntu -u lab -- bash /home/lab/playmate/spark/run_trending.sh 120
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\deploy\start-trending.ps1
 ```
+
+可用 `-AppIds '730,570,440'` 指定监测范围、`-IntervalSeconds 120` 调整轮询间隔（最短 60 秒）、`-Batches 2` 做短时测试。使用本机 HTTP 代理时可传 `-Proxy http://127.0.0.1:7890`。页面刷新只读取已生成的快照。失败的游戏不会被记作零在线；整轮失败或快照过期时，页面会标明。在线人数只覆盖连接到 Steam 的玩家。 [Steamworks 接口说明](https://partner.steamgames.com/doc/webapi/ISteamUserStats#GetNumberOfCurrentPlayers)
+
+若只采到部分游戏，Spark 保留同一监测范围上次的完整榜单，同时显示本轮覆盖量和榜单采集时间。监测范围还没有完整榜单时，才展示最新可用的部分结果。
 
 首次在其他电脑使用团队的离线移植包时，请看包内的《给同学的移植说明》。已有环境的目录和诊断命令见 [WSL 部署与展示手册](docs/WSL部署与展示手册.md)。
 
@@ -82,7 +92,7 @@ wsl.exe -d PlayMate-Ubuntu -u lab -- bash /home/lab/playmate/spark/run_trending.
 | `backend/`、`frontend/` | FastAPI、推荐与查询接口、网页和交互脚本 |
 | `hadoop/` | Steam 采集、MapReduce Streaming 和 Java 作业、中文评论采集与分析 |
 | `hive/`、`hbase/` | Hive ODS/DWD/DWS/ADS 建表与统计、HBase 表结构和批量导入 |
-| `spark/` | 本地 ALS 基线、Spark MLlib ALS、GraphFrames、流式热度榜及评估脚本 |
+| `spark/` | 中文评论批处理、ALS、GraphFrames、流式热度榜及评估脚本 |
 | `data/raw/` | Steam 游戏原始资料、图谱 CSV 和 Hadoop 输入 JSONL |
 | `data/out/` | MapReduce、ALS、GraphFrames 与评论分析产物 |
 | `data/reviews/` | 中文评论批量样本、采集进度和按需缓存，存放在本地 |

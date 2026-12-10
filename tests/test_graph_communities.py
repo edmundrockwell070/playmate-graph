@@ -47,7 +47,10 @@ class GraphCommunityTests(unittest.TestCase):
         communities = self.service.communities
         label = communities.labels["730"]
         matches = communities.by_label[label]["search_games"]
-        self.assertIn({"appid": "730", "name": "Counter-Strike 2"}, matches)
+        game = next(g for g in matches if g["appid"] == "730")
+        self.assertEqual(game["name"], "Counter-Strike 2")
+        self.assertIn("反恐精英2", game["keys"])
+        self.assertIn("cs2", game["keys"])
 
     def test_api_limits_and_unknown_community(self):
         listing = self.client.get("/api/graph/communities?limit=3&min_size=2")

@@ -17,6 +17,7 @@ app.py —— FastAPI 服务入口
 import os
 import sys
 import time
+import traceback
 from typing import List, Optional, Literal
 
 try:
@@ -30,11 +31,15 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from service import get_service
+from steam_library import SteamLibraryError, read_library
 from review_analysis import router as review_analysis_router
+from routers.auth import router as auth_router
+from routers.assistant import router as assistant_router
+from routers.rooms import router as rooms_router
+from db import ensure_db_ready
+from rate_limit import is_rate_limit_enabled
 from reviews import ReviewUnavailable, get_reviews
-from epic_store import EpicUnavailable, get_epic_data
-from trending import get_board
-from spark_trending import SparkTrendUnavailable, read_spark_trending
+from spark_trending import DATA_KIND, ENGINE, SparkTrendUnavailable, read_spark_trending
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FRONTEND_DIR = os.path.normpath(os.path.join(HERE, "..", "frontend"))
@@ -46,13 +51,80 @@ app = FastAPI(
 )
 
 app.include_router(review_analysis_router)
+app.include_router(auth_router)
+app.include_router(assistant_router)
+app.include_router(rooms_router)
+
+MAX_REQUEST_BODY_BYTES = 1_048_576  # 1 MiB safety limit for JSON/form requests
+
+
+class SecurityAndPayloadMiddleware:
+    """Pure ASGI middleware adding defensive response headers and capping oversized payloads without buffering SSE."""
+
+    def __init__(self, asgi_app, max_body_bytes: int = MAX_REQUEST_BODY_BYTES):
+        self.app = asgi_app
+        self.max_body_bytes = max_body_bytes
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        for key, val in scope.get("headers", []):
+            if key.lower() == b"content-length":
+                try:
+                    if int(val) > self.max_body_bytes:
+                        resp = JSONResponse(
+                            status_code=413,
+                            content={"ok": False, "detail": "请求体过大，请控制在 1MB 以内"},
+                        )
+                        await resp(scope, receive, send)
+                        return
+                except ValueError:
+                    pass
+
+        async def send_with_headers(message):
+            if message["type"] == "http.response.start":
+                headers = list(message.get("headers", []))
+                existing = {k.lower() for k, _ in headers}
+                for hdr_key, hdr_val in (
+                    (b"x-content-type-options", b"nosniff"),
+                    (b"x-frame-options", b"SAMEORIGIN"),
+                    (b"referrer-policy", b"strict-origin-when-cross-origin"),
+                    (b"permissions-policy", b"camera=(), microphone=(), geolocation=()"),
+                ):
+                    if hdr_key not in existing:
+                        headers.append((hdr_key, hdr_val))
+                message = {**message, "headers": headers}
+            await send(message)
+
+        await self.app(scope, receive, send_with_headers)
+
+
+def _cors_settings() -> dict:
+    raw = os.environ.get("PLAYMATE_CORS_ORIGINS", "").strip()
+    if raw == "*":
+        return {"allow_origins": ["*"]}
+    if raw:
+        origins = [o.strip() for o in raw.split(",") if o.strip()]
+        return {"allow_origins": origins}
+    return {"allow_origins": [], "allow_origin_regex": r"^https?://(127\.0\.0\.1|localhost)(:\d+)?$"}
+
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
+    **_cors_settings(),
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
 )
+app.add_middleware(SecurityAndPayloadMiddleware)
+
+
+@app.exception_handler(Exception)
+async def _unhandled_exception_handler(_request, exc: Exception):
+    print(f"[api:error] Unhandled exception: {exc!r}", file=sys.stderr)
+    traceback.print_exc(file=sys.stderr)
+    return JSONResponse(status_code=500, content={"ok": False, "detail": "服务器内部处理异常，请稍后重试"})
 
 
 def ok(data, t0, **meta):
@@ -67,6 +139,7 @@ def ok(data, t0, **meta):
 def _warmup():
     """预热：把数据加载和索引构建放在启动时，避免首个请求超时"""
     t0 = time.perf_counter()
+    ensure_db_ready()
     svc = get_service()
     print(f"[api] 数据加载完成 {time.perf_counter() - t0:.2f}s | "
           f"{len(svc.games):,} 游戏 / {len(svc.tag_df):,} 标签")
@@ -82,7 +155,8 @@ def health():
     return ok({"status": "up", "service": "playmate-graph",
                "games": len(svc.games)}, t0,
               data_mode=svc.src.mode,
-              requested_mode=os.environ.get("DATA_MODE", "local"))
+              requested_mode=os.environ.get("DATA_MODE", "local"),
+              rate_limit_enabled=is_rate_limit_enabled())
 
 
 @app.get("/api/overview")
@@ -93,22 +167,15 @@ def overview():
 
 
 @app.get("/api/trending")
-def trending(limit: int = Query(20, ge=1, le=50)):
-    t0 = time.perf_counter()
-    return JSONResponse(ok(get_board(get_service().games).snapshot(limit), t0,
-                           data_kind="simulated"),
-                        headers={"Cache-Control": "no-store"})
-
-
 @app.get("/api/trending/spark")
 def spark_trending(limit: int = Query(20, ge=1, le=50)):
     t0 = time.perf_counter()
     try:
         data = read_spark_trending(limit)
     except SparkTrendUnavailable as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
-    return JSONResponse(ok(data, t0, data_kind="simulated",
-                           engine="spark_structured_streaming"),
+        raise HTTPException(status_code=503, detail=str(exc),
+                            headers={"Cache-Control": "no-store"}) from exc
+    return JSONResponse(ok(data, t0, data_kind=DATA_KIND, engine=ENGINE),
                         headers={"Cache-Control": "no-store"})
 
 
@@ -153,19 +220,6 @@ def game_reviews(appid: str,
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
     except ReviewUnavailable as exc:
-        raise HTTPException(502, str(exc)) from exc
-    return ok(result, t0)
-
-
-@app.get("/api/game/{appid}/epic")
-def game_epic(appid: str, country: Literal["CN", "US"] = "CN"):
-    t0 = time.perf_counter()
-    game = get_service().games.get(appid)
-    if not game:
-        raise HTTPException(404, f"游戏 {appid} 不存在")
-    try:
-        result = get_epic_data(appid, game["name"], country)
-    except EpicUnavailable as exc:
         raise HTTPException(502, str(exc)) from exc
     return ok(result, t0)
 
@@ -223,6 +277,20 @@ def recommend_by_tags(
     return ok(res, t0, topk=topk, only_coop=only_coop)
 
 
+@app.get("/api/recommend/steam")
+def recommend_steam(account: str = Query(..., min_length=1, max_length=256),
+                    topk: int = Query(10, ge=1, le=50)):
+    t0 = time.perf_counter()
+    try:
+        steam_id, library = read_library(account)
+        result = get_service().recommend_for_steam(steam_id, library, topk)
+    except SteamLibraryError as exc:
+        raise HTTPException(exc.status, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return JSONResponse(ok(result, t0), headers={"Cache-Control": "no-store"})
+
+
 @app.get("/api/recommend/user/{user_id}")
 def recommend_for_user(user_id: str, topk: int = Query(10, ge=1, le=50)):
     """Spark ALS 候选 + 内容偏好 + 图谱邻居 + PageRank 融合推荐。"""
@@ -251,11 +319,12 @@ def recommend_team(
                           description="2–4 个虚拟玩家 ID，以逗号分隔"),
     strategy: Literal["average", "least_misery"] = "average",
     topk: int = Query(10, ge=1, le=50),
+    ownership: Literal["any", "partial", "all_owned", "none"] = "any",
 ):
     t0 = time.perf_counter()
     ids = [uid.strip() for uid in user_ids.split(",")]
     try:
-        result = get_service().recommend_for_team(ids, strategy, topk)
+        result = get_service().recommend_for_team(ids, strategy, topk, ownership=ownership)
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
     except LookupError as exc:

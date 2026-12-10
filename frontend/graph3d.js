@@ -208,7 +208,6 @@ async function openGameDetail(appid){
         <button type="button" class="btn" data-detail-recommend="${esc(g.appid)}">查看相似游戏推荐</button>
         <button type="button" class="btn ghost" data-detail-graph="${esc(g.appid)}">以此游戏展开图谱</button>
         <button type="button" class="review-trigger" data-review-appid="${esc(g.appid)}" data-review-name="${esc(g.name)}">查看真实玩家评论</button>
-        <button type="button" class="epic-trigger" data-epic-appid="${esc(g.appid)}" data-epic-name="${esc(g.name)}">Epic 价格与评价</button>
         <a href="https://store.steampowered.com/app/${encodeURIComponent(g.appid)}/" target="_blank" rel="noopener noreferrer">Steam 商店页 ↗</a>
       </div>`;
   }catch(e){if(version===gameDetailRequest) box.innerHTML=`<div class="err">${esc(e.message)}</div>`;}

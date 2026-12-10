@@ -139,11 +139,7 @@
   .badge.coop{background:rgba(34,211,166,.14);color:var(--acc2);
     border-color:rgba(34,211,166,.35)}
 
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media(max-width:900px){.grid2{grid-template-columns:1fr}input{min-width:0;width:100%}}
-  .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:12.5px}
-  .kv dt{color:var(--dim)}
-  .kv dd{color:var(--txt);font-variant-numeric:tabular-nums}
+  @media(max-width:900px){input{min-width:0;width:100%}}
 
   .empty{color:var(--dim);font-size:13px;padding:26px 0;text-align:center}
   .player-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px;margin-top:16px;max-height:430px;overflow:auto;padding:3px}
@@ -159,23 +155,14 @@
   @media(max-width:600px){#v-team .row>*{max-width:100%}.player-grid{grid-template-columns:1fr}#team-out .item{flex-wrap:wrap}}
   .loading{color:var(--acc);font-size:13px;padding:16px 0}
   .err{color:var(--bad);font-size:13px;padding:12px 0}
-  .review-trigger,.epic-trigger{margin-top:9px;padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--acc2);font:inherit;font-size:11.5px;cursor:pointer}
-  .review-trigger:hover,.epic-trigger:hover{border-color:var(--acc2)}
+  .review-trigger{margin-top:9px;padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--acc2);font:inherit;font-size:11.5px;cursor:pointer}
+  .review-trigger:hover{border-color:var(--acc2)}
   #review-dialog{width:min(700px,calc(100vw - 28px));max-height:85vh;margin:auto;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:15px;color:var(--txt)}
   #review-dialog::backdrop{background:rgba(0,0,0,.72)}
   #review-dialog .review-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:13px}
   #review-dialog h2{font-size:17px;line-height:1.45}
   #review-dialog .review-controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0}
   #review-dialog .review-controls select{min-width:120px}
-  #epic-dialog{width:min(700px,calc(100vw - 28px));max-height:85vh;margin:auto;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:15px;color:var(--txt)}
-  #epic-dialog::backdrop{background:rgba(0,0,0,.72)}
-  #epic-dialog .epic-head{display:flex;justify-content:space-between;align-items:start;gap:12px}
-  #epic-dialog h2{font-size:17px}
-  .epic-section{padding:15px 0;border-top:1px solid var(--line);margin-top:13px}
-  .epic-section h3{font-size:14px;margin-bottom:9px}
-  .epic-section p{font-size:13px;line-height:1.65;margin-top:8px;overflow-wrap:anywhere}
-  .epic-price{font-size:23px;font-weight:700;color:var(--acc2)}
-  .epic-old{text-decoration:line-through;color:var(--dim);margin-left:9px;font-size:13px}
   #game-detail-dialog{width:min(650px,calc(100vw - 28px));max-height:85vh;margin:auto;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:15px;color:var(--txt)}
   #game-detail-dialog::backdrop{background:rgba(0,0,0,.72)}
   #game-detail-dialog .detail-head{display:flex;justify-content:space-between;gap:12px;align-items:start}
@@ -199,28 +186,194 @@
   @media(max-width:760px){.trend-row{grid-template-columns:36px minmax(0,1fr) 90px}.trend-row .trend-detail{grid-column:2/4}.trend-spark{display:none}}
   footer{padding:26px 28px;border-top:1px solid var(--line);color:var(--dim);
     font-size:11.5px;text-align:center}
+
+  /* 认证门户与扩展模块样式 */
+  [hidden]{display:none!important}
+  .auth-gate{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+    background:radial-gradient(900px 500px at 20% 10%,#1a2a4a 0%,var(--bg) 65%);
+  }
+  .auth-card{
+    width:min(520px,100%);background:var(--panel);border:1px solid var(--line);
+    border-radius:18px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
+  .auth-tabs button{
+    background:var(--panel2);border:1px solid var(--line);color:var(--dim);
+    padding:10px;border-radius:10px;cursor:pointer;font:inherit;font-weight:600;
+  }
+  .auth-tabs button.on{background:rgba(79,140,255,.16);border-color:var(--acc);color:var(--acc)}
+  .auth-field{margin-bottom:12px}
+  .auth-field label{display:block;font-size:12.5px;color:var(--dim);margin-bottom:5px}
+  .auth-field input,.auth-field select{width:100%;min-width:0}
+  .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .header-user{display:flex;align-items:center;gap:10px;margin-left:auto}
+  .user-pill{
+    display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);
+    color:var(--txt);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;text-align:left;
+  }
+  .user-pill:hover{border-color:var(--acc)}
+  .user-pill strong{display:block;font-size:12.5px}
+  .user-pill small{display:block;font-size:11px;color:var(--dim)}
+  .user-avatar{
+    width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;
+  }
+  .profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+
+  /* AI 选游顾问 */
+  .ai-layout{display:grid;grid-template-columns:250px 1fr;gap:16px;margin-top:18px}
+  .ai-sidebar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;height:660px;display:flex;flex-direction:column;gap:10px}
+  .ai-main{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;height:660px;display:flex;flex-direction:column}
+  .ai-sess-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
+  .ai-sess-item{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);cursor:pointer;font-size:12.5px}
+  .ai-sess-item.on{border-color:var(--acc);color:var(--acc)}
+  .ai-messages{flex:1;overflow:auto;padding:8px 4px;display:flex;flex-direction:column;gap:12px}
+  .ai-msg{padding:12px 15px;border-radius:12px;max-width:92%;line-height:1.7;font-size:13.5px}
+  .ai-msg-user{align-self:flex-end;background:rgba(79,140,255,.18);border:1px solid rgba(79,140,255,.4)}
+  .ai-msg-bot{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);width:100%}
+  .ai-msg-role{font-size:11px;color:var(--dim);margin-bottom:4px;font-weight:600}
+  .ai-quote{border-left:3px solid var(--acc2);padding:4px 10px;background:rgba(34,211,166,.07);margin:6px 0;font-size:12.5px}
+  .ai-subblock{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .ai-game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+  .ai-game-card,.ai-ev-item{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+  .ai-draft-box{margin-top:10px;padding:12px;border-radius:10px;background:rgba(34,211,166,.09);border:1px solid rgba(34,211,166,.35);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+  /* 组队大厅与三栏房间 */
+  .rooms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:14px}
+  .room-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .room-3col{display:grid;grid-template-columns:300px 1fr 340px;gap:14px;margin-top:14px;align-items:start}
+  .room-col{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .room-member-row,.cand-card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}
+  .room-messages{height:410px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px}
+  .room-chat-msg{background:var(--panel2);padding:8px 12px;border-radius:9px;font-size:13px;line-height:1.55}
+  .room-sys-msg{text-align:center;font-size:11.5px;color:var(--dim);padding:4px 8px}
+  .room-ai-card{background:rgba(34,211,166,.06);border:1px solid rgba(34,211,166,.35);border-radius:11px;padding:12px}
+  .lock-box{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:10px}
+  .lock-box.active{border-color:var(--warn);background:rgba(255,179,71,.08)}
+  .lock-box.warn{border-color:var(--bad)}
+  .locked-banner{margin-top:12px;padding:12px 16px;border-radius:10px;background:rgba(34,211,166,.14);border:1px solid var(--acc2);color:var(--acc2);font-size:14px}
+  .user-link-btn{background:none;border:none;padding:0;margin:0;color:var(--txt);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(79,140,255,.45);text-underline-offset:3px}
+  .user-link-btn:hover{color:var(--acc);text-decoration-color:var(--acc)}
+  .meetup-panel{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--panel2);border:1px solid rgba(79,140,255,.35)}
+  .meetup-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .meetup-friends{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:10px}
+  .meetup-friend-card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .meetup-summary{margin-top:10px;padding:10px 12px;border-radius:9px;background:var(--panel);border:1px solid var(--line);font-size:13px;line-height:1.6}
+  .meetup-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+  #create-room-dialog,#user-profile-dialog{width:min(560px,calc(100vw - 24px));margin:auto;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:15px;color:var(--txt)}
+  #create-room-dialog::backdrop,#user-profile-dialog::backdrop{background:rgba(0,0,0,.72)}
+  .up-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .up-steam-box{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .up-section{margin-top:14px}
+  .up-game-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);margin-top:6px;font-size:12.5px}
+  .invite-banner{background:rgba(79,140,255,.1);border:1px solid rgba(79,140,255,.4);border-radius:12px;padding:12px 14px}
+  .invite-item{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .closed-banner{margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.4);color:var(--bad);font-size:13.5px}
+  .rt-status{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--dim)}
+  .rt-dot{width:7px;height:7px;border-radius:50%;background:var(--dim);display:inline-block}
+  .rt-dot.on{background:var(--acc2)}
+  .btn.danger{border-color:rgba(255,107,107,.5);color:var(--bad)}
+  .btn.danger:hover{background:rgba(255,107,107,.12)}
+  @media(max-width:1100px){.room-3col{grid-template-columns:1fr}.ai-layout{grid-template-columns:1fr}.ai-sidebar{height:auto}}
 </style>
 </head>
 <body>
 
+<section id="auth-gate" class="auth-gate">
+  <div class="auth-card">
+    <div class="logo" style="font-size:22px">玩伴<span>图谱</span> PlayMate Graph</div>
+    <p class="muted" style="margin-top:6px">Steam 中文评论证据选游 · AI 组队参谋 · 实时开黑大厅</p>
+
+    <div class="auth-tabs">
+      <button type="button" id="gate-tab-login" class="on">账号登录</button>
+      <button type="button" id="gate-tab-register">注册新账号</button>
+    </div>
+
+    <form id="gate-login-form">
+      <div class="auth-field">
+        <label>用户名 或 已绑定的 SteamID64 / 主页链接</label>
+        <input name="account" required placeholder="例如：demo_coop 或 76561198xxxxxxxxx">
+      </div>
+      <div class="auth-field">
+        <label>密码</label>
+        <input name="password" type="password" required placeholder="请输入密码（演示账号为 playmate123）">
+      </div>
+      <button type="submit" class="btn" style="width:100%">登录进入系统</button>
+
+      <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">
+        <div class="muted" style="font-size:12px">一键使用演示账号体验（内置真实游戏库，密码均为 <code>playmate123</code>）：</div>
+        <div class="demo-grid">
+          <button type="button" class="btn ghost" data-demo-account="demo_coop">🎮 联机搭子·阿哲</button>
+          <button type="button" class="btn ghost" data-demo-account="demo_builder">🧱 建造玩家·林溪</button>
+          <button type="button" class="btn ghost" data-demo-account="demo_action">🔫 开黑队友·陈默</button>
+          <button type="button" class="btn ghost" data-demo-account="demo_chill">🌿 休闲玩家·小夏</button>
+        </div>
+      </div>
+    </form>
+
+    <form id="gate-register-form" hidden>
+      <div class="auth-field">
+        <label>账号名（可直接填 17 位 SteamID64、Steam 主页链接或普通用户名）</label>
+        <input name="account" required placeholder="例如：76561198xxxxxxxxx 或 player_a">
+      </div>
+      <div class="auth-field">
+        <label>设置密码（至少 6 位）</label>
+        <input name="password" type="password" minlength="6" required placeholder="至少 6 位字符">
+      </div>
+      <div class="row">
+        <div class="auth-field" style="flex:1">
+          <label>展示昵称（选填）</label>
+          <input name="nickname" maxlength="40" placeholder="在组队房间里显示的名字">
+        </div>
+        <div class="auth-field" style="flex:1">
+          <label>常玩时段</label>
+          <select name="active_slot">
+            <option value="evening">晚上 (工作日)</option>
+            <option value="weekend">周末为主</option>
+            <option value="flexible">时间灵活</option>
+            <option value="late_night">深夜</option>
+            <option value="afternoon">下午</option>
+            <option value="morning">上午</option>
+          </select>
+        </div>
+      </div>
+      <div class="auth-field">
+        <label>绑定 SteamID64（若上面填了普通用户名，可在此顺便绑定；1对1唯一）</label>
+        <input name="steam_account" placeholder="选填：17位 SteamID64 或个人主页链接">
+      </div>
+      <button type="submit" class="btn" style="width:100%">注册并自动登录</button>
+    </form>
+
+    <p id="auth-gate-msg" role="status" style="margin-top:12px;min-height:20px"></p>
+    <div style="margin-top:12px;text-align:center">
+      <button type="button" id="gate-guest-btn" class="btn ghost" style="font-size:12px;padding:6px 12px">先跳过登录，仅浏览公开目录 →</button>
+    </div>
+  </div>
+</section>
+
+<div id="app-shell" hidden>
 <header>
   <div>
     <div class="logo">玩伴<span>图谱</span> PlayMate Graph</div>
-    <div class="tagline">基于知识图谱的 Steam 游戏推荐与玩家组队系统</div>
+    <div class="tagline">Steam 中文评论分析、AI 选游顾问与实时组队开黑</div>
   </div>
   <div class="stats" id="stats"></div>
+  <div class="header-user" id="header-user-bar"></div>
 </header>
 
 <nav>
+  <button data-view="rooms">🎮 组队大厅</button>
+  <button data-view="assistant">🤖 AI 选游顾问</button>
+  <button data-view="profile">👤 个人中心</button>
+  <a href="/static/review-analysis.html?v=selected-game-1" style="padding:8px 16px;color:#46d9ba">中文评价分析 ↗</a>
   <button class="on" data-view="rec">游戏推荐</button>
   <button data-view="catalog">按类型和价格找游戏</button>
-  <button data-view="trending">模拟实时热度榜</button>
+  <button data-view="trending">Steam 在线人数榜</button>
   <button data-view="cold">标签冷启动</button>
   <button data-view="mate">组队匹配</button>
   <button data-view="team">一起玩什么</button>
   <button data-view="kg">图谱社区与浏览</button>
-  <button data-view="about">技术架构</button>
-  <a href="/static/review-analysis.html" style="padding:8px 16px;color:#46d9ba">中文评价分析 ↗</a>
 </nav>
 
 <main>
@@ -236,7 +389,7 @@
         每条推荐都附带共享标签与图谱路径，可解释。
       </p>
       <div class="row" style="margin-top:14px">
-        <input id="seed-input" placeholder="输入游戏名，如 Counter-Strike / Rust / Stardew" value="Rust">
+        <input id="seed-input" placeholder="输入中英文游戏名或片段，如 星露谷 / Stardew" value="Rust">
         <button class="btn" onclick="doSearch()">搜索</button>
         <button class="btn ghost" onclick="loadRec(730)">试试 CS2</button>
         <button class="btn ghost" onclick="loadRec(252490)">试试 Rust</button>
@@ -246,12 +399,13 @@
     </div>
     <div id="rec-out"></div>
     <div class="card">
-      <h2>按玩家历史推荐：Spark ALS + 图谱</h2>
-      <p class="muted">输入演示用户 ID，将 Spark ALS 候选、游玩偏好、相似游戏图和 GraphFrames PageRank 融合排序。用户交互是合成演示数据，分数权重尚未用真实用户反馈校准。</p>
-      <div class="row" style="margin-top:14px">
-        <input id="personal-uid" value="synthetic-u00007" placeholder="如 synthetic-u00007">
-        <button class="btn" type="button" onclick="loadPersonalRec()">生成个人推荐</button>
-      </div>
+      <h2>按玩家历史推荐</h2>
+      <p class="muted" id="personal-help">粘贴 Steam 个人主页链接，或输入 17 位数字 SteamID64。请在 Steam 隐私设置中将个人资料和游戏详情设为公开。</p>
+      <form class="row" style="margin-top:14px" onsubmit="loadPersonalRec(); return false">
+        <input id="personal-uid" aria-label="SteamID64 或个人主页链接" aria-describedby="personal-help" maxlength="256" required placeholder="SteamID64 或个人主页链接">
+        <button class="btn" type="submit">生成我的推荐</button>
+        <button class="btn ghost" type="button" onclick="loadPersonalRec('synthetic-u00007')">查看 ALS 演示</button>
+      </form>
     </div>
     <div id="personal-out" aria-live="polite"></div>
   </section>
@@ -262,7 +416,7 @@
       <p class="muted">价格为采集时的美元价格（USD），不代表当前售价或人民币价格。未知价格单独标记。</p>
       <form id="catalog-form" style="margin-top:16px">
         <div class="row">
-          <label class="muted">游戏名称 <input name="q" placeholder="可留空，如 Rust" maxlength="200"></label>
+          <label class="muted">游戏名称 <input name="q" placeholder="中文或英文片段，如 星露谷" maxlength="200"></label>
           <label class="muted">游戏类型 <select name="genre" id="catalog-genre"><option value="">全部类型</option></select></label>
           <label class="muted">价格类型 <select name="price_mode" id="catalog-mode"><option value="all">不限</option><option value="free">免费</option><option value="paid">付费</option><option value="unknown">价格未知</option></select></label>
         </div>
@@ -284,30 +438,22 @@
     </details></div>
   </section>
 
-  <!-- ============ 模拟实时热度榜 ============ -->
+  <!-- ============ Steam 在线人数榜 ============ -->
   <section class="view" id="v-trending">
     <div class="card">
-      <h2>模拟实时热度榜 <span class="badge">模拟数据</span></h2>
-      <p class="muted">基于现有游戏的历史并发人数和评价量生成模拟浏览、收藏、开玩活动。可对比单机聚合与 Spark Structured Streaming 的滑动窗口计算。两种模式都没有接入真实玩家实时行为。</p>
-      <div class="row" role="group" aria-label="热度榜计算方式" style="margin-top:14px">
-        <button type="button" class="btn ghost trend-mode" data-trend-source="local" aria-pressed="true">单机模拟</button>
-        <button type="button" class="btn ghost trend-mode" data-trend-source="spark" aria-pressed="false">Spark 流式计算</button>
-      </div>
-      <p class="muted" id="trend-engine-note" style="margin-top:9px">单机模式：页面请求时生成模拟批次并聚合，不需要额外进程。</p>
+      <h2>Steam 在线人数榜</h2>
+      <p class="muted">Steam Web API 在线人数 · Spark 流式计算 · 默认每 5 分钟采集目录中 30 款候选游戏。</p>
       <div class="row" style="margin-top:14px">
-        <button type="button" class="btn ghost" id="trend-refresh">立即刷新</button>
+        <button type="button" class="btn ghost" id="trend-refresh">刷新榜单</button>
         <button type="button" class="btn ghost" id="trend-pause">暂停更新</button>
-        <span class="muted" id="trend-status" role="status">打开此页后开始模拟</span>
+        <span class="muted" id="trend-status" role="status">等待采集结果</span>
       </div>
       <div class="community-metrics" id="trend-metrics" aria-live="polite"></div>
     </div>
     <div class="card">
-      <h2>最近 60 秒热度 Top 20</h2>
-      <p class="muted">热度分 = 模拟浏览 × 1 + 模拟收藏 × 3 + 模拟开玩 × 5。<span id="trend-chart-note">小折线展示每 5 秒的模拟热度。</span>名次变化与上一批次比较。点击游戏可查看详情。</p>
-      <div id="trend-list" class="trend-list" aria-live="polite"><div class="empty">正在等待模拟数据…</div></div>
-    </div>
-    <div class="card"><h2>数据处理过程</h2>
-      <p class="muted">单机模式：离线游戏目录 → 模拟活动批次 → 最近 12 个批次聚合 → 排序。Spark 模式：独立事件生成器 → JSONL 文件流 → Spark 事件时间滑动窗口与水位线 → 检查点 → 榜单快照 → 网站读取。Spark 模式在完整模式网站（8011）使用，需要另行启动 D:\PlayMateGraph\启动 Spark 热度榜.cmd；两个模式的数据源都是模拟事件。</p>
+      <h2>在线人数 Top 20</h2>
+      <p class="muted">排名使用同一轮成功采集的人数，趋势来自最近 12 轮内的实际采样。点击游戏查看详情。</p>
+      <div id="trend-list" class="trend-list" aria-live="polite"><div class="empty">正在等待 Steam 数据…</div></div>
     </div>
   </section>
 
@@ -358,7 +504,7 @@
   <section class="view" id="v-team">
     <div class="card">
       <h2>今晚，我们一起玩什么？</h2>
-      <p class="muted">选择 2–4 名虚拟玩家，从大家的模拟游戏库中找出共同的联机游戏，再按团队偏好排序。</p>
+      <p class="muted">选择 2–4 名虚拟玩家，从整个目录找符合队伍口味的联机游戏，并查看哪些成员已经拥有。</p>
       <p class="muted">玩家及游戏库为合成演示数据；游戏信息来自 Steam 采集。偏好分表示标签相似程度，不是喜欢概率。</p>
       <div class="row" style="margin-top:14px">
         <label for="team-search" class="muted">寻找玩家</label>
@@ -377,7 +523,14 @@
         <label for="team-strategy" class="muted">排序方式</label>
         <select id="team-strategy">
           <option value="average">平均偏好优先</option>
-          <option value="least_misery">照顾最低偏好</option>
+          <option value="least_misery" selected>照顾最低偏好</option>
+        </select>
+        <label for="team-ownership" class="muted">拥有情况</label>
+        <select id="team-ownership">
+          <option value="any">不限</option>
+          <option value="all_owned">全员拥有</option>
+          <option value="partial">仅部分人拥有</option>
+          <option value="none">无人拥有</option>
         </select>
         <button class="btn" id="team-submit" type="button" disabled>推荐一起玩的游戏</button>
         <button class="btn ghost" id="team-clear" type="button">清空队伍</button>
@@ -399,7 +552,7 @@
       <div class="community-layout">
         <div>
           <label for="community-search" class="muted">查找社区（游戏名或标签）</label>
-          <input id="community-search" type="search" placeholder="例如 Strategy、RPG" style="width:100%;margin-top:6px">
+          <input id="community-search" type="search" placeholder="例如 星露谷、Strategy" style="width:100%;margin-top:6px">
           <div id="community-list" class="community-list" aria-label="社区列表"></div>
           <button class="btn ghost" id="community-more" type="button" style="margin-top:10px" hidden>显示更多社区</button>
         </div>
@@ -413,7 +566,7 @@
         完整模式的在线邻居查询走 HBase <code>kg_edge</code> 表前缀扫描；社区和中心性由 Spark 离线计算。
       </p>
       <div class="row" style="margin-top:14px">
-        <input id="kg-input" placeholder="游戏名" value="Rust">
+        <input id="kg-input" placeholder="中文或英文片段，如 星露谷" value="Rust">
         <button class="btn" onclick="doKgSearch()">搜索</button>
         <button class="btn ghost" onclick="loadGraph(252490)">Rust 子图</button>
         <select id="kg-depth">
@@ -431,70 +584,192 @@
     </div>
   </section>
 
-  <!-- ============ 技术架构 ============ -->
-  <section class="view" id="v-about">
-    <div class="card">
-      <h2>五层架构与大数据技术栈</h2>
-      <div class="grid2" style="margin-top:6px">
-        <div>
-          <dl class="kv">
-            <dt>交互层</dt><dd>FastAPI + 原生 ECharts 风格 SVG 图谱</dd>
-            <dt>应用算法层</dt><dd>IDF 加权 Jaccard · 三路融合排序 · 组队契合度</dd>
-            <dt>计算层</dt><dd>MapReduce ×4（图构建）+ Spark MLlib ALS + GraphFrames</dd>
-            <dt>存储层</dt><dd>HDFS → Hive（ODS/DWD/DWS/ADS）→ HBase（图谱点查）</dd>
-            <dt>采集层</dt><dd>Steam Store API + 商店页 HTML + Steam Web API</dd>
-          </dl>
+  <!-- ============ 组队大厅与开黑房间 ============ -->
+  <section class="view" id="v-rooms">
+    <div id="rooms-lobby-pane">
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <h2 style="margin-bottom:4px">公开组队大厅（免审核直接加入）</h2>
+            <p class="muted">全队所有成员均可呼叫 AI 组队参谋；任意成员选定游戏后，其余成员过半满意即可锁定成队。</p>
+          </div>
+          <div class="row">
+            <button type="button" class="btn ghost" id="rooms-refresh-btn">刷新大厅</button>
+            <button type="button" class="btn" id="rooms-create-btn">+ 创建公开房间</button>
+          </div>
         </div>
-        <div>
-          <dl class="kv">
-            <dt>游戏节点</dt><dd id="a-games">—</dd>
-            <dt>标签节点</dt><dd id="a-tags">—</dd>
-            <dt>相似边</dt><dd id="a-edges">—</dd>
-            <dt>关联规则</dt><dd id="a-rules">—</dd>
-            <dt>可联机占比</dt><dd id="a-coop">—</dd>
-          </dl>
+        <div class="row" style="margin-top:14px">
+          <select id="room-filter-status">
+            <option value="">全部状态</option>
+            <option value="recruiting">招募中</option>
+            <option value="voting">投票中</option>
+            <option value="locked">已锁定</option>
+            <option value="closed">已关闭</option>
+          </select>
+          <select id="room-filter-slot">
+            <option value="">全部时段</option>
+            <option value="evening">晚上 (工作日)</option>
+            <option value="weekend">周末为主</option>
+            <option value="flexible">时间灵活</option>
+            <option value="late_night">深夜</option>
+          </select>
+          <input id="room-filter-tag" placeholder="标签关键词，如 Co-op" style="min-width:150px">
+          <input id="room-filter-budget" type="number" min="0" placeholder="预算上限 USD" style="min-width:120px;width:140px">
+          <label class="muted"><input type="checkbox" id="room-filter-space" style="min-width:0;width:16px"> 仅看有空位</label>
+          <label class="muted"><input type="checkbox" id="room-filter-mine" style="min-width:0;width:16px"> 只看我加入的</label>
+        </div>
+      </div>
+      <div id="rooms-invites-box" class="invite-banner" style="margin-top:14px" hidden></div>
+      <div id="rooms-list" class="rooms-grid"></div>
+    </div>
+
+    <div id="rooms-detail-pane" hidden>
+      <div class="card" id="room-detail-head"></div>
+      <div class="room-3col">
+        <div class="room-col">
+          <h3 style="font-size:14.5px">房间成员</h3>
+          <div id="room-members-list"></div>
+          <div id="room-invite-direct-row" style="margin-top:12px" hidden>
+            <div class="muted" style="font-size:11.5px;margin-bottom:5px">直接邀请站内玩家（用户名 / 昵称 / SteamID）</div>
+            <div class="row" style="gap:6px">
+              <input id="room-invite-input" placeholder="输入用户名或昵称" style="flex:1;min-width:0;padding:6px 8px;font-size:12px">
+              <button type="button" class="btn ghost" id="room-invite-send" style="padding:6px 10px;font-size:12px">邀请</button>
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <button type="button" class="btn ghost" id="room-mates-btn" style="width:100%;font-size:12.5px">🔍 匹配站内合适搭子</button>
+            <div id="room-mates-out"></div>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+          <h3 style="font-size:14.5px;margin-bottom:8px">全队联机选游推荐</h3>
+          <div class="row" style="gap:6px">
+            <select id="room-rec-strategy" style="flex:1;min-width:0;padding:7px">
+              <option value="least_misery">照顾最低偏好</option>
+              <option value="average">平均满意度</option>
+            </select>
+            <select id="room-rec-ownership" style="flex:1;min-width:0;padding:7px">
+              <option value="any">拥有不限</option>
+              <option value="all_owned">全员已有</option>
+              <option value="partial">部分已有</option>
+              <option value="none">无人拥有</option>
+            </select>
+          </div>
+          <button type="button" class="btn" id="room-rec-btn" style="width:100%;margin-top:8px;font-size:12.5px">生成全队推荐</button>
+          <div id="room-rec-out"></div>
+        </div>
+
+        <div class="room-col">
+          <h3 style="font-size:14.5px;margin-bottom:8px">实时讨论与 AI 组队参谋</h3>
+          <div id="room-messages" class="room-messages"></div>
+          <div style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px">
+            <div class="row" style="gap:6px">
+              <input id="room-chat-input" placeholder="输入房间聊天消息（回车发送）" style="flex:1;min-width:0">
+              <button type="button" class="btn ghost" id="room-chat-send">发送消息</button>
+            </div>
+            <div style="margin-top:10px;padding:10px;border-radius:10px;background:rgba(34,211,166,.06);border:1px solid rgba(34,211,166,.28)">
+              <div class="muted" style="font-size:11.5px;margin-bottom:6px">向 AI 参谋提要求（可留空自动按全队口味推荐，或点快捷要求 / 自己输入）：</div>
+              <div class="chips" style="margin-top:0;margin-bottom:8px">
+                <button type="button" class="chip" data-room-ai-chip="推荐合作生存游戏">合作生存</button>
+                <button type="button" class="chip" data-room-ai-chip="轻松种田建造，不要恐怖">轻松种田建造</button>
+                <button type="button" class="chip" data-room-ai-chip="15美元以内高口碑联机">15刀内低价</button>
+                <button type="button" class="chip" data-room-ai-chip="配置亲民优化稳定，不要卡顿">配置亲民优化好</button>
+                <button type="button" class="chip" data-room-ai-chip="大家都有、不用新买的游戏">全员已有</button>
+              </div>
+              <div class="row" style="gap:6px">
+                <input id="room-ai-prompt" placeholder="例如：推荐合作生存游戏，预算15美元以内，不要恐怖" style="flex:1;min-width:0">
+                <button type="button" class="btn" id="room-ai-advise-btn">🤖 呼叫 AI 组队参谋</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="room-col">
+          <h3 style="font-size:14.5px;margin-bottom:8px">实时候选投票与过半锁定</h3>
+          <div id="room-lock-box"></div>
+          <div class="row" style="gap:6px;margin-bottom:8px">
+            <input id="room-cand-search" placeholder="输入游戏名或 AppID 加入投票" style="flex:1;min-width:0;padding:7px 10px">
+            <button type="button" class="btn ghost" id="room-add-cand-btn" style="padding:7px 12px">添加</button>
+          </div>
+          <div id="room-candidates"></div>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="card">
-      <h2>为什么这样分工：MapReduce 与 Spark 的边界</h2>
-      <p class="muted">
-        <b>MapReduce 承担"重且一次性"的图构建</b>：MR1 清洗去重、MR2 标签共现、
-        MR3 关联规则、MR4 倒排索引 + 全对相似度。这些作业扫描全量数据、
-        不需要迭代，MR 的"一次落盘"特性反而是优势 —— 结果直接成为 Hive 外部表的数据源。
-      </p>
-      <p class="muted" style="margin-top:10px">
-        <b>Spark 承担"迭代型"算法</b>：ALS 需要 10~20 轮交替求解，
-        PageRank / 连通分量需要多轮消息传播。MapReduce 每轮都要落 HDFS 再读回，
-        I/O 是计算本身的数倍；Spark 用内存缓存 + lineage，迭代开销几乎只剩计算。
-        这就是选型边界的量化依据，不是"哪个新就用哪个"。
-      </p>
+  <!-- ============ AI 选游顾问 ============ -->
+  <section class="view" id="v-assistant">
+    <div class="ai-layout">
+      <aside class="ai-sidebar">
+        <button type="button" class="btn" id="ai-new-btn" style="width:100%">+ 新建选游对话</button>
+        <div id="ai-model-badge" class="badge" style="white-space:normal;line-height:1.4">检测模型配置…</div>
+        <div class="muted" style="font-size:11.5px">历史会话</div>
+        <div id="ai-session-list" class="ai-sess-list"></div>
+      </aside>
+      <div class="ai-main">
+        <div class="row" style="justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line)">
+          <div class="chips" style="margin-top:0">
+            <button type="button" class="chip" data-ai-prompt="CS2 的外挂和掉帧情况怎么样？">CS2 优化与外挂口碑</button>
+            <button type="button" class="chip" data-ai-prompt="对比一下星露谷物语和 Rust 的联机体验">星露谷 vs Rust 对比</button>
+            <button type="button" class="chip" data-ai-prompt="推荐 20 美元以内适合双人联机建造的游戏">20刀内双人建造推荐</button>
+            <button type="button" class="chip" data-ai-prompt="帮我建一个3人周末合作开黑房间，预算15美元以内">一键生成组队草稿</button>
+          </div>
+          <span class="muted" id="ai-tool-status" style="font-size:12px"></span>
+        </div>
+        <div id="ai-messages" class="ai-messages">
+          <div class="empty">向我提问选游建议、多游戏对比或某款游戏的真实玩家口碑，所有评价均附带可核查的原话与评论编号。</div>
+        </div>
+        <form id="ai-chat-form" class="row" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">
+          <input id="ai-input" placeholder="输入你的选游需求，例如：预算15美元以内、配置一般能流畅联机玩什么？" style="flex:1">
+          <button type="submit" class="btn" id="ai-send-btn">发送提问</button>
+        </form>
+      </div>
     </div>
+  </section>
 
-    <div class="card">
-      <h2>推荐算法的可解释性</h2>
-      <p class="muted">
-        纯协同过滤只能给出"相似用户也喜欢"，无法解释原因。
-        本系统把每条推荐回溯成图谱路径：
-      </p>
-      <p class="muted" style="margin-top:10px;padding:12px 16px;
-         background:var(--panel2);border-radius:9px;border-left:3px solid var(--acc2)">
-        玩过《Rust》 → 共享标签 <b>Survival / Open World / Crafting</b>
-        → 推荐《Raft》，加权 Jaccard <b>0.60</b>
-      </p>
-      <p class="muted" style="margin-top:10px">
-        这条路径同时给出了<b>召回依据</b>（哪些标签贡献了相似度）和
-        <b>可验证性</b>（标签是真实的社区标签，不是模型黑盒）。
-      </p>
-    </div>
+  <!-- ============ 个人中心 ============ -->
+  <section class="view" id="v-profile">
+    <div id="profile-root"></div>
   </section>
 
 </main>
 
 <footer>
-  玩伴图谱 PlayMate Graph · Hadoop MapReduce + Hive + HBase + Spark · 数据来源 Steam 公开接口及 EGData
+  玩伴图谱 PlayMate Graph · Hadoop MapReduce + Hive + HBase + Spark · 数据来源 Steam 公开接口
 </footer>
+</div>
+
+<dialog id="create-room-dialog" aria-labelledby="create-room-title">
+  <h2 id="create-room-title" style="font-size:17px;margin-bottom:14px">创建公开组队房间（免审核加入）</h2>
+  <form id="create-room-form">
+    <div class="auth-field"><label>房间名称</label><input name="title" required minlength="2" maxlength="60" placeholder="例如：周五晚合作生存开黑"></div>
+    <div class="row">
+      <div class="auth-field" style="flex:1"><label>人数上限</label><select name="max_members"><option value="2">2 人</option><option value="3">3 人</option><option value="4" selected>4 人</option></select></div>
+      <div class="auth-field" style="flex:1"><label>预算上限 (USD)</label><input name="budget_usd" type="number" min="0" step="0.5" placeholder="不限"></div>
+      <div class="auth-field" style="flex:1"><label>常玩时段</label><select name="schedule_slot"><option value="evening">晚上 (工作日)</option><option value="weekend">周末为主</option><option value="flexible">时间灵活</option><option value="late_night">深夜</option></select></div>
+    </div>
+    <div class="auth-field"><label>目标玩法标签（英文逗号分隔）</label><input name="target_tags" placeholder="Co-op, Survival, Action"></div>
+    <div class="auth-field"><label>房间说明</label><input name="description" maxlength="300" placeholder="如：配置一般，希望找轻松不肝的合作游戏"></div>
+    <div class="auth-field"><label>初始候选游戏 AppID（选填，逗号分隔）</label><input name="candidate_appids" placeholder="例如：413150,252490"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:12px">
+      <button type="button" class="btn ghost" id="create-room-cancel">取消</button>
+      <button type="submit" class="btn">创建并进入</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="user-profile-dialog" aria-labelledby="user-profile-title">
+  <div class="up-head">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span id="up-avatar" class="user-avatar" style="width:42px;height:42px;font-size:17px">?</span>
+      <div>
+        <h2 id="user-profile-title" style="font-size:17px;margin:0">玩家主页</h2>
+        <div id="up-sub" class="muted" style="font-size:12px;margin-top:2px"></div>
+      </div>
+    </div>
+    <button type="button" class="btn ghost" id="user-profile-close">关闭</button>
+  </div>
+  <div id="user-profile-body" style="margin-top:12px"></div>
+</dialog>
 
 <dialog id="review-dialog" aria-labelledby="review-title">
   <div class="review-head">
@@ -506,15 +781,6 @@
     <label class="muted">排序 <select id="review-sort"><option value="helpful">最有帮助</option><option value="recent">最新发布</option></select></label>
   </div>
   <div id="review-content" aria-live="polite"></div>
-</dialog>
-
-<dialog id="epic-dialog" aria-labelledby="epic-title">
-  <div class="epic-head"><div><h2 id="epic-title">Epic 商店价格与评价</h2>
-    <p class="muted" style="margin-top:5px">价格按地区查询；社区评论与媒体评论分别标明来源。</p></div>
-    <button type="button" class="btn ghost" id="epic-close">关闭</button></div>
-  <label class="muted" style="display:block;margin-top:15px">价格地区
-    <select id="epic-country"><option value="CN">中国（人民币）</option><option value="US">美国（美元）</option></select></label>
-  <div id="epic-content" aria-live="polite"></div>
 </dialog>
 
 <dialog id="game-detail-dialog" aria-labelledby="game-detail-title">
@@ -617,17 +883,17 @@ async function loadOverview(){
       <div class="stat"><b>${d.similar_edges.toLocaleString()}</b><i>相似边</i></div>
       <div class="stat"><b>${d.rules.toLocaleString()}</b><i>关联规则</i></div>
       <div class="stat"><b>${(d.coop_ratio*100).toFixed(1)}%</b><i>可联机占比</i></div>`;
-    $("a-games").textContent = d.games.toLocaleString();
-    $("a-tags").textContent = d.tags.toLocaleString();
-    $("a-edges").textContent = d.similar_edges.toLocaleString();
-    $("a-rules").textContent = d.rules.toLocaleString();
-    $("a-coop").textContent = (d.coop_ratio*100).toFixed(1) + "%";
   }catch(e){
     $("stats").innerHTML = `<div class="stat"><b style="color:var(--bad)">离线</b><i>API 未连接</i></div>`;
   }
 }
 
 /* ---------------- 渲染一张游戏卡片 ---------------- */
+function gameTitle(game){
+  return game.name_zh && !game.name.includes(game.name_zh)
+    ? game.name_zh + ' · ' + game.name : game.name;
+}
+
 function gameCard(it, i, opts={}){
   const tags = (it.tags || []).slice(0, 6).map(t=>{
     const share = (it.shared_tags || []).includes(t);
@@ -652,12 +918,15 @@ function gameCard(it, i, opts={}){
   <div class="item">
     <div class="rank">${i+1}</div>
     <div class="meta">
-      <div class="name">${esc(it.name)} ${badges.join(" ")}</div>
+      <div class="name">${esc(gameTitle(it))} ${badges.join(" ")}</div>
       <div class="sub">${rate}${it.reason ? " · " + esc(it.reason) : ""}</div>
       <div class="tags">${tags}</div>
       ${extra}
-      <button type="button" class="review-trigger" data-review-appid="${esc(it.appid)}" data-review-name="${esc(it.name)}">查看真实玩家评论 ↗</button>
-      <button type="button" class="epic-trigger" data-epic-appid="${esc(it.appid)}" data-epic-name="${esc(it.name)}">Epic 价格与评价 ↗</button>
+      <div class="row" style="margin-top:8px;gap:8px">
+        <button type="button" class="review-trigger" style="margin-top:0" data-review-appid="${esc(it.appid)}" data-review-name="${esc(it.name)}">查看真实玩家评论 ↗</button>
+        <button type="button" class="review-trigger pmg-mark-state" style="margin-top:0;color:var(--acc)" data-appid="${esc(it.appid)}" data-status="wishlist">❤ 想玩</button>
+        <button type="button" class="review-trigger pmg-mark-state" style="margin-top:0;color:var(--dim)" data-appid="${esc(it.appid)}" data-status="ignored">🚫 不感兴趣</button>
+      </div>
     </div>
     ${score}
   </div>`;
@@ -679,12 +948,11 @@ async function doSearch(){
       <div class="item" style="cursor:pointer" onclick="loadRec(${g.appid})">
         <div class="rank">${i+1}</div>
         <div class="meta">
-          <div class="name">${esc(g.name)}</div>
+          <div class="name">${esc(gameTitle(g))}</div>
           <div class="sub">${g.release_year||""} ${
             g.positive_rate!=null?`· ${(g.positive_rate*100).toFixed(0)}% 好评`:""}</div>
           <div class="tags">${(g.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
           <button type="button" class="review-trigger" data-review-appid="${esc(g.appid)}" data-review-name="${esc(g.name)}">查看真实玩家评论 ↗</button>
-          <button type="button" class="epic-trigger" data-epic-appid="${esc(g.appid)}" data-epic-name="${esc(g.name)}">Epic 价格与评价 ↗</button>
         </div>
         <div class="score"><b style="font-size:12px">推荐 →</b></div>
       </div>`).join("") + `</div>`;
@@ -706,7 +974,6 @@ async function loadRec(appid){
         <h2>种子：《${esc(d.seed.name)}》</h2>
         <div class="tags">${d.seed.tags.map(t=>`<span class="tag share">${esc(t)}</span>`).join("")}</div>
         <button type="button" class="review-trigger" data-review-appid="${esc(d.seed.appid)}" data-review-name="${esc(d.seed.name)}">查看真实玩家评论 ↗</button>
-        <button type="button" class="epic-trigger" data-epic-appid="${esc(d.seed.appid)}" data-epic-name="${esc(d.seed.name)}">Epic 价格与评价 ↗</button>
         <p class="muted" style="margin-top:12px">
           融合权重 α=${w.content}（内容） β=${w.graph}（图谱） γ=${w.quality}（质量）
           · 耗时 ${j.meta.cost_ms} ms
@@ -727,39 +994,49 @@ async function loadRec(appid){
   }
 }
 
-async function loadPersonalRec(){
-  const uid = $("personal-uid").value.trim();
+let personalRequest = 0;
+async function loadPersonalRec(example){
+  const request = ++personalRequest;
+  const uid = example || $("personal-uid").value.trim();
+  const demo = /^synthetic-u\d+$/.test(uid);
   const out = $("personal-out");
   if(!uid){
-    out.innerHTML = '<div class="card"><div class="err">请输入用户 ID</div></div>';
+    out.innerHTML = '<div class="card"><div class="err">请输入 SteamID64 或个人主页链接</div></div>';
     return;
   }
-  out.innerHTML = '<div class="card"><div class="loading">融合推荐中…</div></div>';
+  out.innerHTML = `<div class="card"><div class="loading">${demo ? '正在生成演示推荐…' : '正在读取公开游戏库并计算推荐…'}</div></div>`;
   try{
-    const j = await api(`/api/recommend/user/${encodeURIComponent(uid)}?topk=12`);
+    const path = demo ? `/api/recommend/user/${encodeURIComponent(uid)}?topk=12`
+                      : `/api/recommend/steam?account=${encodeURIComponent(uid)}&topk=12`;
+    const j = await api(path);
+    if(request !== personalRequest) return;
     const d = j.data;
     const w = d.explain.weights;
+    const labels = {als:'ALS', content:'标签偏好', graph:'图谱相似度', pagerank:'PageRank', popularity:'评论热度'};
+    const weightText = Object.entries(w).map(([name,value])=>`${labels[name]} ${Math.round(value*100)}%`).join(' · ');
+    const summary = demo ? `合成演示玩家 · 已玩 ${d.owned_games} 款 · Spark ALS 覆盖 ${d.explain.als_users} 名演示玩家`
+      : `公开游戏库 ${d.owned_games} 款 · 本站收录 ${d.matched_games} 款 · ${d.use_playtime ? '按 '+d.seed_games+' 款游戏的游玩时长计算偏好' : '没有可用的游玩时长，按已拥有的游戏估计偏好'}`;
     out.innerHTML = `
       <div class="card">
         <h2>${esc(d.user_id)} 的个人推荐</h2>
-        <p class="muted">已玩 ${d.owned_games} 款 · 候选 ${d.candidate_count} 款 · Spark ALS 覆盖 ${d.explain.als_users} 名用户 · 耗时 ${j.meta.cost_ms} ms</p>
+        <p class="muted">${esc(summary)} · 候选 ${d.candidate_count} 款</p>
         <div class="tags">${d.profile_tags.map(t=>`<span class="tag share">${esc(t)}</span>`).join("")}</div>
-        <p class="muted" style="margin-top:12px">融合权重：ALS ${w.als} · 内容 ${w.content} · 图谱 ${w.graph} · PageRank ${w.pagerank}。下方分数均已归一化至 0–1；${esc(d.explain.note)}。</p>
+        <p class="muted" style="margin-top:12px">推荐权重 · ${esc(weightText)}${demo ? '。'+esc(d.explain.note) : '。已排除游戏库中的游戏'}。</p>
       </div>
       <div class="card">
         <h2>推荐结果 Top ${d.items.length}</h2>
         <div class="list">${d.items.length ? d.items.map((it,i)=>{
           const s = it.signals;
-          const detail = `<div class="tags" aria-label="四路分数">
-            <span class="tag">ALS ${s.als.toFixed(3)}</span>
-            <span class="tag">内容 ${s.content.toFixed(3)}</span>
-            <span class="tag">图谱 ${s.graph.toFixed(3)}</span>
-            <span class="tag">PageRank ${s.pagerank.toFixed(3)}</span>
-          </div>`;
+          const reviews = s.popularity == null ? '' : (it.review_total > 0
+            ? `<span class="tag">采集时有 ${it.review_total.toLocaleString('zh-CN')} 条评论</span>`
+            : '<span class="tag">暂无评论数记录</span>');
+          const detail = `<div class="tags" aria-label="推荐分数">${Object.keys(w).map(name=>
+            `<span class="tag">${labels[name]} ${s[name].toFixed(3)}</span>`).join('')}${reviews}</div>`;
           return gameCard(it,i,{extra:detail});
         }).join("") : '<div class="empty">没有可推荐的游戏</div>'}</div>
       </div>`;
   }catch(e){
+    if(request !== personalRequest) return;
     out.innerHTML = `<div class="card"><div class="err">个人推荐失败：${esc(e.message)}</div></div>`;
   }
 }
@@ -893,8 +1170,8 @@ function updateTeam(){
   $("team-submit").textContent = '推荐一起玩的游戏';
   $("team-status").textContent = teamSelected.size < 2 ? '请至少选择两名玩家。' : '队伍已就绪，点击推荐查看结果。';
   $("team-strategy-help").textContent = $("team-strategy").value === 'average'
-    ? '按所有成员的个人偏好分取平均，让团队整体更喜欢。'
-    : '以队伍中最低的个人偏好分排序，尽量照顾口味最不同的成员。';
+    ? '按有偏好记录的成员个人分取平均。'
+    : '优先推荐每个有偏好记录的成员都可能感兴趣的游戏。';
   $("team-picked").innerHTML = [...teamSelected].map(uid=>{
     const p = TEAM.players.find(x=>x.user_id===uid);
     return `<button type="button" class="chip on" data-remove="${esc(uid)}" aria-label="移除${esc(p.name)}">${esc(p.name)} ×</button>`;
@@ -936,26 +1213,41 @@ async function loadTeamPlayers(){
 async function doTeamRecommend(){
   if(teamSelected.size<2 || teamSelected.size>4) return;
   const version = ++teamVersion;
-  const params = new URLSearchParams({user_ids:[...teamSelected].join(','),strategy:$("team-strategy").value,topk:'10'});
+  const params = new URLSearchParams({
+    user_ids:[...teamSelected].join(','), strategy:$("team-strategy").value,
+    ownership:$("team-ownership").value, topk:'10',
+  });
   $("team-submit").disabled = true;
   $("team-submit").textContent = '正在推荐…';
-  $("team-status").textContent = '正在查找共同游戏并计算每位成员的偏好…';
+  $("team-status").textContent = '正在分析队伍口味并查找联机游戏…';
   $("team-out").innerHTML = '';
   try{
     const j = await api('/api/recommend/team?' + params);
     if(version !== teamVersion) return;
     const d = j.data;
-    $("team-status").textContent = `共同游戏 ${d.common_games} 款，其中 ${d.candidate_count} 款标记支持联机。`;
+    $("team-status").textContent = `找到 ${d.candidate_count} 款符合条件的联机游戏。`;
+    const teamTags = d.team_tags.length
+      ? `<div class="chips" aria-label="队伍的共同偏好">${d.team_tags.map(t=>
+        `<span class="chip">${esc(t.tag)} · ${t.member_count} 人</span>`).join('')}</div>`
+      : '<p class="muted">还没有可归纳的共同标签，结果会参考各成员已有的偏好。</p>';
+    const empty = !d.profile_count
+      ? '所选成员暂无足够的偏好记录，请试试其他玩家。'
+      : d.ownership === 'any'
+        ? '没有找到与队伍口味相关的联机游戏，可以试试其他成员。'
+        : '当前拥有情况里没有合适的联机游戏，可以换一个筛选条件。';
     const body = d.items.length ? `<div class="list">${d.items.map((it,i)=>gameCard(it,i,{
       scoreLabel: d.strategy==='average'?'团队平均偏好':'最低个人偏好',
-      extra:`<div class="sub" style="margin-top:10px">平均偏好 ${it.average_score.toFixed(3)} · 最低偏好 ${it.min_score.toFixed(3)}</div>
+      extra:`<div class="sub" style="margin-top:10px">
+          <span class="badge ${it.owner_count ? 'coop' : ''}">${it.owner_count}/${d.user_ids.length} 人已拥有</span>
+          平均偏好 ${it.average_score.toFixed(3)} · 最低偏好 ${it.min_score.toFixed(3)}
+        </div>
         <div class="team-members">${it.members.map(m=>`<div>
-          <div class="sub">${esc(m.name)} <b>${m.score.toFixed(3)}</b></div>
-          <progress max="1" value="${m.score}" aria-label="${esc(m.name)}的标签偏好分"></progress>
-          <div class="sub">${m.shared_tags.length?'偏好关联：'+m.shared_tags.map(esc).join(' / '):'暂无共同偏好标签'}</div>
+          <div class="sub"><b>${esc(m.name)}</b> · ${m.owned?'已有':'未拥有'}${m.score===null?'':' · '+m.score.toFixed(3)}</div>
+          ${m.score===null?'':`<progress max="1" value="${m.score}" aria-label="${esc(m.name)}的标签偏好分"></progress>`}
+          <div class="sub">${m.shared_tags.length?'偏好关联：'+m.shared_tags.map(esc).join(' / '):m.score===null?'暂无偏好记录':'没有匹配标签'}</div>
         </div>`).join('')}</div>`
-    })).join('')}</div>` : `<div class="empty">${d.common_games?'共同游戏中没有标记支持联机的游戏。':'这些玩家暂时没有共同的游戏。'}<br>可以移除一位成员、换一名玩家，或试试上方的同好队。</div>`;
-    $("team-out").innerHTML = `<div class="card"><h2>一起玩的游戏 · ${d.items.length} 款</h2><p class="muted">所有候选都在 ${d.user_ids.length} 名成员的模拟游戏库中；分数由游戏库标签偏好计算。</p>${body}</div>`;
+    })).join('')}</div>` : `<div class="empty">${empty}</div>`;
+    $("team-out").innerHTML = `<div class="card"><h2>队伍偏好与联机推荐</h2>${teamTags}${body}</div>`;
   }catch(e){
     if(version !== teamVersion) return;
     $("team-status").textContent = '推荐失败，可重试。';
@@ -973,6 +1265,7 @@ $("team-more").onclick=()=>{teamLimit+=48;renderTeamPlayers();};
 $("team-reload").onclick=loadTeamPlayers;
 $("team-clear").onclick=()=>{teamSelected.clear();updateTeam();};
 $("team-strategy").onchange=updateTeam;
+$("team-ownership").onchange=updateTeam;
 $("team-submit").onclick=doTeamRecommend;
 updateTeam();
 
@@ -982,20 +1275,33 @@ let communityActive = null;
 let communityVisible = 15;
 let communityVersion = 0;
 
+function communityGameMatch(games, query){
+  const words = query.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu);
+  if(!words) return null;
+  return games.find(g => g.keys.some(key => words.every(word => key.includes(word))));
+}
+
+function showCommunityMatch(game){
+  const button = $("community-match");
+  if(!button) return;
+  button.hidden = !game;
+  button.dataset.communityGame = game ? game.appid : '';
+  button.textContent = game ? '查看匹配游戏：' + gameTitle(game) + ' →' : '';
+}
+
 function renderCommunityList(){
   if(!COMMUNITIES) return;
-  const typed = $("community-search").value.trim().toLowerCase();
-  const q = typed === 'cs2' ? 'counter-strike 2' : typed;
-  const rows = COMMUNITIES.communities.filter(c=>
-    [c.id,...c.top_tags].join(" ").toLowerCase().includes(q) ||
-    c.search_games.some(g=>g.name.toLowerCase().includes(q)));
-  $("community-list").innerHTML = rows.slice(0,communityVisible).map(c=>`
+  const q = $("community-search").value.trim().toLowerCase();
+  const rows = COMMUNITIES.communities.map(c=>({c, game:q && communityGameMatch(c.search_games, q)}))
+    .filter(({c, game})=>game || [c.id,...c.top_tags].join(" ").toLowerCase().includes(q));
+  showCommunityMatch(rows.find(({c})=>c.id===communityActive)?.game);
+  $("community-list").innerHTML = rows.slice(0,communityVisible).map(({c, game})=>`
     <button type="button" class="community-row" data-community="${esc(c.id)}"
       aria-pressed="${c.id===communityActive}">
       <strong>社区 #${c.rank} · ${c.size} 款游戏</strong>
       <small>${c.top_tags.map(esc).join(' / ') || '暂无标签'}</small>
-      <small>${q && c.search_games.find(g=>g.name.toLowerCase().includes(q))
-        ? '匹配游戏：'+esc(c.search_games.find(g=>g.name.toLowerCase().includes(q)).name)
+      <small>${game
+        ? '匹配游戏：'+esc(gameTitle(game))
         : '代表游戏：'+esc(c.top_games[0]?.name || '暂无')}</small>
     </button>`).join("") || '<div class="empty">没有匹配的社区</div>';
   $("community-list").querySelectorAll('[data-community]').forEach(button=>
@@ -1032,12 +1338,10 @@ async function loadCommunity(id){
     const j = await api(`/api/graph/community/${encodeURIComponent(id)}?graph_limit=32`);
     if(version !== communityVersion) return;
     const d = j.data;
-    const typed = $("community-search").value.trim().toLowerCase();
-    const q = typed === 'cs2' ? 'counter-strike 2' : typed;
-    const matched = q ? d.search_games.find(g=>g.name.toLowerCase().includes(q)) : null;
+    const matched = communityGameMatch(d.search_games, $("community-search").value.trim());
     $("community-detail").innerHTML = `
       <h3>社区 #${d.rank} · ${d.size} 款游戏</h3>
-      ${matched ? `<button type="button" class="btn ghost" data-community-game="${esc(matched.appid)}" style="margin-top:10px">查看匹配游戏：${esc(matched.name)} →</button>` : ''}
+      <button type="button" id="community-match" class="btn ghost" data-community-game="" style="margin-top:10px" hidden></button>
       <p class="muted" style="margin-top:7px">社区内 ${d.internal_edges} 条相似边，跨社区 ${d.boundary_edges} 条相似边。图中展示 ${d.sample_size} 款${d.graph_sampled?'代表':'全部'}游戏和它们之间的关系。</p>
       <div class="tags">${d.top_tags.map(t=>`<span class="tag share">${esc(t)}</span>`).join('')}</div>
       <div id="community-graph" aria-label="社区游戏关系图"></div>
@@ -1047,6 +1351,7 @@ async function loadCommunity(id){
         <button type="button" class="chip" data-community-game="${esc(g.appid)}">
           ${esc(g.name)} · ${g.pagerank.toFixed(2)} / ${g.degree}
         </button>`).join('')}</div>`;
+    showCommunityMatch(matched);
     const drawnEdges = drawCommunityGraph(d.graph);
     $("community-graph-note").textContent =
       `蓝色为 PageRank 最高的核心游戏，绿色为其他高排名游戏。图中显示样本内部 ${d.graph.edges.length} 条边里最有代表性的 ${drawnEdges} 条。拖动旋转、滚轮缩放、悬停看全名，点击游戏点查看详情；空间位置仅用于展示。`;
@@ -1067,6 +1372,7 @@ $("community-search").oninput=()=>{
   const buttons=[...$("community-list").querySelectorAll('[data-community]')];
   if(!buttons.length){
     communityActive=null;
+    communityVersion++;
     $("community-detail").innerHTML='<div class="empty">没有匹配的社区</div>';
   }else if(!buttons.some(button=>button.dataset.community===communityActive))
     buttons[0].click();
@@ -1110,7 +1416,7 @@ async function doKgSearch(){
   try{
     const j = await api("/api/search?q=" + encodeURIComponent(q) + "&limit=6");
     $("kg-pick").innerHTML = j.data.map(g=>
-      `<span class="chip" onclick="loadGraph(${g.appid})">${esc(g.name)}</span>`).join("")
+      `<span class="chip" onclick="loadGraph(${g.appid})">${esc(gameTitle(g))}</span>`).join("")
       || `<div class="empty">没有匹配结果</div>`;
   }catch(e){
     $("kg-pick").innerHTML = `<div class="err">${esc(e.message)}</div>`;
@@ -1121,13 +1427,15 @@ async function doKgSearch(){
 loadOverview();
 loadTags();
 loadUsers();
-$("seed-input").addEventListener("keydown", e=>{ if(e.key==="Enter") doSearch(); });
-$("kg-input").addEventListener("keydown", e=>{ if(e.key==="Enter") doKgSearch(); });
+$("seed-input").addEventListener("keydown", e=>{ if(e.key==="Enter" && !e.isComposing && e.keyCode!==229) doSearch(); });
+$("kg-input").addEventListener("keydown", e=>{ if(e.key==="Enter" && !e.isComposing && e.keyCode!==229) doKgSearch(); });
 $("uid-input").addEventListener("keydown", e=>{ if(e.key==="Enter") doMatch(); });
 </script>
 <script src="/static/catalog.js"></script>
 <script src="/static/graph3d.js"></script>
-<script src="/static/epic.js"></script>
-<script src="/static/trending.js"></script>
+<script src="/static/trending.js?v=steam-board-2"></script>
+<script src="/static/auth-app.js"></script>
+<script src="/static/ai-assistant.js"></script>
+<script src="/static/rooms.js"></script>
 </body>
 </html>

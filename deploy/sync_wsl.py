@@ -41,7 +41,8 @@ def sync(source: Path, target: Path) -> int:
             ):
                 changed += copy(relative)
 
-    for pattern in ("raw/kg_*", "out/*.tsv", "out/review_analysis/summary.json", "out/review_nlp/*.json"):
+    for pattern in ("raw/kg_*", "out/*.tsv", "out/review_analysis/summary.json",
+                    "out/review_nlp/*.json", "out/review_spark/summary.json", "out/review_spark/topics.json"):
         for item in (source / "data").glob(pattern):
             changed += copy(item.relative_to(source), if_newer=True)
     for item in (source / "data/out").glob("*.metrics.txt"):

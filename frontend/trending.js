@@ -1,106 +1,116 @@
-/* Poll the simulated rolling-window leaderboard only while its view is open. */
+/* Read the Spark snapshot while the Steam online board is visible. */
 let trendLoading = false;
 let trendPaused = false;
 let trendLoaded = false;
-let trendSource = 'local';
-let trendRequest = 0;
 
 function trendSparkline(samples){
-  const values = samples.map(Number).filter(Number.isFinite);
-  if(!values.length) return '';
+  if(samples.length < 2) return '';
+  const times = samples.map(sample => Date.parse(sample.at));
+  const values = samples.map(sample => sample.players);
   const low = Math.min(...values), high = Math.max(...values);
-  const range = Math.max(1,high-low);
-  const points = values.map((value,i)=>
-    `${(i*118/Math.max(1,values.length-1)).toFixed(1)},${(29-(value-low)/range*24).toFixed(1)}`).join(' ');
+  const range = Math.max(1, high - low);
+  const duration = Math.max(1, times.at(-1) - times[0]);
+  const points = values.map((value, i) =>
+    `${((times[i] - times[0]) * 118 / duration + 1).toFixed(1)},${(29 - (value - low) / range * 24).toFixed(1)}`).join(' ');
   return `<svg class="trend-spark" viewBox="0 0 120 34" aria-hidden="true">
     <polyline points="${points}" fill="none" stroke="#22d3a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
 function renderTrending(data){
-  const time = new Date(data.as_of).toLocaleTimeString('zh-CN');
-  const isSpark = trendSource === 'spark';
+  const list = document.getElementById('trend-list');
+  const attempt = data.latest_attempt;
+  const time = new Date(attempt.checked_at).toLocaleTimeString('zh-CN');
+  const coverage = data.coverage;
+  const previousRound = coverage && data.as_of !== attempt.checked_at;
+  const interval = data.interval_seconds % 60 === 0 ? `${data.interval_seconds / 60} 分钟` : `${data.interval_seconds} 秒`;
   document.getElementById('trend-metrics').innerHTML = `
-    <span><b>${data.covered_games.toLocaleString()}</b> 款游戏参与模拟</span>
-    <span><b>${data.simulated_events.toLocaleString()}</b> 条窗口内模拟活动</span>
-    <span><b>${data.window_seconds}</b> 秒滑动窗口</span>
-    <span><b>${data.tick_seconds}</b> 秒${isSpark?'目标刷新':'更新'}间隔</span>
-    ${isSpark?`<span><b>${data.age_seconds}</b> 秒事件延迟</span>`:''}`;
-  document.getElementById('trend-status').textContent =
-    `${isSpark?'Spark 窗口':'模拟批次'} ${time} · ${trendPaused?'已暂停自动更新':'自动更新中'}`;
-  document.getElementById('trend-list').innerHTML = data.items.map(item=>{
-    const movement = item.previous_rank>data.items.length ? '<span class="trend-up">新上榜</span>'
-      : item.rank_change>0 ? `<span class="trend-up">↑ ${item.rank_change}</span>`
-      : item.rank_change<0 ? `<span class="trend-down">↓ ${-item.rank_change}</span>`
+    <span><b>${attempt.covered_games} / ${attempt.scheduled_games}</b> 款本轮采集成功</span>
+    <span>目标采集间隔 <b>${interval}</b></span>
+    ${attempt.failed_games ? `<span><b>${attempt.failed_games}</b> 款本轮未取得数据</span>` : ''}`;
+
+  const state = trendPaused ? ' · 自动刷新已暂停' : '';
+  let status = `最近采集 ${time}${state}`;
+  if (!coverage) status = `${time} 这轮没有取得在线人数${state}`;
+  else if (previousRound) {
+    const board = coverage.failed_games ? '最近可用榜单' : '完整榜单';
+    const warning = data.stale ? '（数据已过期）' : '';
+    status = `本轮仅取得 ${attempt.covered_games}/${attempt.scheduled_games} 款数据 · 显示 ${new Date(data.as_of).toLocaleString('zh-CN')} 的${board}${warning}${state}`;
+  }
+  else if (data.stale) {
+    status = `数据已过期 · 显示 ${new Date(data.as_of).toLocaleString('zh-CN')} 的最近可用结果${state}`;
+  } else if (attempt.failed_games) status = `最近采集 ${time} · 部分游戏暂不可用${state}`;
+  document.getElementById('trend-status').textContent = status;
+  list.innerHTML = data.items.map(item => {
+    const movement = item.rank_change > 0 ? `<span class="trend-up">↑ ${item.rank_change}</span>`
+      : item.rank_change < 0 ? `<span class="trend-down">↓ ${-item.rank_change}</span>`
       : '<span class="trend-flat">—</span>';
-    return `<button type="button" class="trend-row" data-trend-appid="${esc(item.appid)}" aria-label="第 ${item.rank} 名，${esc(item.name)}，模拟热度 ${item.heat}，查看游戏详情">
+    const samples = item.trend;
+    const difference = samples.length >= 2 ? item.players - samples.at(-2).players : null;
+    const history = difference === null ? '等待下一次采集' :
+      `${samples.length} 次采样 · 较上次 ${difference > 0 ? '+' : ''}${difference.toLocaleString('zh-CN')} 人`;
+    const sampledAt = new Date(item.observed_at).toLocaleTimeString('zh-CN');
+    const content = `
       <span class="trend-rank">${item.rank}</span>
-      <span><strong>${esc(item.name)}</strong><small>历史采集 CCU ${item.baseline_ccu.toLocaleString()}，仅作模拟基线</small></span>
-      <span>${movement}<small>较上批次</small></span>
-      <span class="trend-heat">${item.heat.toLocaleString()}<small>模拟热度分</small></span>
-      <span class="trend-detail">${trendSparkline(item.trend)}<small>浏览 ${item.simulated_views} · 收藏 ${item.simulated_wishlists} · 开玩 ${item.simulated_plays}</small></span>
-    </button>`;
-  }).join('') || '<div class="empty">暂无可排行的游戏</div>';
+      <span><strong>${esc(item.name)}</strong><small>${sampledAt} 采集</small></span>
+      <span>${movement}<small>${item.previous_rank == null ? '暂无可比名次' : '较上一可比轮'}</small></span>
+      <span class="trend-heat">${item.players.toLocaleString('zh-CN')}<small>${data.stale || previousRound ? '上次在线人数' : '在线人数'}</small></span>
+      <span class="trend-detail">${trendSparkline(samples)}<small>${history}</small></span>
+    `;
+    const label = `第 ${item.rank} 名，${esc(item.name)}，在线 ${item.players} 人`;
+    if(item.catalog_game === false)
+      return `<a class="trend-row" href="https://store.steampowered.com/app/${encodeURIComponent(item.appid)}/" target="_blank" rel="noopener" aria-label="${label}，打开 Steam 商店">${content}</a>`;
+    return `<button type="button" class="trend-row" data-trend-appid="${esc(item.appid)}" aria-label="${label}，查看游戏详情">${content}</button>`;
+  }).join('') || '<div class="empty">暂无排行，等待下一轮 Steam 采集。</div>';
 }
 
 async function loadTrending(){
   if(trendLoading) return;
   trendLoading = true;
-  const source = trendSource;
-  const request = ++trendRequest;
-  document.getElementById('trend-refresh').disabled = true;
-  if(!trendLoaded) document.getElementById('trend-list').innerHTML = '<div class="loading">正在生成模拟活动窗口…</div>';
+  const refresh = document.getElementById('trend-refresh');
+  const list = document.getElementById('trend-list');
+  refresh.disabled = true;
+  if(!trendLoaded) list.innerHTML = '<div class="loading">正在读取 Steam 在线人数快照…</div>';
   try{
-    const response = await api(source==='spark'?'/api/trending/spark?limit=20':'/api/trending?limit=20');
-    if(request !== trendRequest) return;
-    if(response.data.simulation !== true) throw new Error('榜单未标记为模拟数据');
-    if(source==='spark' && response.data.engine !== 'spark_structured_streaming')
-      throw new Error('结果不是 Spark 流式作业产出的数据');
+    const response = await api('/api/trending?limit=20');
+    if(response.data.data_kind !== 'steam_current_players' ||
+       response.data.engine !== 'spark_structured_streaming') throw new Error('榜单来源无法确认');
     renderTrending(response.data);
     trendLoaded = true;
-  }catch(e){
-    if(request !== trendRequest) return;
-    document.getElementById('trend-status').textContent = `热度榜更新失败：${e.message}。可点击“立即刷新”重试。`;
-    if(!trendLoaded) document.getElementById('trend-list').innerHTML =
-      `<div class="empty">${source==='spark'?'请使用完整模式网站（8011），双击 D:\\PlayMateGraph\\启动 Spark 热度榜.cmd，并等待首批计算完成。':'暂时无法加载模拟热度榜'}</div>`;
+  }catch(error){
+    document.getElementById('trend-status').textContent =
+      `暂时无法更新榜单：${error.message}${trendLoaded ? ' · 下方为上次显示的数据' : ''}`;
+    if(!trendLoaded) list.innerHTML =
+      '<div class="empty">请启动「启动 Spark 热度榜」并等待首轮采集完成。</div>';
   }finally{
-    if(request === trendRequest){
-      trendLoading = false;
-      document.getElementById('trend-refresh').disabled = false;
-    }
+    trendLoading = false;
+    refresh.disabled = false;
   }
 }
 
-document.querySelector('nav [data-view="trending"]').addEventListener('click',loadTrending);
-document.querySelectorAll('[data-trend-source]').forEach(button=>button.addEventListener('click',()=>{
-  if(button.dataset.trendSource===trendSource) return;
-  trendSource = button.dataset.trendSource;
-  trendRequest++;
-  trendLoading = false;
-  trendLoaded = false;
-  document.querySelectorAll('[data-trend-source]').forEach(item=>
-    item.setAttribute('aria-pressed',String(item.dataset.trendSource===trendSource)));
-  document.getElementById('trend-engine-note').textContent = trendSource==='spark'
-    ? 'Spark 模式：请使用完整模式网站（8011），再启动 D:\\PlayMateGraph\\启动 Spark 热度榜.cmd；独立进程以事件时间窗口和检查点计算，首次结果可能需要几十秒。'
-    : '单机模式：页面请求时生成模拟批次并聚合，不需要额外进程。';
-  document.getElementById('trend-chart-note').textContent = trendSource==='spark'
-    ? '小折线展示最近若干 Spark 批次的窗口热度。'
-    : '小折线展示每 5 秒的模拟热度。';
-  document.getElementById('trend-metrics').innerHTML = '';
-  document.getElementById('trend-list').innerHTML = '<div class="loading">正在加载所选计算方式…</div>';
-  loadTrending();
-}));
+const trendTab = document.querySelector('nav [data-view="trending"]');
+trendTab.addEventListener('click',loadTrending);
 document.getElementById('trend-refresh').addEventListener('click',loadTrending);
 document.getElementById('trend-pause').addEventListener('click',()=>{
   trendPaused = !trendPaused;
-  document.getElementById('trend-pause').textContent = trendPaused?'继续更新':'暂停更新';
-  document.getElementById('trend-status').textContent = trendPaused?'已暂停自动更新':'自动更新中';
+  document.getElementById('trend-pause').textContent = trendPaused ? '继续更新' : '暂停更新';
   if(!trendPaused) loadTrending();
+  else {
+    const status = document.getElementById('trend-status');
+    if (!status.textContent.includes('自动刷新已暂停')) status.textContent += ' · 自动刷新已暂停';
+  }
 });
-document.getElementById('trend-list').addEventListener('click',e=>{
-  const item=e.target.closest('[data-trend-appid]');
+document.getElementById('trend-list').addEventListener('click',event=>{
+  const item = event.target.closest('[data-trend-appid]');
   if(item) openGameDetail(item.dataset.trendAppid);
 });
 window.setInterval(()=>{
-  if(!trendPaused && !document.hidden && document.querySelector('nav [data-view="trending"]').classList.contains('on'))
+  if(!trendPaused && !document.hidden && trendTab.classList.contains('on'))
     loadTrending();
-},5000);
+},10000);
+
+function openLinkedTrend(){
+  if(window.location.hash === '#trending') trendTab.click();
+}
+
+window.addEventListener('hashchange', openLinkedTrend);
+openLinkedTrend();
