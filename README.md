@@ -20,7 +20,7 @@
 
 Steam 游戏、评论、目录价格和榜单在线人数来自实际采集。组队演示使用合成玩家画像和游玩交互。
 
-论坛管理员通过服务端环境变量 `PLAYMATE_ADMIN_USERNAMES` 配置，填写一个或多个已注册用户名，以逗号分隔。也可写入项目根目录或其上一级目录的 `.env`。管理员接口包括：`GET /api/admin/community/posts` 管理帖子，`PUT /api/admin/community/posts/{id}/status` 发布、隐藏或移除帖子，`PUT /api/admin/community/posts/{id}/feature` 设置人工推流及有效小时数，`GET /api/admin/community/reports` 查看举报，`POST /api/admin/community/reports/{id}/resolve` 驳回举报或隐藏、移除、恢复对应帖子。举报用户只能提交待审核线索，帖子是否处理由管理员决定。
+论坛管理员通过服务端环境变量 `PLAYMATE_ADMIN_USERNAMES` 配置，填写一个或多个已注册用户名，以逗号分隔。也可写入项目根目录或其上一级目录的 `.env`。访问 `/admin` 可使用管理员账号登录可视化管理台，查看和处理举报、管理帖子状态、设置或取消人工推流；API 文档仍可通过 `/docs` 查看。对应接口包括：`GET /api/admin/community/posts` 管理帖子，`PUT /api/admin/community/posts/{id}/status` 发布、隐藏或移除帖子，`PUT /api/admin/community/posts/{id}/feature` 设置人工推流及有效小时数，`GET /api/admin/community/reports` 查看举报，`POST /api/admin/community/reports/{id}/resolve` 驳回举报或隐藏、移除、恢复对应帖子。举报用户只能提交待审核线索，帖子是否处理由管理员决定。
 
 ## 数据与实验结果
 

@@ -395,6 +395,13 @@ def graph(appid: str, depth: int = Query(2, ge=1, le=3),
 if os.path.isdir(FRONTEND_DIR):
     app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
 
+    @app.get("/admin")
+    def community_admin_page():
+        admin_html = os.path.join(FRONTEND_DIR, "admin.html")
+        if os.path.exists(admin_html):
+            return FileResponse(admin_html, media_type="text/html; charset=utf-8")
+        return JSONResponse({"ok": False, "error": "frontend/admin.html 不存在"}, status_code=404)
+
     @app.get("/")
     def index():
         idx = os.path.join(FRONTEND_DIR, "index.html")
