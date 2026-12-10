@@ -36,6 +36,7 @@ from review_analysis import router as review_analysis_router
 from routers.auth import router as auth_router
 from routers.assistant import router as assistant_router
 from routers.rooms import router as rooms_router
+from routers.community import router as community_router
 from db import ensure_db_ready
 from rate_limit import is_rate_limit_enabled
 from reviews import ReviewUnavailable, get_reviews
@@ -54,6 +55,7 @@ app.include_router(review_analysis_router)
 app.include_router(auth_router)
 app.include_router(assistant_router)
 app.include_router(rooms_router)
+app.include_router(community_router)
 
 MAX_REQUEST_BODY_BYTES = 1_048_576  # 1 MiB safety limit for JSON/form requests
 

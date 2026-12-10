@@ -275,6 +275,18 @@
   .rt-dot.on{background:var(--acc2)}
   .btn.danger{border-color:rgba(255,107,107,.5);color:var(--bad)}
   .btn.danger:hover{background:rgba(255,107,107,.12)}
+  .community-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start}
+  .community-post{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:17px;margin-top:12px}
+  .community-post h3{margin:0 0 8px;font-size:17px;line-height:1.45}
+  .community-post-body{white-space:pre-wrap;line-height:1.7;font-size:13.5px;overflow-wrap:anywhere}
+  .community-meta{font-size:11.5px;color:var(--dim);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .community-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .community-actions button{font-size:12px;padding:6px 10px}
+  .community-comments{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+  .community-comment{font-size:12px;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.6}
+  .community-form textarea{min-height:125px;resize:vertical}
+  .community-filter[aria-pressed="true"]{border-color:var(--acc2);color:var(--acc2)}
+  @media(max-width:850px){.community-layout{grid-template-columns:1fr}}
   @media(max-width:1100px){.room-3col{grid-template-columns:1fr}.ai-layout{grid-template-columns:1fr}.ai-sidebar{height:auto}}
 </style>
 </head>
@@ -363,6 +375,7 @@
 </header>
 
 <nav>
+  <button data-view="community">📰 社区推荐</button>
   <button data-view="rooms">🎮 组队大厅</button>
   <button data-view="assistant">🤖 AI 选游顾问</button>
   <button data-view="profile">👤 个人中心</button>
@@ -377,6 +390,39 @@
 </nav>
 
 <main>
+
+  <section class="view" id="v-community">
+    <div class="card">
+      <h2>社区 · 发现玩家动态</h2>
+      <p class="muted">推荐流综合你的游戏兴趣、帖子互动和发布时间排序；也可以切换最新或热门浏览。</p>
+      <div class="row" style="margin-top:12px">
+        <button class="btn community-filter" type="button" data-feed-sort="recommended" aria-pressed="true">为我推荐</button>
+        <button class="btn ghost community-filter" type="button" data-feed-sort="latest" aria-pressed="false">最新</button>
+        <button class="btn ghost community-filter" type="button" data-feed-sort="hot" aria-pressed="false">热门</button>
+      </div>
+    </div>
+    <div class="community-layout">
+      <div>
+        <div id="community-feed" aria-live="polite"><div class="card muted">打开社区后加载帖子…</div></div>
+        <button id="community-more" class="btn ghost" type="button" style="margin-top:12px" hidden>加载更多</button>
+      </div>
+      <aside class="card">
+        <h2>发布帖子</h2>
+        <form id="community-post-form" class="community-form">
+          <label class="muted" for="community-title">标题</label>
+          <input id="community-title" name="title" maxlength="100" required placeholder="分享你的游戏发现…" style="width:100%;margin:6px 0 12px">
+          <label class="muted" for="community-body">正文</label>
+          <textarea id="community-body" name="body" maxlength="5000" required placeholder="写下攻略、体验、求助或组队邀请…" style="width:100%;margin:6px 0 12px"></textarea>
+          <label class="muted" for="community-tags">兴趣标签（逗号分隔）</label>
+          <input id="community-tags" name="tags" maxlength="240" placeholder="生存, 合作, Roguelike" style="width:100%;margin:6px 0 12px">
+          <label class="muted" for="community-game">关联游戏 AppID（可选）</label>
+          <input id="community-game" name="game_appid" inputmode="numeric" maxlength="20" placeholder="例如 730" style="width:100%;margin:6px 0 12px">
+          <button class="btn" type="submit">发布帖子</button>
+          <div id="community-form-status" class="muted" role="status" style="margin-top:8px"></div>
+        </form>
+      </aside>
+    </div>
+  </section>
 
   <!-- ============ 游戏推荐 ============ -->
   <section class="view on" id="v-rec">
@@ -1437,5 +1483,6 @@ $("uid-input").addEventListener("keydown", e=>{ if(e.key==="Enter") doMatch(); }
 <script src="/static/auth-app.js"></script>
 <script src="/static/ai-assistant.js"></script>
 <script src="/static/rooms.js"></script>
+<script src="/static/community.js?v=1"></script>
 </body>
 </html>
