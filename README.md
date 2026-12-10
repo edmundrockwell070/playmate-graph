@@ -20,7 +20,9 @@
 
 Steam 游戏、评论、目录价格和榜单在线人数来自实际采集。组队演示使用合成玩家画像和游玩交互。
 
-论坛管理员通过服务端环境变量 `PLAYMATE_ADMIN_USERNAMES` 配置，填写一个或多个已注册用户名，以逗号分隔。也可写入项目根目录或其上一级目录的 `.env`。访问 `/admin` 可使用管理员账号登录可视化管理台，查看和处理举报、管理帖子状态、设置或取消人工推流；API 文档仍可通过 `/docs` 查看。对应接口包括：`GET /api/admin/community/posts` 管理帖子，`PUT /api/admin/community/posts/{id}/status` 发布、隐藏或移除帖子，`PUT /api/admin/community/posts/{id}/feature` 设置人工推流及有效小时数，`GET /api/admin/community/reports` 查看举报，`POST /api/admin/community/reports/{id}/resolve` 驳回举报或隐藏、移除、恢复对应帖子。举报用户只能提交待审核线索，帖子是否处理由管理员决定。
+论坛管理员通过服务端环境变量 `PLAYMATE_ADMIN_USERNAMES` 配置，填写一个或多个已注册用户名，以逗号分隔。也可写入项目根目录或其上一级目录的 `.env`。访问 `/admin` 可打开可视化管理台，登录后可查看帖子和举报、发布/隐藏/移除/恢复帖子、设置或取消人工推流。待处理举报列表支持将举报标记为无效、隐藏帖子并结案、移除帖子并结案或恢复帖子并结案；举报只作为待审核线索，帖子是否处理由管理员决定。管理界面已修复举报列表渲染导致的长时间加载问题。API 文档仍可通过 `/docs` 查看。对应接口包括：`GET /api/admin/community/posts` 管理帖子，`PUT /api/admin/community/posts/{id}/status` 发布、隐藏或移除帖子，`PUT /api/admin/community/posts/{id}/feature` 设置人工推流及有效小时数，`GET /api/admin/community/reports` 查看举报，`POST /api/admin/community/reports/{id}/resolve` 将举报标记为无效或处理对应帖子。
+
+当前本地演示管理员登录信息：账号 `admin`，密码 `admin123`。管理员身份由 `PLAYMATE_ADMIN_USERNAMES=admin` 授权，账号本身需先在站点注册；这组账号密码对应当前演示环境，干净克隆的数据库不会自动包含该账号。公开部署时请使用个人管理员账号和强密码，并妥善配置服务端环境变量，不要复用演示密码。
 
 ## 数据与实验结果
 
