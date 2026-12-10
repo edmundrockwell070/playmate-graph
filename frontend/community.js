@@ -96,6 +96,14 @@
 
   $('community-more').addEventListener('click', () => loadFeed());
   document.querySelector('nav [data-view="community"]')?.addEventListener('click', () => loadFeed(true));
+  window.addEventListener('pmg:auth-changed', () => {
+    if ($('v-community')?.classList.contains('on')) loadFeed(true);
+    else {
+      offset = 0;
+      feed.innerHTML = '<div class="card muted">打开社区后加载帖子…</div>';
+      $('community-more').hidden = true;
+    }
+  });
 
   $('community-post-form').addEventListener('submit', async event => {
     event.preventDefault();
@@ -127,8 +135,9 @@
     const game = event.target.closest('[data-community-game]');
     try {
       if (like) {
-        await request(`/api/community/posts/${like.dataset.like}/like`, {method: 'POST'});
-        await loadFeed(true);
+        const res = await request(`/api/community/posts/${like.dataset.like}/like`, {method: 'POST'});
+        like.setAttribute('aria-pressed', String(Boolean(res.liked)));
+        like.textContent = `${res.liked ? '♥' : '♡'} ${res.like_count}`;
       } else if (comments) {
         await showComments(comments.dataset.comments);
       } else if (report) {
@@ -170,11 +179,16 @@
       const status = form.querySelector('[role="status"]');
       status.textContent = '正在发送…';
       try {
-        await request(`/api/community/posts/${form.dataset.commentForm}/comments`, {
+        const postId = form.dataset.commentForm;
+        await request(`/api/community/posts/${postId}/comments`, {
           method: 'POST', body: JSON.stringify({body: form.body.value.trim()}),
         });
-        await loadFeed(true);
-        await showComments(form.dataset.commentForm);
+        const panel = feed.querySelector(`[data-comments-panel="${CSS.escape(String(postId))}"]`);
+        if (panel) panel.hidden = true;
+        await showComments(postId);
+        const countBtn = feed.querySelector(`[data-comments="${CSS.escape(String(postId))}"]`);
+        const count = panel?.querySelectorAll('.community-comment').length;
+        if (countBtn && typeof count === 'number') countBtn.textContent = `评论 ${count}`;
       } catch (error) {
         status.textContent = error.message.includes('401') ? '请登录后评论。' : error.message;
       }

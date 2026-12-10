@@ -96,6 +96,19 @@ def _parse_date(value: str) -> datetime:
         return datetime.now(timezone.utc)
 
 
+def _ensure_published_post(conn, post_id: int) -> None:
+    if not conn.execute(
+        "SELECT 1 FROM community_posts WHERE id=? AND status='published'", (post_id,)
+    ).fetchone():
+        raise HTTPException(404, "帖子不存在")
+
+
+def _term_matches_text(term: str, text: str) -> bool:
+    if re.fullmatch(r"[A-Za-z0-9_ +.-]+", term):
+        return bool(re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", text, re.I))
+    return term in text.casefold()
+
+
 def _interest_terms(conn, user_id: Optional[int]) -> tuple[set[str], dict]:
     if user_id is None:
         return set(), {}
@@ -165,7 +178,11 @@ def community_feed(
                 content_tags = {str(t).casefold() for t in item["tags"]}
                 content_tags.update(str(t).casefold() for t in game.get("tags_list", []))
                 title_body = item["title"] + " " + item["body"]
-                matched = sum(1 for term in interests if term in content_tags or re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", title_body, re.I))
+                matched = sum(
+                    1
+                    for term in interests
+                    if term in content_tags or _term_matches_text(term, title_body)
+                )
                 score = matched * 2.4 + engagement * 0.45 + 1.6 * math.exp(-age_hours / 72)
             if sort in {"recommended", "hot"}:
                 score += feature_weight
@@ -217,8 +234,7 @@ def delete_post(post_id: int, user: dict = Depends(get_current_user)):
 @router.post("/api/community/posts/{post_id}/like", dependencies=[Depends(require_rate_limit("community_write"))])
 def toggle_like(post_id: int, user: dict = Depends(get_current_user)):
     with get_conn() as conn:
-        if not conn.execute("SELECT 1 FROM community_posts WHERE id=?", (post_id,)).fetchone():
-            raise HTTPException(404, "帖子不存在")
+        _ensure_published_post(conn, post_id)
         row = conn.execute("SELECT 1 FROM community_likes WHERE post_id=? AND user_id=?", (post_id, user["id"])).fetchone()
         if row:
             conn.execute("DELETE FROM community_likes WHERE post_id=? AND user_id=?", (post_id, user["id"]))
@@ -233,8 +249,7 @@ def toggle_like(post_id: int, user: dict = Depends(get_current_user)):
 @router.get("/api/community/posts/{post_id}/comments")
 def list_comments(post_id: int, limit: int = Query(50, ge=1, le=100)):
     with get_conn() as conn:
-        if not conn.execute("SELECT 1 FROM community_posts WHERE id=?", (post_id,)).fetchone():
-            raise HTTPException(404, "帖子不存在")
+        _ensure_published_post(conn, post_id)
         rows = conn.execute(
             """SELECT c.id,c.body,c.created_at,u.id AS author_id,u.username AS author_username,u.nickname AS author_nickname
                FROM community_comments c JOIN users u ON u.id=c.author_id WHERE c.post_id=?
@@ -249,8 +264,7 @@ def create_comment(post_id: int, body: CommentRequest, user: dict = Depends(get_
     if not text:
         raise HTTPException(422, "评论内容不能为空")
     with get_conn() as conn:
-        if not conn.execute("SELECT 1 FROM community_posts WHERE id=?", (post_id,)).fetchone():
-            raise HTTPException(404, "帖子不存在")
+        _ensure_published_post(conn, post_id)
         cur = conn.execute(
             "INSERT INTO community_comments(post_id,author_id,body,created_at) VALUES(?,?,?,?)",
             (post_id, user["id"], text, utc_now_iso()),
@@ -299,8 +313,12 @@ def admin_list_posts(
         clauses.append("p.status=?")
         params.append(status)
     if q.strip():
-        clauses.append("(p.title LIKE ? OR p.body LIKE ? OR u.username LIKE ? OR u.nickname LIKE ?)")
-        pattern = f"%{q.strip()}%"
+        escaped = q.strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        clauses.append(
+            "(p.title LIKE ? ESCAPE '\\' OR p.body LIKE ? ESCAPE '\\' "
+            "OR u.username LIKE ? ESCAPE '\\' OR u.nickname LIKE ? ESCAPE '\\')"
+        )
+        pattern = f"%{escaped}%"
         params.extend([pattern] * 4)
     where = (" WHERE " + " AND ".join(clauses)) if clauses else ""
     with get_conn() as conn:

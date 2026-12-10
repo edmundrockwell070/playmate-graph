@@ -82,9 +82,10 @@
   }
 
   function renderMessage(message) {
+    const box = $('social-messages');
+    if (box.querySelector(`[data-message-id="${CSS.escape(String(message.id))}"]`)) return;
     const mine = Number(message.sender_id) === Number(auth.getUser()?.id);
     const html = `<div class="social-message${mine ? ' mine' : ''}" data-message-id="${message.id}">${esc(message.body)}<time>${esc(new Date(message.created_at).toLocaleString('zh-CN'))}</time></div>`;
-    const box = $('social-messages');
     if (!box.querySelector('.social-message')) box.innerHTML = '';
     box.insertAdjacentHTML('beforeend', html);
     lastMessageId = Math.max(lastMessageId, Number(message.id) || 0);
@@ -126,7 +127,6 @@
     $('social-messages').innerHTML = '<div class="muted">正在读取聊天记录…</div>';
     setStatus('好友聊天记录只对双方账号开放。');
     loadMessages(true);
-    loadSummary();
   }
 
   async function respond(userId, action) {
@@ -220,6 +220,37 @@
     } finally {
       $('social-message-send').disabled = !selectedFriend;
       input.focus();
+    }
+  });
+
+  function resetSocialState() {
+    selectedFriend = null;
+    friendById.clear();
+    lastMessageId = 0;
+    messageRequestVersion += 1;
+    clearInterval(summaryTimer);
+    summaryTimer = null;
+    $('social-search-results').innerHTML = '';
+    $('social-incoming-count').textContent = '';
+    $('social-incoming').innerHTML = '<div class="muted">登录后查看好友申请。</div>';
+    $('social-outgoing').textContent = '';
+    $('social-friends').innerHTML = '<div class="muted">登录后查看好友列表。</div>';
+    $('social-chat-title').textContent = '选择好友开始聊天';
+    $('social-messages').innerHTML = '<div class="muted">聊天内容仅对你和好友可见。</div>';
+    $('social-message-input').value = '';
+    $('social-message-input').disabled = true;
+    $('social-message-input').placeholder = '先从左侧选择一位好友…';
+    $('social-message-send').disabled = true;
+    setStatus('');
+    const nav = document.querySelector('nav [data-view="social"]');
+    if (nav) nav.textContent = '💬 好友聊天';
+  }
+
+  window.addEventListener('pmg:auth-changed', () => {
+    resetSocialState();
+    if (auth.getUser() && isSocialView()) {
+      loadSummary();
+      summaryTimer = setInterval(() => { if (isSocialView()) loadSummary(); }, 10000);
     }
   });
 

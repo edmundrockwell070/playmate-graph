@@ -28,12 +28,12 @@ def _pair(a: int, b: int) -> tuple[int, int]:
     return (a, b) if a < b else (b, a)
 
 
-def _user_payload(row) -> dict:
+def _user_payload(row, include_steam: bool = False) -> dict:
     return {
         "id": int(row["id"]),
         "username": row["username"],
         "nickname": row["nickname"],
-        "steam_id": row["steam_id"] if "steam_id" in row.keys() else None,
+        "steam_id": row["steam_id"] if (include_steam and "steam_id" in row.keys()) else None,
     }
 
 
@@ -47,6 +47,7 @@ def search_users(
         return {"ok": True, "data": {"items": []}}
     escaped = term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
     like = f"%{escaped}%"
+    numeric_id = int(term) if (term.isascii() and term.isdigit()) else -1
     with get_conn() as conn:
         rows = conn.execute(
             """SELECT u.id,u.username,u.nickname,u.steam_id,
@@ -57,18 +58,18 @@ def search_users(
                WHERE u.id<>? AND u.is_demo=0
                  AND (u.username LIKE ? ESCAPE '\\' COLLATE NOCASE
                       OR u.nickname LIKE ? ESCAPE '\\' COLLATE NOCASE
-                      OR u.steam_id LIKE ? ESCAPE '\\' COLLATE NOCASE
+                      OR u.steam_id = ?
                       OR (? GLOB '[0-9]*' AND u.id=?))
                ORDER BY CASE WHEN u.id=? THEN 0
                              WHEN u.username=? COLLATE NOCASE THEN 1
                              WHEN u.nickname=? COLLATE NOCASE THEN 2
-                             WHEN u.steam_id=? COLLATE NOCASE THEN 3 ELSE 4 END,
+                             WHEN u.steam_id=? THEN 3 ELSE 4 END,
                         u.nickname COLLATE NOCASE,u.id
                LIMIT 20""",
             (
                 current_user["id"], current_user["id"], current_user["id"],
-                like, like, like, term, int(term) if term.isdigit() else -1,
-                int(term) if term.isdigit() else -1, term, term, term,
+                like, like, term, term, numeric_id,
+                numeric_id, term, term, term,
             ),
         ).fetchall()
     items = []
@@ -82,7 +83,7 @@ def search_users(
             relation = "incoming"
         else:
             relation = "none"
-        items.append({**_user_payload(row), "relationship": relation})
+        items.append({**_user_payload(row, include_steam=(relation == "friend")), "relationship": relation})
     return {"ok": True, "data": {"items": items}}
 
 
