@@ -17,6 +17,8 @@ DEFAULT_RULES: dict[str, tuple[int, int, str, str]] = {
     "steam_sync": (20, 60, "PLAYMATE_LIMIT_STEAM", "Steam 同步请求过于频繁，请在 {wait} 秒后重试"),
     "ai_chat": (20, 60, "PLAYMATE_LIMIT_AI", "AI 顾问请求过于频繁，请在 {wait} 秒后重试"),
     "room_write": (80, 60, "PLAYMATE_LIMIT_ROOM", "房间操作或发言过于频繁，请在 {wait} 秒后重试"),
+    "community_write": (60, 60, "PLAYMATE_LIMIT_COMMUNITY", "社区操作过于频繁，请在 {wait} 秒后重试"),
+    "social_write": (60, 60, "PLAYMATE_LIMIT_SOCIAL", "好友或聊天操作过于频繁，请在 {wait} 秒后重试"),
 }
 
 

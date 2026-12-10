@@ -68,6 +68,84 @@ def _create_schema(conn: sqlite3.Connection) -> None:
         CREATE INDEX IF NOT EXISTS idx_user_game_states_user_status
             ON user_game_states(user_id, status);
 
+        CREATE TABLE IF NOT EXISTS community_posts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            author_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            title TEXT NOT NULL,
+            body TEXT NOT NULL,
+            tags_json TEXT NOT NULL DEFAULT '[]',
+            game_appid TEXT,
+            status TEXT NOT NULL DEFAULT 'published',
+            featured_until TEXT,
+            featured_weight REAL NOT NULL DEFAULT 0,
+            featured_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+            featured_at TEXT,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_community_posts_created
+            ON community_posts(created_at DESC);
+        CREATE TABLE IF NOT EXISTS community_reports (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            post_id INTEGER NOT NULL REFERENCES community_posts(id) ON DELETE CASCADE,
+            reporter_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            reason TEXT NOT NULL,
+            details TEXT NOT NULL DEFAULT '',
+            status TEXT NOT NULL DEFAULT 'pending',
+            resolution_note TEXT NOT NULL DEFAULT '',
+            resolved_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+            created_at TEXT NOT NULL,
+            resolved_at TEXT
+        );
+        CREATE INDEX IF NOT EXISTS idx_community_reports_status_created
+            ON community_reports(status, created_at DESC);
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_community_reports_pending_unique
+            ON community_reports(post_id, reporter_id) WHERE status = 'pending';
+        CREATE TABLE IF NOT EXISTS community_likes (
+            post_id INTEGER NOT NULL REFERENCES community_posts(id) ON DELETE CASCADE,
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            created_at TEXT NOT NULL,
+            PRIMARY KEY(post_id, user_id)
+        );
+        CREATE TABLE IF NOT EXISTS community_comments (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            post_id INTEGER NOT NULL REFERENCES community_posts(id) ON DELETE CASCADE,
+            author_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            body TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_community_comments_post
+            ON community_comments(post_id, created_at);
+
+        CREATE TABLE IF NOT EXISTS friendships (
+            user_low INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            user_high INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            requested_by INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            status TEXT NOT NULL DEFAULT 'pending'
+                CHECK (status IN ('pending', 'accepted', 'declined')),
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            PRIMARY KEY(user_low, user_high),
+            CHECK (user_low < user_high)
+        );
+        CREATE INDEX IF NOT EXISTS idx_friendships_inbox
+            ON friendships(user_high, status, updated_at DESC);
+        CREATE INDEX IF NOT EXISTS idx_friendships_outbox
+            ON friendships(user_low, status, updated_at DESC);
+
+        CREATE TABLE IF NOT EXISTS direct_messages (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            sender_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            recipient_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            body TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            read_at TEXT
+        );
+        CREATE INDEX IF NOT EXISTS idx_direct_messages_pair_id
+            ON direct_messages(sender_id, recipient_id, id);
+        CREATE INDEX IF NOT EXISTS idx_direct_messages_recipient_read
+            ON direct_messages(recipient_id, read_at, id DESC);
+
         CREATE TABLE IF NOT EXISTS ai_sessions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
@@ -214,6 +292,22 @@ def _create_schema(conn: sqlite3.Connection) -> None:
     room_cols = {r["name"] for r in conn.execute("PRAGMA table_info(team_rooms)").fetchall()}
     if "meetup_json" not in room_cols:
         conn.execute("ALTER TABLE team_rooms ADD COLUMN meetup_json TEXT")
+
+    post_cols = {r["name"] for r in conn.execute("PRAGMA table_info(community_posts)").fetchall()}
+    post_migrations = {
+        "status": "TEXT NOT NULL DEFAULT 'published'",
+        "featured_until": "TEXT",
+        "featured_weight": "REAL NOT NULL DEFAULT 0",
+        "featured_by": "INTEGER REFERENCES users(id) ON DELETE SET NULL",
+        "featured_at": "TEXT",
+    }
+    for column, definition in post_migrations.items():
+        if column not in post_cols:
+            conn.execute(f"ALTER TABLE community_posts ADD COLUMN {column} {definition}")
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_community_posts_status_created "
+        "ON community_posts(status, created_at DESC)"
+    )
 
 
 def ensure_db_ready(seed_demo: bool = True) -> Path:

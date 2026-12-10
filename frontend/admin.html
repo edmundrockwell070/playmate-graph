@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>社区管理 · 玩伴图谱</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#121b2e;--panel2:#18243c;--line:#293958;--txt:#e8eefc;--dim:#9aacca;--blue:#6ea1ff;--mint:#42d8b4;--red:#ff858b;--amber:#ffc36a}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 520px at 15% -10%,#1a2a48 0%,var(--bg) 65%);color:var(--txt);font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif;min-height:100vh}
+    button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--blue);text-decoration:none}
+    header{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:14px;padding:15px max(22px,calc((100vw - 1240px)/2));background:#0b1220eb;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    .brand{font-size:18px;font-weight:750}.brand span{color:var(--blue)}.sub{color:var(--dim);font-size:12px}.grow{flex:1}.wrap{max-width:1240px;margin:0 auto;padding:22px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px}.login-wrap{max-width:420px;margin:9vh auto}.login-wrap h1{margin:0 0 6px;font-size:22px}.field{display:grid;gap:6px;margin:14px 0}.field label{font-size:12px;color:var(--dim)}
+    input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue)}textarea{min-height:70px;resize:vertical}
+    .btn{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:8px 12px}.btn:hover{border-color:var(--blue)}.btn.primary{background:#2862bf;border-color:#2862bf}.btn.good{color:var(--mint)}.btn.danger{color:var(--red)}.btn.warn{color:var(--amber)}.btn:disabled{opacity:.5;cursor:wait}
+    .toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.toolbar input{width:min(290px,100%)}.tabs{display:flex;gap:7px;margin:0 0 14px}.tab{border:1px solid var(--line);background:transparent;color:var(--dim);border-radius:9px;padding:9px 14px}.tab.on{background:#192944;border-color:#3d65a5;color:var(--txt)}
+    h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 14px}.stats{display:flex;gap:9px;flex-wrap:wrap}.stat{padding:7px 11px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--dim);font-size:12px}.stat b{color:var(--txt);font-size:15px;margin-right:4px}
+    .list{display:grid;gap:12px;margin-top:14px}.item{background:#101a2b;border:1px solid var(--line);border-radius:13px;padding:16px}.item-head{display:flex;align-items:flex-start;gap:12px}.item-head h3{margin:0;font-size:16px}.meta{color:var(--dim);font-size:11.5px;display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.body{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;color:#d4def1;max-height:230px;overflow:auto}.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--dim);font-size:11px}.badge.active,.badge.published{color:var(--mint);border-color:#286c61}.badge.moderation-hidden,.badge.pending{color:var(--amber);border-color:#765b31}.badge.removed{color:var(--red);border-color:#704047}.actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:12px}.feature-form{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:9px;background:#142139;border-radius:10px;margin-top:10px}.feature-form input{width:85px;padding:7px 9px}.feature-form label{color:var(--dim);font-size:11px}.note{color:var(--dim);font-size:12px}.status{min-height:20px;color:var(--mint);font-size:12px}.error{color:var(--red)}.empty{padding:26px;text-align:center;color:var(--dim);border:1px dashed var(--line);border-radius:12px}.report-detail{padding:10px 12px;background:var(--panel2);border-radius:9px;margin-top:10px}.login-error{color:var(--red);font-size:12px;min-height:20px}.hidden{display:none!important}
+    @media(max-width:650px){header{padding:13px 16px}.wrap{padding:14px}.panel{padding:15px}.item-head{display:block}}
+  </style>
+</head>
+<body>
+  <header><div><div class="brand">玩伴<span>图谱</span> · 社区管理</div><div class="sub">帖子审核与人工推荐工作台</div></div><div class="grow"></div><a href="/">返回玩家端</a><span id="admin-name" class="sub"></span><button id="logout" class="btn hidden" type="button">退出</button></header>
+  <main class="wrap">
+    <section id="login-panel" class="panel login-wrap">
+      <h1>管理员登录</h1><p class="sub">使用已配置的管理员账号进入社区管理工作台。</p>
+      <form id="login-form">
+        <div class="field"><label for="account">管理员账号</label><input id="account" name="account" autocomplete="username" required value="admin"></div>
+        <div class="field"><label for="password">密码</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+        <button id="login-button" class="btn primary" type="submit" style="width:100%;margin-top:5px">登录并进入管理台</button>
+        <div id="login-error" class="login-error" role="status" style="margin-top:9px"></div>
+      </form>
+      <p class="note">管理操作受服务端管理员白名单保护。</p>
+    </section>
+
+    <section id="workspace" class="hidden">
+      <div class="panel">
+        <div class="item-head"><div><h1>社区管理工作台</h1><p class="sub">处理举报、维护帖子状态，并把优质内容推到推荐流。</p></div><div class="grow"></div><button id="refresh" class="btn" type="button">刷新数据</button></div>
+        <div class="stats" style="margin-top:15px"><span class="stat"><b id="post-count">0</b>条帖子</span><span class="stat"><b id="report-count">0</b>条待处理举报</span><span class="stat">推流只影响推荐/热门排序</span></div>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <div class="tabs"><button class="tab on" data-tab="reports" type="button">待处理举报</button><button class="tab" data-tab="posts" type="button">帖子管理</button></div>
+        <section id="reports-view">
+          <div class="toolbar"><label class="sub" for="report-filter">举报状态</label><select id="report-filter" style="width:180px"><option value="pending">待处理</option><option value="resolved">已处理</option><option value="dismissed">已驳回</option><option value="all">全部</option></select><span class="sub">举报只作为审核线索，不会自动下架帖子。</span></div>
+          <div id="reports-list" class="list"><div class="empty">正在加载举报…</div></div>
+        </section>
+        <section id="posts-view" class="hidden">
+          <div class="toolbar"><select id="post-filter" style="width:170px"><option value="all">全部状态</option><option value="published">已发布</option><option value="hidden">已隐藏</option><option value="removed">已移除</option></select><input id="post-search" placeholder="搜索标题、正文或作者"><button id="search-posts" class="btn" type="button">搜索</button></div>
+          <div id="posts-list" class="list"><div class="empty">正在加载帖子…</div></div>
+        </section>
+        <div id="workspace-status" class="status" role="status" style="margin-top:12px"></div>
+      </div>
+    </section>
+  </main>
+  <script src="/static/community-admin.js?v=2"></script>
+</body>
+</html>
