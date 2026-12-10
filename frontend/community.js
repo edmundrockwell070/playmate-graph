@@ -30,8 +30,14 @@
         <button type="button" class="btn ghost" data-like="${post.id}" aria-pressed="${post.liked_by_me}">${post.liked_by_me ? '♥' : '♡'} ${post.like_count}</button>
         <button type="button" class="btn ghost" data-comments="${post.id}">评论 ${post.comment_count}</button>
         ${owner ? `<button type="button" class="btn ghost danger" data-delete="${post.id}">删除</button>` : ''}
+        ${owner ? '' : `<button type="button" class="btn ghost" data-report="${post.id}">举报</button>`}
       </div>
       <div class="community-comments" data-comments-panel="${post.id}" hidden></div>
+      <form class="community-comments community-report-form" data-report-form="${post.id}" hidden>
+        <div class="row"><select name="reason" aria-label="举报原因"><option value="spam">垃圾广告</option><option value="abuse">违规内容</option><option value="harassment">骚扰或仇恨</option><option value="misinformation">虚假信息</option><option value="other">其他</option></select></div>
+        <textarea name="details" maxlength="1000" placeholder="补充说明（选填）" style="width:100%;margin-top:8px;min-height:70px"></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn" type="submit">提交举报</button><span class="muted" role="status"></span></div>
+      </form>
     </article>`;
   }
 
@@ -114,6 +120,7 @@
   feed.addEventListener('click', async event => {
     const like = event.target.closest('[data-like]');
     const comments = event.target.closest('[data-comments]');
+    const report = event.target.closest('[data-report]');
     const remove = event.target.closest('[data-delete]');
     const game = event.target.closest('[data-community-game]');
     try {
@@ -122,6 +129,9 @@
         await loadFeed(true);
       } else if (comments) {
         await showComments(comments.dataset.comments);
+      } else if (report) {
+        const form = feed.querySelector(`[data-report-form="${CSS.escape(report.dataset.report)}"]`);
+        if (form) form.hidden = !form.hidden;
       } else if (remove) {
         if (!confirm('确定删除这条帖子吗？')) return;
         await request(`/api/community/posts/${remove.dataset.delete}`, {method: 'DELETE'});
@@ -137,18 +147,36 @@
 
   feed.addEventListener('submit', async event => {
     const form = event.target.closest('[data-comment-form]');
-    if (!form) return;
+    if (form) {
+      event.preventDefault();
+      const status = form.querySelector('[role="status"]');
+      status.textContent = '正在发送…';
+      try {
+        await request(`/api/community/posts/${form.dataset.commentForm}/comments`, {
+          method: 'POST', body: JSON.stringify({body: form.body.value.trim()}),
+        });
+        await loadFeed(true);
+        await showComments(form.dataset.commentForm);
+      } catch (error) {
+        status.textContent = error.message.includes('401') ? '请登录后评论。' : error.message;
+      }
+      return;
+    }
+
+    const reportForm = event.target.closest('[data-report-form]');
+    if (!reportForm) return;
     event.preventDefault();
-    const status = form.querySelector('[role="status"]');
-    status.textContent = '正在发送…';
+    const status = reportForm.querySelector('[role="status"]');
+    status.textContent = '正在提交…';
     try {
-      await request(`/api/community/posts/${form.dataset.commentForm}/comments`, {
-        method: 'POST', body: JSON.stringify({body: form.body.value.trim()}),
+      await request(`/api/community/posts/${reportForm.dataset.reportForm}/report`, {
+        method: 'POST',
+        body: JSON.stringify({reason: reportForm.reason.value, details: reportForm.details.value.trim()}),
       });
-      await loadFeed(true);
-      await showComments(form.dataset.commentForm);
+      status.textContent = '举报已提交，等待管理员审核。';
+      reportForm.querySelector('button[type="submit"]').disabled = true;
     } catch (error) {
-      status.textContent = error.message.includes('401') ? '请登录后评论。' : error.message;
+      status.textContent = error.message.includes('401') ? '请登录后举报。' : error.message;
     }
   });
 })();

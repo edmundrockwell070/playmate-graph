@@ -75,11 +75,32 @@ def _create_schema(conn: sqlite3.Connection) -> None:
             body TEXT NOT NULL,
             tags_json TEXT NOT NULL DEFAULT '[]',
             game_appid TEXT,
+            status TEXT NOT NULL DEFAULT 'published',
+            featured_until TEXT,
+            featured_weight REAL NOT NULL DEFAULT 0,
+            featured_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+            featured_at TEXT,
             created_at TEXT NOT NULL,
             updated_at TEXT NOT NULL
         );
         CREATE INDEX IF NOT EXISTS idx_community_posts_created
             ON community_posts(created_at DESC);
+        CREATE TABLE IF NOT EXISTS community_reports (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            post_id INTEGER NOT NULL REFERENCES community_posts(id) ON DELETE CASCADE,
+            reporter_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            reason TEXT NOT NULL,
+            details TEXT NOT NULL DEFAULT '',
+            status TEXT NOT NULL DEFAULT 'pending',
+            resolution_note TEXT NOT NULL DEFAULT '',
+            resolved_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+            created_at TEXT NOT NULL,
+            resolved_at TEXT
+        );
+        CREATE INDEX IF NOT EXISTS idx_community_reports_status_created
+            ON community_reports(status, created_at DESC);
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_community_reports_pending_unique
+            ON community_reports(post_id, reporter_id) WHERE status = 'pending';
         CREATE TABLE IF NOT EXISTS community_likes (
             post_id INTEGER NOT NULL REFERENCES community_posts(id) ON DELETE CASCADE,
             user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -242,6 +263,22 @@ def _create_schema(conn: sqlite3.Connection) -> None:
     room_cols = {r["name"] for r in conn.execute("PRAGMA table_info(team_rooms)").fetchall()}
     if "meetup_json" not in room_cols:
         conn.execute("ALTER TABLE team_rooms ADD COLUMN meetup_json TEXT")
+
+    post_cols = {r["name"] for r in conn.execute("PRAGMA table_info(community_posts)").fetchall()}
+    post_migrations = {
+        "status": "TEXT NOT NULL DEFAULT 'published'",
+        "featured_until": "TEXT",
+        "featured_weight": "REAL NOT NULL DEFAULT 0",
+        "featured_by": "INTEGER REFERENCES users(id) ON DELETE SET NULL",
+        "featured_at": "TEXT",
+    }
+    for column, definition in post_migrations.items():
+        if column not in post_cols:
+            conn.execute(f"ALTER TABLE community_posts ADD COLUMN {column} {definition}")
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_community_posts_status_created "
+        "ON community_posts(status, created_at DESC)"
+    )
 
 
 def ensure_db_ready(seed_demo: bool = True) -> Path:
