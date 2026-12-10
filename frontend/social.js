@@ -26,7 +26,8 @@
   }
 
   function userLabel(user) {
-    return `${esc(user.nickname || user.username)} <span class="muted">@${esc(user.username)} · ID ${user.id}</span>`;
+    const steam = user.steam_id ? ` · SteamID ${esc(user.steam_id)}` : '';
+    return `${esc(user.nickname || user.username)} <span class="muted">@${esc(user.username)} · ID ${user.id}${steam}</span>`;
   }
 
   function userRow(user, actionHtml) {

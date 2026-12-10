@@ -33,6 +33,7 @@ def _user_payload(row) -> dict:
         "id": int(row["id"]),
         "username": row["username"],
         "nickname": row["nickname"],
+        "steam_id": row["steam_id"] if "steam_id" in row.keys() else None,
     }
 
 
@@ -48,7 +49,7 @@ def search_users(
     like = f"%{escaped}%"
     with get_conn() as conn:
         rows = conn.execute(
-            """SELECT u.id,u.username,u.nickname,
+            """SELECT u.id,u.username,u.nickname,u.steam_id,
                       f.status AS friendship_status,f.requested_by
                FROM users u
                LEFT JOIN friendships f
@@ -56,16 +57,18 @@ def search_users(
                WHERE u.id<>? AND u.is_demo=0
                  AND (u.username LIKE ? ESCAPE '\\' COLLATE NOCASE
                       OR u.nickname LIKE ? ESCAPE '\\' COLLATE NOCASE
+                      OR u.steam_id LIKE ? ESCAPE '\\' COLLATE NOCASE
                       OR (? GLOB '[0-9]*' AND u.id=?))
                ORDER BY CASE WHEN u.id=? THEN 0
                              WHEN u.username=? COLLATE NOCASE THEN 1
-                             WHEN u.nickname=? COLLATE NOCASE THEN 2 ELSE 3 END,
+                             WHEN u.nickname=? COLLATE NOCASE THEN 2
+                             WHEN u.steam_id=? COLLATE NOCASE THEN 3 ELSE 4 END,
                         u.nickname COLLATE NOCASE,u.id
                LIMIT 20""",
             (
                 current_user["id"], current_user["id"], current_user["id"],
-                like, like, term, int(term) if term.isdigit() else -1,
-                int(term) if term.isdigit() else -1, term, term,
+                like, like, like, term, int(term) if term.isdigit() else -1,
+                int(term) if term.isdigit() else -1, term, term, term,
             ),
         ).fetchall()
     items = []
