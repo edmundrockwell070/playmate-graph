@@ -25,6 +25,7 @@ __pycache__/
 .vscode/
 
 # Generated builds, runtime logs, and delivery archives
+outputs/
 node_modules/
 *.log
 *.zip
