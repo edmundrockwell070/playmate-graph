@@ -1,4 +1,5 @@
-"""Friend requests and friend-only direct messaging."""
+"""Friend requests, direct messaging, and chat moderation reports."""
+from datetime import datetime, timedelta, timezone
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -7,9 +8,11 @@ from pydantic import BaseModel, Field
 from db import get_conn
 from models import utc_now_iso
 from rate_limit import require_rate_limit
+from routers.community import _admin_usernames, _require_admin
 from security import get_current_user
 
 router = APIRouter(prefix="/api/social", tags=["social"])
+admin_router = APIRouter(tags=["social-admin"])
 
 
 class FriendRequestResponse(BaseModel):
@@ -22,6 +25,17 @@ class FriendRequestCreate(BaseModel):
 
 class MessageRequest(BaseModel):
     body: str = Field(min_length=1, max_length=1000)
+
+
+class MessageReportRequest(BaseModel):
+    reason: Literal["spam", "abuse", "harassment", "threat", "other"]
+    details: str = Field(default="", max_length=1000)
+
+
+class ResolveMessageReportRequest(BaseModel):
+    action: Literal["dismiss", "warn", "ban"]
+    note: str = Field(default="", max_length=500)
+    duration_hours: int = Field(default=24, ge=1, le=8760)
 
 
 def _pair(a: int, b: int) -> tuple[int, int]:
@@ -264,3 +278,178 @@ def send_message(
         )
         message_id = int(cur.lastrowid)
     return {"ok": True, "data": {"id": message_id, "sender_id": user_id, "body": text, "created_at": now}}
+
+
+@router.post("/messages/{message_id}/report", dependencies=[Depends(require_rate_limit("social_write"))])
+def report_message(
+    message_id: int,
+    body: MessageReportRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    reporter_id = int(current_user["id"])
+    details = body.details.strip()
+    with get_conn() as conn:
+        message = conn.execute(
+            "SELECT id,sender_id,recipient_id,body,created_at FROM direct_messages WHERE id=?",
+            (message_id,),
+        ).fetchone()
+        if not message:
+            raise HTTPException(404, "聊天消息不存在")
+        if int(message["sender_id"]) == reporter_id:
+            raise HTTPException(400, "不能举报自己发送的消息")
+        if int(message["recipient_id"]) != reporter_id:
+            raise HTTPException(403, "只能举报发送给自己的聊天消息")
+        existing = conn.execute(
+            "SELECT id FROM direct_message_reports WHERE message_id=? AND reporter_id=? AND status='pending'",
+            (message_id, reporter_id),
+        ).fetchone()
+        if existing:
+            raise HTTPException(409, "你已提交过该消息的待处理举报")
+        cur = conn.execute(
+            """INSERT INTO direct_message_reports
+               (message_id,reporter_id,reported_user_id,reason,details,created_at)
+               VALUES(?,?,?,?,?,?)""",
+            (message_id, reporter_id, int(message["sender_id"]), body.reason, details, utc_now_iso()),
+        )
+    return {"ok": True, "report_id": int(cur.lastrowid), "status": "pending"}
+
+
+@admin_router.get("/api/admin/social/reports")
+def admin_list_message_reports(
+    status: Literal["pending", "resolved", "dismissed", "all"] = "pending",
+    limit: int = Query(50, ge=1, le=100),
+    offset: int = Query(0, ge=0),
+    _admin: dict = Depends(_require_admin),
+):
+    where = "" if status == "all" else "WHERE r.status=?"
+    params = [] if status == "all" else [status]
+    with get_conn() as conn:
+        total = conn.execute("SELECT COUNT(*) FROM direct_message_reports r " + where, params).fetchone()[0]
+        rows = conn.execute(
+            """SELECT r.id,r.message_id,r.reporter_id,r.reported_user_id,r.reason,r.details,
+                      r.status,r.resolution_note,r.created_at,r.resolved_at,r.resolved_by,
+                      r.message_body,r.message_created_at,
+                      reporter.username AS reporter_username,reporter.nickname AS reporter_nickname,
+                      target.username AS reported_username,target.nickname AS reported_nickname,
+                      target.warning_count,target.banned_until,target.ban_reason
+               FROM (
+                    SELECT r.*,m.body AS message_body,m.created_at AS message_created_at
+                    FROM direct_message_reports r
+                    JOIN direct_messages m ON m.id=r.message_id
+               ) r
+               JOIN users reporter ON reporter.id=r.reporter_id
+               JOIN users target ON target.id=r.reported_user_id """ + where +
+            " ORDER BY CASE r.status WHEN 'pending' THEN 0 ELSE 1 END,r.created_at ASC LIMIT ? OFFSET ?",
+            [*params, limit, offset],
+        ).fetchall()
+    return {"items": [dict(row) for row in rows], "total": total, "limit": limit, "offset": offset}
+
+
+@admin_router.post("/api/admin/social/reports/{report_id}/resolve")
+def admin_resolve_message_report(
+    report_id: int,
+    body: ResolveMessageReportRequest,
+    admin: dict = Depends(_require_admin),
+):
+    now = datetime.now(timezone.utc)
+    now_iso = now.isoformat()
+    with get_conn() as conn:
+        report = conn.execute(
+            """SELECT r.id,r.status,r.reported_user_id,u.username,u.warning_count
+               FROM direct_message_reports r JOIN users u ON u.id=r.reported_user_id
+               WHERE r.id=?""",
+            (report_id,),
+        ).fetchone()
+        if not report:
+            raise HTTPException(404, "聊天举报记录不存在")
+        if report["status"] != "pending":
+            raise HTTPException(409, "该聊天举报已处理")
+        if report["username"].casefold() in _admin_usernames():
+            raise HTTPException(400, "不能处罚管理员账号")
+        report_status = "dismissed" if body.action == "dismiss" else "resolved"
+        expires_at = None
+        if body.action == "warn":
+            conn.execute(
+                """UPDATE users SET warning_count=warning_count+1,last_warning_note=?,last_warning_at=?
+                   WHERE id=?""",
+                (body.note.strip(), now_iso, report["reported_user_id"]),
+            )
+            action = "warning"
+        elif body.action == "ban":
+            expires_at = (now + timedelta(hours=body.duration_hours)).isoformat()
+            conn.execute(
+                "UPDATE users SET banned_until=?,ban_reason=? WHERE id=?",
+                (expires_at, body.note.strip(), report["reported_user_id"]),
+            )
+            action = "ban"
+        else:
+            action = None
+        if action:
+            conn.execute(
+                """INSERT INTO user_moderation_actions
+                   (user_id,admin_id,action,reason,duration_hours,expires_at,created_at)
+                   VALUES(?,?,?,?,?,?,?)""",
+                (report["reported_user_id"], admin["id"], action, body.note.strip(),
+                 body.duration_hours if action == "ban" else None, expires_at, now_iso),
+            )
+        conn.execute(
+            """UPDATE direct_message_reports
+               SET status=?,resolution_note=?,resolved_by=?,resolved_at=? WHERE id=?""",
+            (report_status, body.note.strip(), admin["id"], now_iso, report_id),
+        )
+    return {
+        "ok": True,
+        "report_id": report_id,
+        "status": report_status,
+        "action": body.action,
+        "user_id": int(report["reported_user_id"]),
+        "banned_until": expires_at,
+    }
+
+
+@admin_router.get("/api/admin/social/users")
+def admin_list_social_users(
+    q: str = Query("", max_length=100),
+    status: Literal["all", "banned", "warned"] = "all",
+    limit: int = Query(100, ge=1, le=200),
+    _admin: dict = Depends(_require_admin),
+):
+    clauses = ["u.is_demo=0"]
+    params: list = []
+    if q.strip():
+        escaped = q.strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        pattern = f"%{escaped}%"
+        clauses.append("(u.username LIKE ? ESCAPE '\\' OR u.nickname LIKE ? ESCAPE '\\')")
+        params.extend([pattern, pattern])
+    if status == "banned":
+        clauses.append("u.banned_until IS NOT NULL AND u.banned_until > ?")
+        params.append(utc_now_iso())
+    elif status == "warned":
+        clauses.append("u.warning_count > 0")
+    where = " AND ".join(clauses)
+    with get_conn() as conn:
+        rows = conn.execute(
+            """SELECT u.id,u.username,u.nickname,u.warning_count,u.last_warning_note,
+                      u.last_warning_at,u.banned_until,u.ban_reason,u.created_at
+               FROM users u WHERE """ + where + " ORDER BY u.banned_until DESC,u.warning_count DESC,u.id DESC LIMIT ?",
+            [*params, limit],
+        ).fetchall()
+    return {"items": [dict(row) for row in rows]}
+
+
+@admin_router.post("/api/admin/social/users/{user_id}/unban")
+def admin_unban_social_user(user_id: int, admin: dict = Depends(_require_admin)):
+    now = utc_now_iso()
+    with get_conn() as conn:
+        user = conn.execute("SELECT id,username FROM users WHERE id=?", (user_id,)).fetchone()
+        if not user:
+            raise HTTPException(404, "用户不存在")
+        if user["username"].casefold() in _admin_usernames():
+            raise HTTPException(400, "管理员账号无需解封")
+        conn.execute("UPDATE users SET banned_until=NULL,ban_reason='' WHERE id=?", (user_id,))
+        conn.execute(
+            """INSERT INTO user_moderation_actions
+               (user_id,admin_id,action,reason,created_at) VALUES(?,?,?,?,?)""",
+            (user_id, admin["id"], "unban", "管理员手动解封", now),
+        )
+    return {"ok": True, "user_id": user_id, "message": "账号已解封"}

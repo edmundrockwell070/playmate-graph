@@ -15,6 +15,7 @@
   let summaryPollBusy = false;
   let summaryTimer = null;
   let messageTimer = null;
+  let reportingMessageId = null;
 
   const request = (path, options = {}) => auth.authJson(path, options);
   const isSocialView = () => $('v-social').classList.contains('on');
@@ -85,10 +86,43 @@
     const box = $('social-messages');
     if (box.querySelector(`[data-message-id="${CSS.escape(String(message.id))}"]`)) return;
     const mine = Number(message.sender_id) === Number(auth.getUser()?.id);
-    const html = `<div class="social-message${mine ? ' mine' : ''}" data-message-id="${message.id}">${esc(message.body)}<time>${esc(new Date(message.created_at).toLocaleString('zh-CN'))}</time></div>`;
+    const report = mine ? '' : `<button type="button" class="message-report" data-message-report="${message.id}">举报</button>`;
+    const html = `<div class="social-message${mine ? ' mine' : ''}" data-message-id="${message.id}">${esc(message.body)}<time>${esc(new Date(message.created_at).toLocaleString('zh-CN'))}</time>${report}</div>`;
     if (!box.querySelector('.social-message')) box.innerHTML = '';
     box.insertAdjacentHTML('beforeend', html);
     lastMessageId = Math.max(lastMessageId, Number(message.id) || 0);
+  }
+
+  function openReportDialog(messageId) {
+    reportingMessageId = Number(messageId);
+    const dialog = $('social-report-dialog');
+    $('social-report-reason').value = 'harassment';
+    $('social-report-details').value = '';
+    $('social-report-status').textContent = '';
+    $('social-report-status').classList.remove('err');
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+  }
+
+  async function submitMessageReport(event) {
+    event.preventDefault();
+    if (!reportingMessageId) return;
+    const submit = event.target.querySelector('button[type="submit"]');
+    submit.disabled = true;
+    $('social-report-status').textContent = '正在提交…';
+    try {
+      await request('/api/social/messages/' + reportingMessageId + '/report', {
+        method: 'POST',
+        body: JSON.stringify({reason: $('social-report-reason').value, details: $('social-report-details').value.trim()}),
+      });
+      $('social-report-dialog').close();
+      setStatus('举报已提交，等待管理员审核。');
+    } catch (error) {
+      $('social-report-status').textContent = error.message;
+      $('social-report-status').classList.add('err');
+    } finally {
+      submit.disabled = false;
+    }
   }
 
   async function loadMessages(initial = false) {
@@ -169,6 +203,9 @@
     if (query) searchUsers(query);
   });
 
+  $('social-report-form').addEventListener('submit', submitMessageReport);
+  $('social-report-cancel').addEventListener('click', () => $('social-report-dialog').close());
+
   document.querySelector('nav [data-view="social"]')?.addEventListener('click', () => {
     loadSummary();
     clearInterval(summaryTimer);
@@ -186,6 +223,8 @@
     const add = event.target.closest('[data-friend-add]');
     const open = event.target.closest('[data-chat-open]');
     const gotoInbox = event.target.closest('[data-goto-inbox]');
+    const report = event.target.closest('[data-message-report]');
+    if (report) openReportDialog(Number(report.dataset.messageReport));
     if (add) addFriend(add.dataset.friendAdd, add);
     if (open) {
       const id = Number(open.dataset.chatOpen);

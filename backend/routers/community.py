@@ -49,7 +49,7 @@ class FeaturePostRequest(BaseModel):
     weight: float = Field(default=25, ge=1, le=100)
 
 
-def _require_admin(user: dict = Depends(get_current_user)) -> dict:
+def _admin_usernames() -> set[str]:
     raw = os.environ.get("PLAYMATE_ADMIN_USERNAMES", "").strip()
     if not raw:
         project_root = Path(__file__).resolve().parents[2]
@@ -63,7 +63,11 @@ def _require_admin(user: dict = Depends(get_current_user)) -> dict:
                     break
             if raw:
                 break
-    allowed = {name.strip().casefold() for name in raw.split(",") if name.strip()}
+    return {name.strip().casefold() for name in raw.split(",") if name.strip()}
+
+
+def _require_admin(user: dict = Depends(get_current_user)) -> dict:
+    allowed = _admin_usernames()
     if not allowed:
         raise HTTPException(503, "服务端尚未配置管理员，请设置 PLAYMATE_ADMIN_USERNAMES")
     if str(user.get("username", "")).strip().casefold() not in allowed:

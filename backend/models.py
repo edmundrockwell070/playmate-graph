@@ -85,8 +85,8 @@ def _safe_json_list(raw: Optional[str]) -> list:
         return []
 
 
-def _row_to_user_dict(row: sqlite3.Row) -> dict:
-    return {
+def _row_to_user_dict(row: sqlite3.Row, *, include_moderation: bool = False) -> dict:
+    user = {
         "id": row["id"],
         "username": row["username"],
         "steam_id": row["steam_id"],
@@ -96,10 +96,21 @@ def _row_to_user_dict(row: sqlite3.Row) -> dict:
         "is_demo": bool(row["is_demo"]),
         "created_at": row["created_at"],
     }
+    if include_moderation:
+        keys = set(row.keys())
+        banned_until = row["banned_until"] if "banned_until" in keys else None
+        user["moderation"] = {
+            "warning_count": int(row["warning_count"] or 0) if "warning_count" in keys else 0,
+            "last_warning_note": row["last_warning_note"] if "last_warning_note" in keys else "",
+            "last_warning_at": row["last_warning_at"] if "last_warning_at" in keys else None,
+            "banned_until": banned_until,
+            "ban_reason": row["ban_reason"] if "ban_reason" in keys else "",
+        }
+    return user
 
 
 def serialize_user_bundle(conn: sqlite3.Connection, user_row: sqlite3.Row) -> dict:
-    user = _row_to_user_dict(user_row)
+    user = _row_to_user_dict(user_row, include_moderation=True)
     pref_row = conn.execute(
         "SELECT liked_tags_json, budget_usd, avoid_aspects_json, updated_at "
         "FROM user_preferences WHERE user_id = ?",
@@ -173,9 +184,11 @@ def get_user_row_by_id(conn: sqlite3.Connection, user_id: int) -> Optional[sqlit
     return conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
 
 
-def get_user_by_id(conn: sqlite3.Connection, user_id: int) -> Optional[dict]:
+def get_user_by_id(
+    conn: sqlite3.Connection, user_id: int, *, include_moderation: bool = False
+) -> Optional[dict]:
     row = get_user_row_by_id(conn, user_id)
-    return _row_to_user_dict(row) if row else None
+    return _row_to_user_dict(row, include_moderation=include_moderation) if row else None
 
 
 def get_user_row_by_username(conn: sqlite3.Connection, username: str) -> Optional[sqlite3.Row]:

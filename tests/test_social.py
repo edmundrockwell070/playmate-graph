@@ -12,14 +12,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 
 import db
 import models
-from routers import social
+import security
+from routers import community, social
 
 
 class SocialTests(unittest.TestCase):
     def setUp(self):
         self._tmpdir = tempfile.TemporaryDirectory()
         self._prev_db = os.environ.get("PLAYMATE_DB_PATH")
+        self._prev_admins = os.environ.get("PLAYMATE_ADMIN_USERNAMES")
         os.environ["PLAYMATE_DB_PATH"] = str(Path(self._tmpdir.name) / "social.db")
+        os.environ["PLAYMATE_ADMIN_USERNAMES"] = "soc_admin"
         db.reset_db_cache()
         db.ensure_db_ready(seed_demo=False)
 
@@ -51,6 +54,9 @@ class SocialTests(unittest.TestCase):
                     is_demo=True,
                 )
             )
+            self.admin = dict(
+                models.create_user(conn, username="soc_admin", password_hash="x", nickname="Admin")
+            )
 
     def tearDown(self):
         db.reset_db_cache()
@@ -58,6 +64,10 @@ class SocialTests(unittest.TestCase):
             os.environ.pop("PLAYMATE_DB_PATH", None)
         else:
             os.environ["PLAYMATE_DB_PATH"] = self._prev_db
+        if self._prev_admins is None:
+            os.environ.pop("PLAYMATE_ADMIN_USERNAMES", None)
+        else:
+            os.environ["PLAYMATE_ADMIN_USERNAMES"] = self._prev_admins
         self._tmpdir.cleanup()
 
     def test_search_privacy_and_unicode_digit_safety(self):
@@ -137,6 +147,97 @@ class SocialTests(unittest.TestCase):
             self.bob["id"], after_id=m1["data"]["id"], limit=50, current_user=self.alice
         )
         self.assertEqual([m["id"] for m in inc["data"]["items"]], [m2["data"]["id"]])
+
+    def test_dm_reporting_warning_ban_and_unban(self):
+        # Make Alice and Bob friends first
+        social.send_friend_request(
+            social.FriendRequestCreate(user_id=self.bob["id"]), current_user=self.alice
+        )
+        social.respond_friend_request(
+            self.alice["id"], social.FriendRequestResponse(action="accept"), current_user=self.bob
+        )
+        m1 = social.send_message(
+            self.alice["id"], social.MessageRequest(body="垃圾广告链接"), current_user=self.bob
+        )
+        m2 = social.send_message(
+            self.alice["id"], social.MessageRequest(body="辱骂消息"), current_user=self.bob
+        )
+
+        # Cannot report own message or someone else's unrelated message
+        with self.assertRaises(HTTPException) as self_rep:
+            social.report_message(
+                m1["data"]["id"],
+                social.MessageReportRequest(reason="spam"),
+                current_user=self.bob,
+            )
+        self.assertEqual(self_rep.exception.status_code, 400)
+
+        with self.assertRaises(HTTPException) as other_rep:
+            social.report_message(
+                m1["data"]["id"],
+                social.MessageReportRequest(reason="spam"),
+                current_user=self.admin,
+            )
+        self.assertEqual(other_rep.exception.status_code, 403)
+
+        rep1 = social.report_message(
+            m1["data"]["id"],
+            social.MessageReportRequest(reason="spam", details="广告"),
+            current_user=self.alice,
+        )
+        self.assertEqual(rep1["status"], "pending")
+
+        # Duplicate pending report blocked
+        with self.assertRaises(HTTPException) as dup:
+            social.report_message(
+                m1["data"]["id"],
+                social.MessageReportRequest(reason="spam"),
+                current_user=self.alice,
+            )
+        self.assertEqual(dup.exception.status_code, 409)
+
+        admin_user = community._require_admin(self.admin)
+        listed = social.admin_list_message_reports(status="pending", limit=50, offset=0, _admin=admin_user)
+        self.assertEqual(listed["total"], 1)
+
+        # Warn Bob
+        warned = social.admin_resolve_message_report(
+            rep1["report_id"],
+            social.ResolveMessageReportRequest(action="warn", note="请文明交流"),
+            admin=admin_user,
+        )
+        self.assertEqual(warned["status"], "resolved")
+        with db.get_conn() as conn:
+            bob_warned = models.get_user_by_id(conn, self.bob["id"], include_moderation=True)
+        self.assertEqual(bob_warned["moderation"]["warning_count"], 1)
+
+        # Report second message and ban Bob
+        rep2 = social.report_message(
+            m2["data"]["id"],
+            social.MessageReportRequest(reason="harassment"),
+            current_user=self.alice,
+        )
+        banned = social.admin_resolve_message_report(
+            rep2["report_id"],
+            social.ResolveMessageReportRequest(action="ban", note="多次违规", duration_hours=24),
+            admin=admin_user,
+        )
+        self.assertTrue(banned["banned_until"])
+        with db.get_conn() as conn:
+            bob_banned = models.get_user_by_id(conn, self.bob["id"], include_moderation=True)
+        with self.assertRaises(HTTPException) as ban_err:
+            security.ensure_not_banned(bob_banned)
+        self.assertEqual(ban_err.exception.status_code, 403)
+
+        banned_list = social.admin_list_social_users(q="bob_s", status="banned", limit=50, _admin=admin_user)
+        self.assertEqual(len(banned_list["items"]), 1)
+
+        # Unban restores access
+        unbanned = social.admin_unban_social_user(self.bob["id"], admin=admin_user)
+        self.assertTrue(unbanned["ok"])
+        with db.get_conn() as conn:
+            bob_clean = models.get_user_by_id(conn, self.bob["id"], include_moderation=True)
+        security.ensure_not_banned(bob_clean)
 
 
 if __name__ == "__main__":

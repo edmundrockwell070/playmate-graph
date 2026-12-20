@@ -37,7 +37,10 @@ from routers.auth import router as auth_router
 from routers.assistant import router as assistant_router
 from routers.rooms import router as rooms_router
 from routers.community import router as community_router
+from routers.social import admin_router as social_admin_router
 from routers.social import router as social_router
+from routers.app_release import admin_router as app_release_admin_router
+from routers.app_release import router as app_release_router
 from db import ensure_db_ready
 from rate_limit import is_rate_limit_enabled
 from reviews import ReviewUnavailable, get_reviews
@@ -58,6 +61,9 @@ app.include_router(assistant_router)
 app.include_router(rooms_router)
 app.include_router(community_router)
 app.include_router(social_router)
+app.include_router(social_admin_router)
+app.include_router(app_release_router)
+app.include_router(app_release_admin_router)
 
 MAX_REQUEST_BODY_BYTES = 1_048_576  # 1 MiB safety limit for JSON/form requests
 
@@ -396,6 +402,17 @@ def graph(appid: str, depth: int = Query(2, ge=1, le=3),
 # ---------------------------------------------------------------------------
 if os.path.isdir(FRONTEND_DIR):
     app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
+
+    @app.get("/sw.js")
+    def service_worker():
+        sw_js = os.path.join(FRONTEND_DIR, "sw.js")
+        if os.path.exists(sw_js):
+            return FileResponse(
+                sw_js,
+                media_type="application/javascript; charset=utf-8",
+                headers={"Service-Worker-Allowed": "/", "Cache-Control": "no-cache"},
+            )
+        return JSONResponse({"ok": False, "error": "frontend/sw.js 不存在"}, status_code=404)
 
     @app.get("/admin")
     def community_admin_page():

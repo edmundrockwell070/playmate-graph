@@ -1,0 +1,20 @@
+{
+  "name": "playmate-graph-mobile",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PlayMate Graph player mobile app",
+  "scripts": {
+    "cap:add:android": "cap add android",
+    "cap:sync": "cap sync android",
+    "cap:open": "cap open android",
+    "cap:build": "cap build android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/core": "^7.4.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.0",
+    "typescript": "^7.1.2"
+  }
+}

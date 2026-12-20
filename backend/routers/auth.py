@@ -37,6 +37,7 @@ from models import (
 )
 from security import (
     create_access_token,
+    active_ban_until,
     get_current_user,
     hash_password,
     parse_steam_account_input,
@@ -171,6 +172,9 @@ def login(body: LoginRequest, request: Request):
             login_guard.record_failure(client_ip, raw_account)
             raise HTTPException(status_code=401, detail="账号/SteamID 或密码错误")
         login_guard.record_success(client_ip, raw_account)
+        banned_until = user_row["banned_until"] if "banned_until" in user_row.keys() else None
+        if active_ban_until({"banned_until": banned_until}):
+            raise HTTPException(status_code=403, detail=f"账号已被封禁至 {banned_until}，如有疑问请联系管理员")
         bundle = serialize_user_bundle(conn, user_row)
         token = create_access_token(bundle["id"], bundle["username"])
 

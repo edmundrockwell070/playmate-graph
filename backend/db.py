@@ -43,6 +43,11 @@ def _create_schema(conn: sqlite3.Connection) -> None:
             active_slot TEXT NOT NULL DEFAULT 'evening',
             bio TEXT NOT NULL DEFAULT '',
             is_demo INTEGER NOT NULL DEFAULT 0,
+            warning_count INTEGER NOT NULL DEFAULT 0,
+            last_warning_note TEXT NOT NULL DEFAULT '',
+            last_warning_at TEXT,
+            banned_until TEXT,
+            ban_reason TEXT NOT NULL DEFAULT '',
             created_at TEXT NOT NULL
         );
 
@@ -145,6 +150,50 @@ def _create_schema(conn: sqlite3.Connection) -> None:
             ON direct_messages(sender_id, recipient_id, id);
         CREATE INDEX IF NOT EXISTS idx_direct_messages_recipient_read
             ON direct_messages(recipient_id, read_at, id DESC);
+
+        CREATE TABLE IF NOT EXISTS direct_message_reports (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            message_id INTEGER NOT NULL REFERENCES direct_messages(id) ON DELETE CASCADE,
+            reporter_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            reported_user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            reason TEXT NOT NULL,
+            details TEXT NOT NULL DEFAULT '',
+            status TEXT NOT NULL DEFAULT 'pending'
+                CHECK (status IN ('pending', 'resolved', 'dismissed')),
+            resolution_note TEXT NOT NULL DEFAULT '',
+            resolved_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+            created_at TEXT NOT NULL,
+            resolved_at TEXT
+        );
+        CREATE INDEX IF NOT EXISTS idx_direct_message_reports_status_created
+            ON direct_message_reports(status, created_at DESC);
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_direct_message_reports_pending_unique
+            ON direct_message_reports(message_id, reporter_id) WHERE status = 'pending';
+
+        CREATE TABLE IF NOT EXISTS user_moderation_actions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            admin_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            action TEXT NOT NULL CHECK (action IN ('warning', 'ban', 'unban')),
+            reason TEXT NOT NULL DEFAULT '',
+            duration_hours INTEGER,
+            expires_at TEXT,
+            created_at TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_user_moderation_actions_user_created
+            ON user_moderation_actions(user_id, created_at DESC);
+
+        CREATE TABLE IF NOT EXISTS app_releases (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            version TEXT NOT NULL,
+            notes TEXT NOT NULL DEFAULT '',
+            apk_url TEXT,
+            published_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+            published_at TEXT NOT NULL,
+            is_current INTEGER NOT NULL DEFAULT 0
+        );
+        CREATE INDEX IF NOT EXISTS idx_app_releases_current
+            ON app_releases(is_current, id DESC);
 
         CREATE TABLE IF NOT EXISTS ai_sessions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -308,6 +357,18 @@ def _create_schema(conn: sqlite3.Connection) -> None:
         "CREATE INDEX IF NOT EXISTS idx_community_posts_status_created "
         "ON community_posts(status, created_at DESC)"
     )
+
+    user_cols = {r["name"] for r in conn.execute("PRAGMA table_info(users)").fetchall()}
+    user_migrations = {
+        "warning_count": "INTEGER NOT NULL DEFAULT 0",
+        "last_warning_note": "TEXT NOT NULL DEFAULT ''",
+        "last_warning_at": "TEXT",
+        "banned_until": "TEXT",
+        "ban_reason": "TEXT NOT NULL DEFAULT ''",
+    }
+    for column, definition in user_migrations.items():
+        if column not in user_cols:
+            conn.execute(f"ALTER TABLE users ADD COLUMN {column} {definition}")
 
 
 def ensure_db_ready(seed_demo: bool = True) -> Path:

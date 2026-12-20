@@ -1,5 +1,6 @@
 ﻿param(
     [ValidateRange(1,65535)][int]$Port = 8010,
+    [ValidateSet('127.0.0.1','0.0.0.0')][string]$BindAddress = '127.0.0.1',
     [switch]$Reload
 )
 
@@ -49,10 +50,11 @@ try {
         }
     }
     Write-Host "本地网站：$siteUrl/"
+    if ($BindAddress -eq '0.0.0.0') { Write-Host "手机访问：请用本机局域网 IP 加端口访问，例如 http://192.168.x.x:$Port/" }
     Write-Host "接口文档(Swagger)：$siteUrl/docs"
     Write-Host "演示账号：demo_coop / demo_builder / demo_action / demo_chill（密码均为 playmate123）"
     Write-Host "按 Ctrl+C 或关闭此终端即可停止服务。"
-    $uvicornArgs = @('app:app', '--app-dir', 'backend', '--host', '127.0.0.1', '--port', $Port)
+    $uvicornArgs = @('app:app', '--app-dir', 'backend', '--host', $BindAddress, '--port', $Port)
     if ($Reload) {
         $uvicornArgs += '--reload'
     }

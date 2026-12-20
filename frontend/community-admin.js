@@ -9,6 +9,9 @@
   let activeTab = 'reports';
   let posts = [];
   let reports = [];
+  let chatReports = [];
+  let socialUsers = [];
+  let releases = [];
 
   async function api(path, options = {}) {
     const headers = new Headers(options.headers || {});
@@ -45,17 +48,28 @@
     $('workspace-status').textContent = '正在同步管理数据…';
     $('workspace-status').classList.remove('error');
     try {
-      const [postData, reportData, pendingReportData] = await Promise.all([
+      const [postData, reportData, pendingReportData, chatReportData, pendingChatReportData, userData, releaseData] = await Promise.all([
         api(`/api/admin/community/posts?status=${encodeURIComponent($('post-filter').value)}&q=${encodeURIComponent($('post-search').value.trim())}&limit=100`),
         api(`/api/admin/community/reports?status=${encodeURIComponent($('report-filter').value)}&limit=100`),
         api('/api/admin/community/reports?status=pending&limit=1'),
+        api(`/api/admin/social/reports?status=${encodeURIComponent($('chat-report-filter').value)}&limit=100`),
+        api('/api/admin/social/reports?status=pending&limit=1'),
+        api(`/api/admin/social/users?status=${encodeURIComponent($('user-filter').value)}&limit=100`),
+        api('/api/admin/app/releases?limit=20'),
       ]);
       posts = postData.items || [];
       reports = reportData.items || [];
+      chatReports = chatReportData.items || [];
+      socialUsers = userData.items || [];
+      releases = releaseData.items || [];
       $('post-count').textContent = postData.total ?? posts.length;
       $('report-count').textContent = pendingReportData.total ?? 0;
+      $('chat-report-count').textContent = pendingChatReportData.total ?? 0;
       renderPosts();
       renderReports();
+      renderChatReports();
+      renderSocialUsers();
+      renderReleases();
       $('workspace-status').textContent = '数据已更新';
       setTimeout(() => { if ($('workspace-status').textContent === '数据已更新') $('workspace-status').textContent = ''; }, 1800);
     } catch (error) {
@@ -115,6 +129,48 @@
     }).join('');
   }
 
+  function renderChatReports() {
+    const box = $('chat-reports-list');
+    if (!chatReports.length) { box.innerHTML = '<div class="empty">当前筛选下没有聊天举报。</div>'; return; }
+    const reasons = {spam:'垃圾广告', abuse:'违规内容', harassment:'骚扰', threat:'威胁', other:'其他'};
+    box.innerHTML = chatReports.map(report => {
+      const state = report.status === 'pending' ? '<span class="badge pending">待处理</span>' : report.status === 'dismissed' ? '<span class="badge">已驳回</span>' : '<span class="badge active">已处理</span>';
+      let actions = '';
+      if (report.status === 'pending') {
+        actions = '<button class="btn" type="button" data-chat-report-action="dismiss" data-chat-report-id="' + report.id + '">举报无效</button>'
+          + '<button class="btn warn" type="button" data-chat-report-action="warn" data-chat-report-id="' + report.id + '">警告用户</button>'
+          + '<select data-chat-ban-hours="' + report.id + '" style="width:120px"><option value="24">封禁 1 天</option><option value="72">封禁 3 天</option><option value="168">封禁 7 天</option><option value="720">封禁 30 天</option></select>'
+          + '<button class="btn danger" type="button" data-chat-report-action="ban" data-chat-report-id="' + report.id + '">限时封禁</button>';
+      }
+      const unban = report.banned_until ? '<button class="btn good" type="button" data-unban-user="' + report.reported_user_id + '">立即解封</button>' : '';
+      const detail = '<div class="report-detail"><div><strong>消息内容：</strong>' + esc(report.message_body) + '</div>'
+        + (report.details ? '<div style="margin-top:7px"><strong>补充说明：</strong>' + esc(report.details) + '</div>' : '')
+        + (report.ban_reason ? '<div style="margin-top:7px"><strong>当前封禁：</strong>' + esc(report.ban_reason) + ' · 至 ' + esc(date(report.banned_until)) + '</div>' : '')
+        + (report.resolution_note ? '<div style="margin-top:7px"><strong>处理备注：</strong>' + esc(report.resolution_note) + '</div>' : '') + '</div>';
+      return '<article class="item"><div class="item-head"><div class="grow"><h3>聊天举报 #' + report.id + '</h3><div class="meta"><span>原因：' + esc(reasons[report.reason] || report.reason) + '</span><span>举报人：' + esc(report.reporter_nickname || report.reporter_username) + '</span><span>被举报：' + esc(report.reported_nickname || report.reported_username) + '</span><span>' + esc(date(report.created_at)) + '</span>' + state + '</div></div></div>' + detail + ((actions || unban) ? '<div class="actions">' + actions + unban + '</div>' : '') + '</article>';
+    }).join('');
+  }
+
+  function renderSocialUsers() {
+    const box = $('users-list');
+    if (!socialUsers.length) { box.innerHTML = '<div class="empty">没有符合条件的账号。</div>'; return; }
+    box.innerHTML = socialUsers.map(user => {
+      const banned = user.banned_until && new Date(user.banned_until) > new Date();
+      const badge = banned ? '<span class="badge removed">封禁至 ' + esc(date(user.banned_until)) + '</span>' : '<span class="badge active">正常</span>';
+      const action = banned ? '<div class="actions"><button class="btn good" type="button" data-unban-user="' + user.id + '">解封账号</button></div>' : '';
+      const note = user.last_warning_note ? '<div class="report-detail">最近警告：' + esc(user.last_warning_note) + '</div>' : '';
+      return '<article class="item"><div class="item-head"><div class="grow"><h3>' + esc(user.nickname || user.username) + '</h3><div class="meta"><span>@' + esc(user.username) + '</span><span>警告 ' + esc(user.warning_count || 0) + ' 次</span>' + badge + '</div></div></div>' + note + action + '</article>';
+    }).join('');
+  }
+
+  function renderReleases() {
+    const current = releases.find(item => item.is_current) || releases[0];
+    $('release-current').innerHTML = current
+      ? '<h3>当前版本 ' + esc(current.version) + '</h3><p class="note">发布时间：' + esc(date(current.published_at)) + '</p><div class="report-detail">' + esc(current.notes || '暂无版本说明') + '</div>' + (current.apk_url ? '<p style="margin-top:8px"><a href="' + esc(current.apk_url) + '" target="_blank" rel="noopener">APK 下载地址 ↗</a></p>' : '')
+      : '<div class="empty">尚未发布版本记录。</div>';
+    $('release-history').innerHTML = releases.map(item => '<article class="item"><div class="meta"><strong>' + esc(item.version) + '</strong><span>' + esc(date(item.published_at)) + '</span>' + (item.is_current ? '<span class="badge active">当前版本</span>' : '') + '</div><div class="note" style="margin-top:6px">' + esc(item.notes || '') + '</div></article>').join('');
+  }
+
   $('login-form').addEventListener('submit', async event => {
     event.preventDefault();
     $('login-button').disabled = true;
@@ -146,6 +202,9 @@
     document.querySelectorAll('[data-tab]').forEach(tab => tab.classList.toggle('on', tab === button));
     $('reports-view').classList.toggle('hidden', activeTab !== 'reports');
     $('posts-view').classList.toggle('hidden', activeTab !== 'posts');
+      $('chat-reports-view').classList.toggle('hidden', activeTab !== 'chat-reports');
+      $('users-view').classList.toggle('hidden', activeTab !== 'users');
+      $('release-view').classList.toggle('hidden', activeTab !== 'release');
     loadAll();
   }));
 
@@ -153,8 +212,10 @@
     const statusButton = event.target.closest('[data-post-status]');
     const reportButton = event.target.closest('[data-report-action]');
     const featureOff = event.target.closest('[data-feature-off]');
-    if (!statusButton && !reportButton && !featureOff) return;
-    const button = statusButton || reportButton || featureOff;
+    const chatReportButton = event.target.closest('[data-chat-report-action]');
+    const unbanButton = event.target.closest('[data-unban-user]');
+    if (!statusButton && !reportButton && !featureOff && !chatReportButton && !unbanButton) return;
+    const button = statusButton || reportButton || featureOff || chatReportButton || unbanButton;
     button.disabled = true;
     try {
       if (statusButton) {
@@ -163,6 +224,13 @@
         const action = reportButton.dataset.reportAction;
         const notes = {dismiss:'经管理员审核，举报未成立',hide:'经管理员审核，已隐藏帖子',remove:'经管理员审核，已移除帖子',restore:'经管理员审核，已恢复帖子'};
         await api(`/api/admin/community/reports/${reportButton.dataset.reportId}/resolve`, {method:'POST',body:JSON.stringify({action,note:notes[action] || ''})});
+      } else if (chatReportButton) {
+        const action = chatReportButton.dataset.chatReportAction;
+        const hours = Number(document.querySelector('[data-chat-ban-hours="' + chatReportButton.dataset.chatReportId + '"]')?.value || 24);
+        const notes = {dismiss:'经管理员审核，举报未成立',warn:'经管理员审核，已对用户发出警告',ban:'经管理员审核，用户被限时封禁'};
+        await api(`/api/admin/social/reports/${chatReportButton.dataset.chatReportId}/resolve`, {method:'POST',body:JSON.stringify({action,note:notes[action] || '',duration_hours:hours})});
+      } else if (unbanButton) {
+        await api(`/api/admin/social/users/${unbanButton.dataset.unbanUser}/unban`, {method:'POST'});
       } else {
         await api(`/api/admin/community/posts/${featureOff.dataset.featureOff}/feature`, {method:'PUT',body:JSON.stringify({enabled:false})});
       }
@@ -194,11 +262,39 @@
   });
 
   $('report-filter').addEventListener('change', loadAll);
+  $('chat-report-filter').addEventListener('change', loadAll);
+  $('user-filter').addEventListener('change', loadAll);
+  $('search-users').addEventListener('click', loadAll);
   $('post-filter').addEventListener('change', loadAll);
   $('search-posts').addEventListener('click', loadAll);
   $('post-search').addEventListener('keydown', event => { if (event.key === 'Enter') loadAll(); });
   $('refresh').addEventListener('click', loadAll);
   $('logout').addEventListener('click', signOut);
+
+  $('release-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = event.target.querySelector('button[type="submit"]');
+    const status = $('release-form-status');
+    button.disabled = true;
+    status.className = 'status';
+    status.textContent = '正在发布版本…';
+    try {
+      await api('/api/admin/app/releases', {
+        method: 'POST',
+        body: JSON.stringify({
+          version: $('release-version').value.trim(),
+          notes: $('release-notes').value.trim(),
+          apk_url: $('release-apk-url').value.trim() || null,
+        }),
+      });
+      $('release-form').reset();
+      await loadAll();
+      status.textContent = '应用版本已发布，玩家端下次打开时会收到更新提示。';
+    } catch (error) {
+      status.textContent = '发布失败：' + error.message;
+      status.classList.add('error');
+    } finally { button.disabled = false; }
+  });
 
   const token = sessionStorage.getItem(TOKEN_KEY);
   if (token) {

@@ -7,6 +7,7 @@ import os
 import re
 import secrets
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -147,6 +148,28 @@ def validate_username(username: str) -> bool:
     return bool(_USERNAME_RE.fullmatch(username))
 
 
+def active_ban_until(user: dict) -> Optional[str]:
+    moderation = user.get("moderation") or {}
+    raw = moderation.get("banned_until") or user.get("banned_until")
+    if not raw:
+        return None
+    try:
+        expires = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+        if expires.tzinfo is None:
+            expires = expires.replace(tzinfo=timezone.utc)
+        if expires > datetime.now(timezone.utc):
+            return str(raw)
+    except (TypeError, ValueError):
+        return None
+    return None
+
+
+def ensure_not_banned(user: dict) -> None:
+    until = active_ban_until(user)
+    if until:
+        raise HTTPException(status_code=403, detail=f"账号已被封禁至 {until}，如有疑问请联系管理员")
+
+
 def _load_user_from_credentials(credentials: Optional[HTTPAuthorizationCredentials]):
     if credentials is None:
         return None
@@ -162,9 +185,10 @@ def _load_user_from_credentials(credentials: Optional[HTTPAuthorizationCredentia
     from models import get_user_by_id
 
     with get_conn() as conn:
-        user = get_user_by_id(conn, user_id)
+        user = get_user_by_id(conn, user_id, include_moderation=True)
     if not user:
         raise HTTPException(status_code=401, detail="账号不存在或已被移除")
+    ensure_not_banned(user)
     return user
 
 
