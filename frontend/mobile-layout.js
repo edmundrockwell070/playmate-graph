@@ -96,6 +96,7 @@
   }
 
   window.addEventListener('pmg:auth-changed', () => setTimeout(() => { refreshDrawerUser(); syncDrawerNav(); }, 0));
+  window.addEventListener('pmg:nav-updated', syncDrawerNav);
   window.addEventListener('pmg:overview-loaded', refreshDrawerUser);
   setTimeout(refreshDrawerUser, 300);
 

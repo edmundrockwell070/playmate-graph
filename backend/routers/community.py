@@ -11,7 +11,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from db import get_conn
-from models import utc_now_iso
+from models import create_user_notification, utc_now_iso
 from rate_limit import require_rate_limit
 from security import get_current_user, get_optional_user
 
@@ -357,13 +357,27 @@ def admin_update_post_status(
     body: AdminPostStatusRequest,
     _admin: dict = Depends(_require_admin),
 ):
+    status_labels = {"published": "已恢复发布", "hidden": "已隐藏", "removed": "已移除"}
     with get_conn() as conn:
-        cur = conn.execute(
+        post = conn.execute(
+            "SELECT author_id,title,status FROM community_posts WHERE id=?", (post_id,)
+        ).fetchone()
+        if not post:
+            raise HTTPException(404, "帖子不存在")
+        conn.execute(
             "UPDATE community_posts SET status=?,updated_at=? WHERE id=?",
             (body.status, utc_now_iso(), post_id),
         )
-        if not cur.rowcount:
-            raise HTTPException(404, "帖子不存在")
+        if post["status"] != body.status:
+            create_user_notification(
+                conn,
+                user_id=int(post["author_id"]),
+                kind="post_moderation",
+                title="帖子状态变更通知",
+                body=f"你的社区帖子《{post['title']}》状态已由管理员调整为「{status_labels.get(body.status, body.status)}」。",
+                related_type="community_post",
+                related_id=post_id,
+            )
     return {"ok": True, "post_id": post_id, "status": body.status}
 
 
@@ -436,7 +450,10 @@ def admin_resolve_report(
     now = utc_now_iso()
     with get_conn() as conn:
         report = conn.execute(
-            "SELECT post_id,status FROM community_reports WHERE id=?", (report_id,)
+            """SELECT r.post_id,r.reporter_id,r.status,p.author_id,p.title
+               FROM community_reports r JOIN community_posts p ON p.id=r.post_id
+               WHERE r.id=?""",
+            (report_id,),
         ).fetchone()
         if not report:
             raise HTTPException(404, "举报记录不存在")
@@ -448,16 +465,44 @@ def admin_resolve_report(
             "remove": "removed",
             "restore": "published",
         }[body.action]
+        note_text = body.note.strip()
         if post_status is not None:
             conn.execute(
                 "UPDATE community_posts SET status=?,updated_at=? WHERE id=?",
                 (post_status, now, report["post_id"]),
             )
+            action_label = {"hide": "隐藏", "remove": "移除", "restore": "恢复发布"}[body.action]
+            create_user_notification(
+                conn,
+                user_id=int(report["author_id"]),
+                kind="post_moderation",
+                title="帖子审核处理通知",
+                body=f"你的社区帖子《{report['title']}》经举报审核已被管理员{action_label}。{('说明：' + note_text) if note_text else ''}",
+                related_type="community_post",
+                related_id=int(report["post_id"]),
+            )
         report_status = "dismissed" if body.action == "dismiss" else "resolved"
+        reporter_msg = {
+            "dismiss": f"你提交的帖子举报（#{report_id}）经管理员审核暂未构成违规。",
+            "hide": f"你提交的帖子举报（#{report_id}）已处理：管理员已隐藏对应帖子。",
+            "remove": f"你提交的帖子举报（#{report_id}）已处理：管理员已移除对应帖子。",
+            "restore": f"你提交的帖子举报（#{report_id}）已结案：管理员已恢复对应帖子。",
+        }[body.action]
+        if note_text:
+            reporter_msg += f" 备注：{note_text}"
+        create_user_notification(
+            conn,
+            user_id=int(report["reporter_id"]),
+            kind="report_result",
+            title="帖子举报处理反馈",
+            body=reporter_msg,
+            related_type="community_report",
+            related_id=report_id,
+        )
         conn.execute(
             """UPDATE community_reports SET status=?,resolution_note=?,resolved_by=?,resolved_at=?
                WHERE id=?""",
-            (report_status, body.note.strip(), admin["id"], now, report_id),
+            (report_status, note_text, admin["id"], now, report_id),
         )
     return {
         "ok": True,

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'playmate-graph-shell-v3-ppt-style';
+const CACHE_NAME = 'playmate-graph-shell-v4-ppt-style';
 const APP_SHELL = [
   '/',
   '/static/manifest.webmanifest',
@@ -7,6 +7,7 @@ const APP_SHELL = [
   '/static/icons/player-192.png',
   '/static/icons/player-512.png',
   '/static/mobile-layout.js?v=2',
+  '/static/notifications.js?v=1',
   '/static/pwa.js?v=3',
 ];
 

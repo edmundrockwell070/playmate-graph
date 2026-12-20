@@ -55,6 +55,7 @@
       const totalUnread = data.friends.reduce((sum, user) => sum + user.unread_count, 0);
       const nav = document.querySelector('nav [data-view="social"]');
       if (nav) nav.textContent = totalUnread ? `💬 好友聊天 · ${totalUnread}` : '💬 好友聊天';
+      window.dispatchEvent(new CustomEvent('pmg:nav-updated'));
     } catch (error) {
       $('social-incoming').innerHTML = `<div class="err">好友申请读取失败：${esc(error.message)}</div>`;
       $('social-friends').innerHTML = '';

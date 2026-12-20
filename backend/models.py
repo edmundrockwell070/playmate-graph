@@ -1295,3 +1295,24 @@ def consume_llm_daily_quota(
             (usage_date, scope, now),
         )
     return True, None
+
+
+def create_user_notification(
+    conn: sqlite3.Connection,
+    *,
+    user_id: int,
+    kind: str,
+    title: str,
+    body: str,
+    related_type: Optional[str] = None,
+    related_id: Optional[int] = None,
+) -> int:
+    """Persist an official notification for a user."""
+    cur = conn.execute(
+        """
+        INSERT INTO user_notifications (user_id, kind, title, body, related_type, related_id, is_read, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, 0, ?)
+        """,
+        (int(user_id), kind, title.strip(), body.strip(), related_type, related_id, utc_now_iso()),
+    )
+    return int(cur.lastrowid)

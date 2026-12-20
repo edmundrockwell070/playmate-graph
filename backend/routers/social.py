@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from db import get_conn
-from models import utc_now_iso
+from models import create_user_notification, utc_now_iso
 from rate_limit import require_rate_limit
 from routers.community import _admin_usernames, _require_admin
 from security import get_current_user
@@ -355,7 +355,7 @@ def admin_resolve_message_report(
     now_iso = now.isoformat()
     with get_conn() as conn:
         report = conn.execute(
-            """SELECT r.id,r.status,r.reported_user_id,u.username,u.warning_count
+            """SELECT r.id,r.status,r.reporter_id,r.reported_user_id,u.username,u.warning_count
                FROM direct_message_reports r JOIN users u ON u.id=r.reported_user_id
                WHERE r.id=?""",
             (report_id,),
@@ -367,35 +367,67 @@ def admin_resolve_message_report(
         if report["username"].casefold() in _admin_usernames():
             raise HTTPException(400, "不能处罚管理员账号")
         report_status = "dismissed" if body.action == "dismiss" else "resolved"
+        note_text = body.note.strip()
         expires_at = None
         if body.action == "warn":
+            new_warnings = int(report["warning_count"] or 0) + 1
             conn.execute(
                 """UPDATE users SET warning_count=warning_count+1,last_warning_note=?,last_warning_at=?
                    WHERE id=?""",
-                (body.note.strip(), now_iso, report["reported_user_id"]),
+                (note_text, now_iso, report["reported_user_id"]),
             )
             action = "warning"
+            create_user_notification(
+                conn,
+                user_id=int(report["reported_user_id"]),
+                kind="warning",
+                title="官方警告通知",
+                body=f"你因私信举报审核收到管理员警告（累计 {new_warnings} 次）。说明：{note_text or '请遵守社区规范，文明交流。'}",
+                related_type="dm_report",
+                related_id=report_id,
+            )
+            reporter_msg = f"你提交的聊天举报（#{report_id}）已审核处理：已对被举报账号发出官方警告。"
         elif body.action == "ban":
             expires_at = (now + timedelta(hours=body.duration_hours)).isoformat()
             conn.execute(
                 "UPDATE users SET banned_until=?,ban_reason=? WHERE id=?",
-                (expires_at, body.note.strip(), report["reported_user_id"]),
+                (expires_at, note_text, report["reported_user_id"]),
             )
             action = "ban"
+            create_user_notification(
+                conn,
+                user_id=int(report["reported_user_id"]),
+                kind="ban",
+                title="账号限时封禁通知",
+                body=f"你的账号因私信违规被封禁 {body.duration_hours} 小时（至 {expires_at}）。说明：{note_text or '请遵守社区规范。'}",
+                related_type="dm_report",
+                related_id=report_id,
+            )
+            reporter_msg = f"你提交的聊天举报（#{report_id}）已审核处理：已对被举报账号执行限时封禁（{body.duration_hours} 小时）。"
         else:
             action = None
+            reporter_msg = f"你提交的聊天举报（#{report_id}）经管理员审核暂未构成违规。{('备注：' + note_text) if note_text else ''}"
         if action:
             conn.execute(
                 """INSERT INTO user_moderation_actions
                    (user_id,admin_id,action,reason,duration_hours,expires_at,created_at)
                    VALUES(?,?,?,?,?,?,?)""",
-                (report["reported_user_id"], admin["id"], action, body.note.strip(),
+                (report["reported_user_id"], admin["id"], action, note_text,
                  body.duration_hours if action == "ban" else None, expires_at, now_iso),
             )
+        create_user_notification(
+            conn,
+            user_id=int(report["reporter_id"]),
+            kind="report_result",
+            title="聊天举报处理反馈",
+            body=reporter_msg,
+            related_type="dm_report",
+            related_id=report_id,
+        )
         conn.execute(
             """UPDATE direct_message_reports
                SET status=?,resolution_note=?,resolved_by=?,resolved_at=? WHERE id=?""",
-            (report_status, body.note.strip(), admin["id"], now_iso, report_id),
+            (report_status, note_text, admin["id"], now_iso, report_id),
         )
     return {
         "ok": True,
@@ -451,5 +483,14 @@ def admin_unban_social_user(user_id: int, admin: dict = Depends(_require_admin))
             """INSERT INTO user_moderation_actions
                (user_id,admin_id,action,reason,created_at) VALUES(?,?,?,?,?)""",
             (user_id, admin["id"], "unban", "管理员手动解封", now),
+        )
+        create_user_notification(
+            conn,
+            user_id=user_id,
+            kind="unban",
+            title="账号解封通知",
+            body="你的账号已被管理员手动解除封禁，现在可以正常登录和使用社交功能。",
+            related_type="user",
+            related_id=user_id,
         )
     return {"ok": True, "user_id": user_id, "message": "账号已解封"}

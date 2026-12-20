@@ -41,6 +41,7 @@ from routers.social import admin_router as social_admin_router
 from routers.social import router as social_router
 from routers.app_release import admin_router as app_release_admin_router
 from routers.app_release import router as app_release_router
+from routers.notifications import router as notifications_router
 from db import ensure_db_ready
 from rate_limit import is_rate_limit_enabled
 from reviews import ReviewUnavailable, get_reviews
@@ -64,6 +65,7 @@ app.include_router(social_router)
 app.include_router(social_admin_router)
 app.include_router(app_release_router)
 app.include_router(app_release_admin_router)
+app.include_router(notifications_router)
 
 MAX_REQUEST_BODY_BYTES = 1_048_576  # 1 MiB safety limit for JSON/form requests
 

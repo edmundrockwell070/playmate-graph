@@ -183,6 +183,21 @@ def _create_schema(conn: sqlite3.Connection) -> None:
         CREATE INDEX IF NOT EXISTS idx_user_moderation_actions_user_created
             ON user_moderation_actions(user_id, created_at DESC);
 
+        CREATE TABLE IF NOT EXISTS user_notifications (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            kind TEXT NOT NULL,
+            title TEXT NOT NULL,
+            body TEXT NOT NULL,
+            related_type TEXT,
+            related_id INTEGER,
+            is_read INTEGER NOT NULL DEFAULT 0,
+            created_at TEXT NOT NULL,
+            read_at TEXT
+        );
+        CREATE INDEX IF NOT EXISTS idx_user_notifications_user_read
+            ON user_notifications(user_id, is_read, id DESC);
+
         CREATE TABLE IF NOT EXISTS app_releases (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             version TEXT NOT NULL,

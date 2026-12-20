@@ -252,6 +252,7 @@
 
     const prefs = currentUser.preferences || {};
     const counts = currentUser.game_counts || {};
+    const mod = currentUser.moderation || {};
     const likedTags = (prefs.liked_tags || []).join(', ');
     const avoidSet = new Set(prefs.avoid_aspects || []);
 
@@ -260,6 +261,7 @@
         <div class="card">
           <h2>账号信息与作息设置</h2>
           <p class="muted">账号名：<code>${esc(currentUser.username)}</code> · SteamID：<code>${esc(currentUser.steam_id || '未绑定')}</code></p>
+          ${mod.warning_count ? `<div class="notif-warning-box"><strong>⚠️ 累计收到 ${esc(mod.warning_count)} 次官方警告</strong>${mod.last_warning_note ? `<div class="muted" style="margin-top:4px">${esc(mod.last_warning_note)}</div>` : ''}<div style="margin-top:8px"><button type="button" class="btn ghost" id="prof-open-notifs">查看官方通知</button></div></div>` : ''}
           <form id="prof-basic-form" style="margin-top:12px">
             <div class="row">
               <label class="muted">展示昵称 <input name="nickname" value="${esc(currentUser.nickname)}" maxlength="40" required></label>
@@ -384,6 +386,10 @@
         </div>
       </div>
     `;
+
+    if ($('prof-open-notifs')) {
+      $('prof-open-notifs').onclick = () => openView('notifications');
+    }
 
     $('prof-basic-form').onsubmit = async e => {
       e.preventDefault();
